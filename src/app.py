@@ -23,7 +23,8 @@ st.caption("Demo on synthetic documents. There is no real sign-in: pick a user t
 
 copilot = load_copilot()
 directory = copilot.directory
-user = st.sidebar.selectbox("Sign in as (demo)", sorted(directory.users()))
+users = sorted(directory.users())
+user = st.sidebar.selectbox("Sign in as (demo)", users, index=users.index("new_hire") if "new_hire" in users else 0)
 roles = directory.roles(user)
 st.sidebar.write("Roles: " + ", ".join(roles))
 
