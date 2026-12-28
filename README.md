@@ -10,7 +10,7 @@ are allowed to read. A portfolio MVP built on **synthetic documents**; not ready
 In the project scenario, a company has about 5,000 internal documents and employees waste time searching
 them. The daily user is any employee, most acutely a new hire. The buyer is the head of IT or
 Operations, and IT security can veto the purchase. See the [PRD](docs/PRD.md) and
-[personas](docs/PERSONAS.md). No user research has been done.
+[personas](docs/user-personas.md). No user research has been done.
 
 ## The key product decision: safety before coverage
 
@@ -110,5 +110,5 @@ written by the same author as the documents.
 
 ## More
 
-[Audit](docs/AUDIT.md) · [User stories](docs/USER_STORIES.md) · [Decisions](docs/DECISIONS.md) ·
-[Risks](docs/RISKS.md) · [Evaluation method](evals/README.md) · [MIT license](LICENSE)
+[Audit](docs/AUDIT.md) · [User stories](docs/user-stories.md) · [Decisions](docs/DECISIONS.md) ·
+[Risks](docs/risk-assessment.md) · [Evaluation method](evals/README.md) · [MIT license](LICENSE)

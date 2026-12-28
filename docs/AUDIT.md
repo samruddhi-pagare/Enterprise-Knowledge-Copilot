@@ -2,6 +2,10 @@
 
 Date: 2026-12-28. Audited commit: `6617071` on `main`. Nothing was changed before this audit was written.
 
+This is a record of that day. File names below are the ones that existed or were proposed then; the
+personas, user stories and risk register now live in `user-personas.md`, `user-stories.md` and
+`risk-assessment.md`.
+
 ## Summary
 
 The repository is a **scaffold with no content**. It has two commits, a license, a two-line README, a
