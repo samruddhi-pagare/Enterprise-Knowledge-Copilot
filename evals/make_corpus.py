@@ -3,7 +3,6 @@
 Run: python evals/make_corpus.py
 """
 import json
-import shutil
 from pathlib import Path
 from textwrap import wrap
 
@@ -320,8 +319,10 @@ def write_docx(path: Path, body: str) -> None:
 
 def main() -> None:
     docs = OUT / "docs"
-    shutil.rmtree(docs, ignore_errors=True)
-    docs.mkdir(parents=True)
+    # Overwrite in place: deleting and recreating the folder fails on synced drives such as OneDrive.
+    docs.mkdir(parents=True, exist_ok=True)
+    for stale in set(p.name for p in docs.iterdir()) - {d[0] for d in DOCS}:
+        (docs / stale).unlink()
     manifest = {}
     for name, roles, owner, status, body in DOCS:
         path = docs / name

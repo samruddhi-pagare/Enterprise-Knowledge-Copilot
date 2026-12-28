@@ -44,3 +44,18 @@ def test_chunks_overlap_and_stay_inside_their_block():
     assert chunks[0].text.split()[-3:] == chunks[1].text.split()[:3]
     assert chunks[-1].text.split()[-1] == "24"
     assert all(c.page == 2 and c.section == "S" for c in chunks)
+
+
+def test_ingesting_a_folder_with_missing_documents_fails(tmp_path):
+    import pytest
+
+    from src import service
+    from src.access import Directory
+    from src.generation import Copilot
+
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "manifest.json").write_text('{"gone.md": {"roles": ["employee"], "owner": "a"}}')
+    (tmp_path / "users.json").write_text("{}")
+    copilot = Copilot(None, Directory(tmp_path / "data"), None)
+    with pytest.raises(ValueError, match="missing"):
+        service.ingest_folder(copilot, tmp_path)

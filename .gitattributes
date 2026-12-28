@@ -2,3 +2,5 @@
 * text=auto
 *.pdf binary
 *.docx binary
+sample_data/**/*.md text eol=lf
+sample_data/**/*.txt text eol=lf

@@ -24,6 +24,9 @@ def ingest_folder(copilot: Copilot, folder: Path = config.SAMPLE_DIR) -> int:
     for user, roles in json.loads((folder / "users.json").read_text(encoding="utf-8")).items():
         if user not in directory.users():
             directory.set_roles(user, roles)
+    missing = [name for name in manifest if not (folder / "docs" / name).is_file()]
+    if missing:
+        raise ValueError(f"{len(missing)} documents in manifest.json are missing, e.g. {missing[0]}")
     total = 0
     for path in sorted((folder / "docs").iterdir()):
         if path.suffix.lower() not in SUPPORTED:
