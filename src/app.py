@@ -1,0 +1,75 @@
+"""Web UI: streamlit run src/app.py"""
+import sys
+import tempfile
+from pathlib import Path
+
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src import config, service  # noqa: E402
+
+
+@st.cache_resource
+def load_copilot():
+    copilot = service.build_copilot()
+    if copilot.index.collection.count() == 0:
+        service.ingest_folder(copilot)
+    return copilot
+
+
+st.set_page_config(page_title="Enterprise Knowledge Copilot")
+st.title("Enterprise Knowledge Copilot")
+st.caption("Demo on synthetic documents. There is no real sign-in: pick a user to see their view.")
+
+copilot = load_copilot()
+directory = copilot.directory
+user = st.sidebar.selectbox("Sign in as (demo)", sorted(directory.users()))
+roles = directory.roles(user)
+st.sidebar.write("Roles: " + ", ".join(roles))
+
+names = ["Ask"]
+if set(roles) - {"employee"}:
+    names.append("Upload")
+if config.ADMIN_ROLE in roles:
+    names.append("Manage access")
+tabs = dict(zip(names, st.tabs(names)))
+
+with tabs["Ask"]:
+    with st.form("ask"):
+        question = st.text_input("Your question")
+        asked = st.form_submit_button("Ask")
+    if asked and question.strip():
+        with st.spinner("Searching your documents..."):
+            answer = copilot.answer(user, question)
+        if answer.refused:
+            st.warning(answer.text)
+        else:
+            st.text(answer.text)  # plain text: document content is untrusted
+            for hit in answer.cited:
+                with st.expander(f"{hit.source}, page {hit.page}: {hit.section}"):
+                    st.text(hit.text)
+        st.caption(f"{answer.total_seconds:.1f}s")
+
+if "Upload" in tabs:
+    with tabs["Upload"]:
+        file = st.file_uploader("Document", type=["pdf", "docx", "md", "txt"])
+        grant = st.multiselect("Who can read it", sorted(set(roles) | {"employee"}))
+        if st.button("Upload") and file:
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / Path(file.name).name
+                path.write_bytes(file.getvalue())
+                try:
+                    st.success(f"Indexed {service.upload(copilot, user, path, grant)} chunks")
+                except (PermissionError, ValueError) as error:
+                    st.error(str(error))
+
+if "Manage access" in tabs:
+    with tabs["Manage access"]:
+        source = st.selectbox("Document", sorted(directory.documents()))
+        entry = directory.document(source)
+        new_roles = st.multiselect("Allowed roles", config.ROLES, default=entry["roles"], key=f"r-{source}")
+        status = st.radio("Status", ["current", "superseded"],
+                          index=int(entry["status"] == "superseded"), key=f"s-{source}")
+        if st.button("Save"):
+            service.set_access(copilot, user, source, new_roles, status)
+            st.success("Access updated")
