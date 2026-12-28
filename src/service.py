@@ -55,10 +55,15 @@ def upload(copilot: Copilot, user: str, path: Path, roles: list[str]) -> int:
 def set_access(copilot: Copilot, admin: str, source: str, roles: list[str], status: str = "current") -> None:
     directory = copilot.directory
     directory.require_admin(admin)
+    unknown = set(roles) - set(config.ROLES)
+    if unknown:
+        raise ValueError(f"Unknown roles: {sorted(unknown)}")
     if source not in directory.documents():
         raise ValueError(f"Unknown document: {source}")
-    directory.set_document(source, roles, directory.document(source)["owner"], status)
+    # Index first: retrieval enforces what the index says, so a revocation must land there before
+    # anything reports it as done.
     copilot.index.set_access(source, roles, status)
+    directory.set_document(source, roles, directory.document(source)["owner"], status)
 
 
 def _index_file(copilot: Copilot, path: Path) -> int:
