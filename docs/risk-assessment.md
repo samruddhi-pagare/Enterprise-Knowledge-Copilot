@@ -12,7 +12,7 @@ in `../evals/results/`, on a small synthetic corpus.
 | R5 | **Stale documents** | High | High | `superseded` status excluded inside the query | `stale` category | Superseded files are excluded. Depends on someone marking them; deleted files are not removed from the index |
 | R6 | **Conflicting current documents** | Medium | High | None | Not tested | Open. The model may pick one silently |
 | R7 | **PII exposure** | Medium | High | Access lists only; local models, so no text leaves the machine | Not tested | Open. No PII detection, redaction or retention control |
-| R8 | **Over-refusal** | High | Medium: users stop using it | Threshold chosen on dev data | Refusal precision, correctness | **Open.** Roughly a quarter of refusals on the test split were wrong, mostly correct answers the model left uncited |
+| R8 | **Over-refusal** | High | Medium: users stop using it | Threshold chosen on dev data | Refusal precision, correctness | **Open.** 8 of 30 test refusals were wrong; 3 of those were correct answers left uncited |
 | R9 | **Cost blowout** | Low with local models, high if moved to a hosted API | Medium | Top 5 chunks, capped output, no model call below the threshold | Token counts only | No paid cost today. Hardware, energy and hosted-API cost not measured |
 | R10 | **Latency at scale** | Medium | Medium | Small model, local index | Latency on 121 chunks, one user | Not measured at 5,000 documents or with concurrent users |
 | R11 | **Poisoned or wrong uploads** | Medium | High | Only content owners upload, only to roles they hold, cannot replace another owner's file | `test_upload_rules` | No review step, and any content owner can publish to all employees |
