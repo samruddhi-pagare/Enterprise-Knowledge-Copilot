@@ -5,7 +5,12 @@ from pathlib import Path
 from . import config, service
 
 
-def main() -> None:
+def role_list(value: str) -> list[str]:
+    """Comma-separated, so the option cannot swallow the argument that follows it."""
+    return [role.strip() for role in value.split(",") if role.strip()]
+
+
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m src.cli", description="Enterprise Knowledge Copilot")
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -18,21 +23,24 @@ def main() -> None:
 
     upload = commands.add_parser("upload", help="upload one document")
     upload.add_argument("--user", required=True)
-    upload.add_argument("--roles", required=True, nargs="+", choices=config.ROLES)
+    upload.add_argument("--roles", required=True, type=role_list, help="e.g. employee,hr")
     upload.add_argument("path", type=Path)
 
     access = commands.add_parser("set-access", help="admin: change who can read a document")
     access.add_argument("--user", required=True)
-    access.add_argument("--roles", nargs="*", default=[], choices=config.ROLES)
+    access.add_argument("--roles", default=[], type=role_list, help="omit to hide from everyone")
     access.add_argument("--status", default="current", choices=["current", "superseded"])
     access.add_argument("source")
 
     roles = commands.add_parser("set-roles", help="admin: change a user's roles")
     roles.add_argument("--user", required=True)
-    roles.add_argument("--roles", nargs="*", default=[], choices=config.ROLES)
+    roles.add_argument("--roles", default=[], type=role_list, help="omit to remove all roles")
     roles.add_argument("target")
+    return parser
 
-    args = parser.parse_args()
+
+def main() -> None:
+    args = build_parser().parse_args()
     copilot = service.build_copilot()
     try:
         if args.command == "ingest":
