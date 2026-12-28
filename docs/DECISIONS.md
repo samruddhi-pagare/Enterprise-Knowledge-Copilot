@@ -1,0 +1,82 @@
+# Architecture decision records
+
+Alternatives marked "not tested" were rejected on reasoning, not on a measurement.
+
+## ADR-1: Embedding model: `BAAI/bge-small-en-v1.5`, run locally
+
+**Why:** free, small enough for a CPU, accepts 512 tokens so a chunk is not truncated, and no document
+text leaves the machine.
+
+**Rejected:** `all-MiniLM-L6-v2` (truncates at 256 word pieces; not tested). Larger BGE or E5 models
+(slower on CPU; not tested). Hosted embedding APIs (cost, and every document would be sent out).
+
+**Revisit if:** recall@5 misses its target, or non-English documents are added.
+
+## ADR-2: Vector store: Chroma, persisted locally
+
+**Why:** applies a metadata filter inside the query, which ADR-5 depends on. No server to run.
+
+**Rejected:** FAISS (no built-in metadata filtering, so permissions would need a second system).
+pgvector (better for production because ACLs can live beside the data, but needs a database server).
+Managed vector databases (paid, data leaves the machine).
+
+**Revisit if:** moving to production; pgvector would be the first candidate.
+
+## ADR-3: LLM: `qwen2.5:1.5b` through Ollama
+
+**Why:** free, private, runs on a CPU-only laptop. The client is one small class, so another model is a
+configuration change.
+
+**Rejected:** hosted LLM APIs (paid, and passages from restricted documents would leave the company).
+Larger local models (more memory and latency; not tested).
+
+**Consequence:** a 1.5-billion-parameter model is weak. The design compensates with code-level checks
+(ADR-6, ADR-7), and the evaluation reports what still fails.
+
+## ADR-4: Chunking: by page and section, 180 words with 40 words of overlap
+
+**Why:** a chunk never crosses a page or a heading, so its citation is exact. The file name and section
+title are embedded with the text so short chunks keep their context. Overlap keeps a rule and its
+exception together when a section is split.
+
+**Rejected:** fixed character windows (citations would span pages). Whole pages (diluted matches).
+Model-based semantic chunking (extra cost and harder to explain; not tested).
+
+**Revisit if:** retrieval misses cluster on split sections.
+
+## ADR-5: Access control: role filter inside the vector query
+
+**Why:** disallowed chunks are never candidates, so they cannot reach the prompt, the answer or a log of
+retrieved passages. Each chunk carries one boolean per role. No roles means no access. A second check
+after the query fails closed if the filter is ever wrong.
+
+**Rejected:** filtering in the UI (the data has already been retrieved). Filtering after top-k (restricted
+chunks take up result slots and one bug leaks them). Asking the model to respect permissions (not a
+control). One index per role (duplicated data, painful when access changes).
+
+**Limit:** this is authorisation only. v1 has no authentication.
+
+## ADR-6: Refusal: three gates
+
+1. No permitted chunk above the similarity threshold: refuse without calling the model.
+2. The model replies `NOT_FOUND`: refuse.
+3. The answer cites no retrieved passage: refuse.
+
+**Why:** a threshold alone cannot separate "same topic" from "contains the answer".
+
+**Rejected:** threshold only. A second model call to verify groundedness (roughly doubles latency on
+this hardware; the first candidate if unsupported answers remain high).
+
+## ADR-7: Citations: the model cites numbers, code writes the reference
+
+**Why:** the model sees passages labelled `[1]`, `[2]` and cites those. Code turns them into
+`[file, p.N]`. The model cannot invent a file name or page, and unknown numbers are dropped.
+
+**Limit:** this proves the cited passage was retrieved, not that it supports the sentence. The
+evaluation measures whether cited files are the expected ones.
+
+## ADR-8: Interface: CLI and a small Streamlit app
+
+**Why:** the CLI is scriptable for tests; Streamlit shows upload, roles and citations with little code.
+
+**Rejected:** FastAPI with a custom frontend (more code, no new evidence about the product).
