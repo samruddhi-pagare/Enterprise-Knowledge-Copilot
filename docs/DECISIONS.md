@@ -80,3 +80,10 @@ evaluation measures whether cited files are the expected ones.
 **Why:** the CLI is scriptable for tests; Streamlit shows upload, roles and citations with little code.
 
 **Rejected:** FastAPI with a custom frontend (more code, no new evidence about the product).
+
+## What the evaluation has shown so far
+
+- **ADR-3:** the small model often omits citations and can follow instructions planted in documents. A
+  larger model is the first experiment to run.
+- **ADR-6:** requiring a citation blocks some bad replies but also rejects correct uncited ones. The
+  threshold rejected one correct passage on the test split (score 0.638 against 0.64).
