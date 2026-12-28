@@ -29,7 +29,7 @@ def test_model_not_found_refuses(index, directory):
 
 
 def test_uncited_or_invented_citation_refuses(index, directory):
-    for reply in ("Meals are capped at 40.", "Meals are capped at 40 [7]."):
+    for reply in ("Meals are capped at 40.", "Meals are capped at 40 [7].", "[1]", "[1]."):
         answer = ask(index, directory, FakeLLM(reply))
         assert (answer.text, answer.reason) == (config.REFUSAL, "no_citation")
 

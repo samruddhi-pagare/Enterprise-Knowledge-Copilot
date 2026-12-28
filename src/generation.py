@@ -113,7 +113,8 @@ class Copilot:
         text, cited = resolve_citations(body, hits)
         usage = {"raw": result.text, "prompt_tokens": result.prompt_tokens,
                  "output_tokens": result.output_tokens}
-        if not cited:
+        # A reply that is only a citation marker says nothing.
+        if not cited or not re.search("[A-Za-z0-9]", CITATION.sub("", body)):
             reason = "model_not_found" if "NOT_FOUND" in result.text else "no_citation"
             return Answer(config.REFUSAL, True, reason, **usage)
         if "NOT_FOUND" in result.text:
