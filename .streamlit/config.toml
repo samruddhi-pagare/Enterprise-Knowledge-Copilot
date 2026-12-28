@@ -1,0 +1,6 @@
+[server]
+# The demo has no sign-in, so never listen beyond this machine.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

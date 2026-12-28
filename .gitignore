@@ -1,4 +1,3 @@
-
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -157,6 +156,8 @@ cython_debug/
 .cursorignore
 
 # Enterprise Knowledge Copilot - local data
+data/
+.streamlit/secrets.toml
 *.db
 chroma_db/
 faiss_index/
