@@ -89,7 +89,8 @@ written by the same author as the documents.
   restricted leaked, but the model stitched an answer out of unrelated policies instead of refusing.
 - **Prompt injection is not solved.** The model obeyed an instruction planted in a document. The
   citation requirement happened to block it; a cleverer instruction would pass.
-- **Over-refusal.** Most wrong refusals were correct answers the model forgot to cite.
+- **Over-refusal.** 8 answerable test questions were refused. Three were correct answers the model
+  did not cite; see the [evaluation report](docs/evaluation-report.md).
 
 ## Known limitations
 
@@ -102,7 +103,7 @@ written by the same author as the documents.
 
 ## What I would build next
 
-1. **Fix uncited answers** (the main source of over-refusal): try a stricter output format, then a
+1. **Fix uncited answers** (the largest single cause of over-refusal): try a stricter output format, then a
    larger model. Judge it on new held-out questions, since the current ones have now been seen.
 2. **A groundedness check** before showing an answer, to catch unsupported and injected text.
 3. **Sign-in and access lists synced from the source system**, required before any pilot.
@@ -110,5 +111,8 @@ written by the same author as the documents.
 
 ## More
 
-[Audit](docs/AUDIT.md) · [User stories](docs/user-stories.md) · [Decisions](docs/DECISIONS.md) ·
-[Risks](docs/risk-assessment.md) · [Evaluation method](evals/README.md) · [MIT license](LICENSE)
+[Problem statement](docs/problem-statement.md) · [PRD](docs/PRD.md) · [Personas](docs/user-personas.md) ·
+[User stories](docs/user-stories.md) · [Architecture](docs/architecture.md) · [Decisions](docs/DECISIONS.md) ·
+[Evaluation report](docs/evaluation-report.md) · [Evaluation method](evals/README.md) ·
+[Risks](docs/risk-assessment.md) · [KPIs](docs/KPIS.md) · [Competitors](docs/competitor-analysis.md) ·
+[Roadmap](docs/product-roadmap.md) · [Audit](docs/AUDIT.md) · [Plan](docs/PLAN.md) · [MIT license](LICENSE)
