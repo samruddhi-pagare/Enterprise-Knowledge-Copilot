@@ -88,6 +88,34 @@ evaluation measures whether cited files are the expected ones.
 - **ADR-6:** requiring a citation blocks some bad replies but also rejects correct uncited ones. The
   threshold rejected one correct passage on the test split (score 0.638 against 0.64).
 
+## ADR-14: Only commercially usable model licences
+
+**Decided by the product owner, 2026-12-29.** A model may be used only if its maker's licence allows
+commercial use, checked at the official source before download. `qwen2.5:3b` is **rejected**: it is under
+the Qwen Research License, which grants non-commercial use only
+([licence](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE)). It had been proposed
+without checking this. Never downloaded.
+
+| Model | Use | Licence | Checked at | Download |
+|---|---|---|---|---|
+| `qwen2.5:1.5b` | Current | Apache 2.0 | [LICENSE](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE) | 986 MB |
+| `bge-small-en-v1.5` | Current embeddings | MIT | [model card](https://huggingface.co/BAAI/bge-small-en-v1.5) | already present |
+| `granite4.1:3b` | **Proposed, not approved** | Apache 2.0 | [IBM repository](https://github.com/ibm-granite/granite-4.1-language-models), [Ollama](https://ollama.com/library/granite4.1:3b) | 2.1 GB |
+| `phi4-mini` | **Proposed, not approved** | MIT | [LICENSE](https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/LICENSE), [tags](https://ollama.com/library/phi4-mini/tags) | 2.5 GB |
+
+Licence names describe what the maker publishes; this is not legal advice.
+
+**Comparison rule, fixed before any download:**
+
+1. Dev only first: the 32 dev questions, the 105 dev labelled pairs and the 28 probes, each model both
+   answering and fact-checking, with the same prompts.
+2. A model qualifies if, on dev: no unsupported answer is shown; strict correct is at least 20 of 21;
+   pairs are no worse than 60 of 63 caught and 1 of 42 blocked; probes catch at least 12 of 13 and block
+   no more than 3 of 12; and median latency is at most twice the current model's.
+3. Dev questions already score 21 of 21, so pairs, probes and latency will decide.
+4. Then report the 16 frozen and 101 questions, before and after, with latency. They do not change the
+   choice or the prompts.
+
 ## ADR-13: Improve the Streamlit app before any rebuild (Option A)
 
 **Decided by the product owner, 2026-12-29.** The measured weaknesses are in answers, not screens.
