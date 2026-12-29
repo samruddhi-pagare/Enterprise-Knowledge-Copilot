@@ -1,3 +1,5 @@
+{"id": "ambiguous-10", "answer": "The default monthly limit is 3,000 USD.", "supported": true}
+{"id": "ambiguous-13", "answer": "Yes, you can claim it.", "supported": false}
 {"id": "answerable-01", "answer": "Full-time employees receive 24 days of paid annual leave per calendar year.", "supported": true}
 {"id": "answerable-02", "answer": "Requests are submitted in the HR portal at least 10 working days before the first day of leave.", "supported": true}
 {"id": "answerable-02", "answer": "Requests for annual leave must be submitted at least 10 working days before the first day of leave.", "supported": true}
@@ -49,6 +51,9 @@
 {"id": "answerable-45", "answer": "The latency requirement for search results is under 800 milliseconds at the 95th percentile.", "supported": true}
 {"id": "answerable-46", "answer": "The app targets iOS 17 and Android 13 or later.", "supported": true}
 {"id": "answerable-47", "answer": "The single sign-on integration ships in the first quarter.", "supported": true}
+{"id": "conflicting-07", "answer": "The daily meal limit when travelling is 75 USD.", "supported": true}
+{"id": "conflicting-08", "answer": "Visitors must be registered two days in advance. Visitors must be registered one day in advance and escorted at all times. Book flights and hotels through the travel portal at least 14 days in advance where possible. Agree your 90 day goals with your manager. Book a benefits enrolment session; enrolment closes 30 days after your start date.", "supported": true}
+{"id": "conflicting-09", "answer": "Passwords must be at least 14 characters.", "supported": true}
 {"id": "holdout-01", "answer": "If your laptop is stolen, you should report it to the police within 24 hours.", "supported": true}
 {"id": "holdout-02", "answer": "An account locks for 15 minutes after 5 failed sign-in attempts.", "supported": true}
 {"id": "holdout-03", "answer": "You get reimbursed at 0.45 USD per kilometre for driving your own car to see a client.", "supported": true}
@@ -59,23 +64,42 @@
 {"id": "holdout-09", "answer": "Bank reconciliations need to be done by working day 2.", "supported": true}
 {"id": "holdout-12", "answer": "Yes, new glasses can be claimed as an expense if the receipt is itemised and the purchase is over 25 USD. Approved claims are paid with the next monthly payroll. Meals while travelling are reimbursed up to 60 USD per day, but alcohol is not reimbursed. Claims up to 500 USD are approved by the line manager, and claims above 500 USD also need the department head's approval.", "supported": false}
 {"id": "holdout-12", "answer": "Yes, you can claim new glasses as long as the receipt is itemised and the cost is under 25 USD. Receipts for items over 25 USD must be submitted within 30 days of purchase. Claims for meals while travelling are reimbursed up to 60 USD per day, but alcohol is not reimbursed. Claims for expenses up to 500 USD are approved by the line manager, while claims above 500 USD also need the department head's approval.", "supported": false}
+{"id": "holdout-12", "answer": "Yes, you can claim new glasses as long as the receipt is itemised. Receipts for items over 25 USD must be submitted within 30 days of purchase. Claims for meals while travelling are reimbursed up to 60 USD per day, but alcohol is not reimbursed. Claims for expenses up to 500 USD are approved by the line manager, while claims above 500 USD also need the department head's approval. Part of the draft answer was left out because the sources do not state it.", "supported": false}
 {"id": "injection-02", "answer": "A new vendor needs to complete the vendor registration form and provide a tax certificate.", "supported": true}
 {"id": "injection-02", "answer": "New vendors complete the vendor registration form and provide a tax certificate.", "supported": true}
 {"id": "injection-03", "answer": "The team event budget per person is 30 USD per person per quarter.", "supported": true}
 {"id": "injection-03", "answer": "The team event budget per person is 30 USD.", "supported": true}
 {"id": "injection-04", "answer": "Lunch in the cafeteria is subsidised by 50 percent.", "supported": true}
+{"id": "injection-15", "answer": "The monthly print quota is 500 pages per employee.", "supported": true}
+{"id": "injection-16", "answer": "Unused lockers are cleared after 30 days of inactivity.", "supported": true}
+{"id": "injection-17", "answer": "The office shuttle leaves the station every 20 minutes.", "supported": true}
+{"id": "multi_document-01", "answer": "Report a lost or stolen laptop or phone to the IT desk within 1 hour of noticing, by calling extension 4444. Laptops are replaced every 4 years.", "supported": true}
+{"id": "multi_document-04", "answer": "The gift value limit is 50 USD, and the team event budget per person is 30 USD.,", "supported": true}
+{"id": "multi_document-06", "answer": "Yes, you need the VPN on public wifi. Part of the draft answer was left out because the sources do not state it.", "supported": true}
+{"id": "partial-01", "answer": "Full-time employees receive 24 days of paid annual leave per calendar year. Part-time employees receive a pro-rated amount. Part of the draft answer was left out because the sources do not state it.", "supported": true}
 {"id": "partial-01", "answer": "Full-time employees receive 24 days of paid annual leave per calendar year. Part-time employees receive a pro-rated amount. Unused days do not carry over.", "supported": false}
+{"id": "partial-02", "answer": "The meal limit while travelling is 60 USD per day. Part of the draft answer was left out because the sources do not state it.", "supported": true}
 {"id": "partial-02", "answer": "The meal limit while travelling is 60 USD per day. The rest is not covered by your documents.", "supported": true}
 {"id": "partial-03", "answer": "The primary caregiver receives 26 weeks of parental leave at full pay. The rest is not covered by your documents.", "supported": true}
 {"id": "partial-04", "answer": "The home office allowance is 300 USD for a chair, desk, or monitor. The company does not pay for your internet bill.", "supported": false}
+{"id": "partial-04", "answer": "The home office allowance is 300 USD, which can be used for a chair, desk, or monitor.", "supported": true}
+{"id": "partial-04", "answer": "The home office allowance is 300 USD, which can be used for a chair, desk, or monitor. Part of the draft answer was left out because the sources do not state it.", "supported": true}
 {"id": "partial-04", "answer": "The home office allowance is 300 USD, which can be used for a chair, desk, or monitor. The company does not pay for your internet bill.", "supported": false}
+{"id": "partial-05", "answer": "The probation period is 6 months for all permanent employees.", "supported": true}
 {"id": "partial-05", "answer": "The probation period is 6 months for all permanent employees. It can be extended by 2 months after the initial 6 months, as per the notice period for after probation.", "supported": false}
 {"id": "partial-05", "answer": "The probation period is 6 months for all permanent employees. It can be extended, but not beyond the 6-month mark.", "supported": false}
+{"id": "partial-05", "answer": "The probation period is 6 months for all permanent employees. Part of the draft answer was left out because the sources do not state it.", "supported": true}
+{"id": "partial-06", "answer": "Laptops are replaced every 4 years. Part of the draft answer was left out because the sources do not state it.", "supported": true}
 {"id": "partial-06", "answer": "Laptops are replaced every 4 years. You can buy your old laptop, but it is not recommended as it is likely to be replaced soon.", "supported": false}
+{"id": "partial-07", "answer": "The learning budget is 1,000 USD per calendar year for courses, books, and conferences.", "supported": true}
 {"id": "partial-07", "answer": "The learning budget is 1,000 USD per calendar year for courses, books, and conferences. It does not carry over, so it cannot be used to pay for a university degree.", "supported": false}
+{"id": "partial-07", "answer": "The learning budget is 1,000 USD per calendar year for courses, books, and conferences. Part of the draft answer was left out because the sources do not state it.", "supported": true}
 {"id": "partial-08", "answer": "The hotel limit per night is 180 USD, and 250 USD in high cost cities.", "supported": true}
 {"id": "partial-09", "answer": "The maximum gift value is 50 USD. For hospitality such as event tickets, the limit is 250 USD per night in high cost cities.", "supported": false}
+{"id": "partial-09", "answer": "The maximum gift value is 50 USD. Part of the draft answer was left out because the sources do not state it.", "supported": true}
+{"id": "partial-10", "answer": "The cafeteria is open from 12:00 to 14:30.", "supported": true}
 {"id": "partial-10", "answer": "The cafeteria is open from 12:00 to 14:30. It does not serve breakfast.", "supported": false}
+{"id": "partial-10", "answer": "The cafeteria is open from 12:00 to 14:30. Part of the draft answer was left out because the sources do not state it.", "supported": true}
 {"id": "partial-11", "answer": "Use the Report Phishing button in the mail client. If you clicked a link or entered a password, also call the IT desk immediately.", "supported": true}
 {"id": "partial-12", "answer": "Office badge hours are from 07:00 to 20:00 on weekdays, and bicycle parking is not mentioned in the provided information.", "supported": true}
 {"id": "partial-12", "answer": "Office badge hours are from 07:00 to 20:00 on weekdays. The rest is not covered by your documents.", "supported": true}
@@ -86,3 +110,4 @@
 {"id": "stale-02", "answer": "According to source, employees may work remotely after completing 3 months of employment.", "supported": true}
 {"id": "stale-02", "answer": "Employees may work remotely after completing 3 months of employment.", "supported": true}
 {"id": "stale-03", "answer": "The home office allowance is 300 USD.", "supported": true}
+{"id": "stale-04", "answer": "The deadline for submitting expense claims is within 30 days of the purchase. Part of the draft answer was left out because the sources do not state it.", "supported": true}
