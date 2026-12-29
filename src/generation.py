@@ -61,6 +61,10 @@ class Answer:
     retrieval_seconds: float = 0.0
     total_seconds: float = 0.0
     check_seconds: float = 0.0
+    trimmed: bool = False  # part of the model's draft was removed as unsupported
+
+
+TRIMMED_NOTE = " Part of the draft answer was left out because the sources do not state it."
 
 
 def reference(hit: Hit) -> str:
@@ -125,45 +129,74 @@ class Copilot:
 
         text, cited = resolve_citations(body, hits)
         start = time.perf_counter()
-        if cited and self.check_grounding and not self._grounded(question, body, cited):
-            return Answer(config.REFUSAL, True, "unsupported",
-                          check_seconds=time.perf_counter() - start, **usage)
+        trimmed = False
+        if cited and self.check_grounding:
+            body, trimmed = self._keep_supported(question, body, cited)
+            if not body:
+                return Answer(config.REFUSAL, True, "unsupported",
+                              check_seconds=time.perf_counter() - start, **usage)
+            text, cited = resolve_citations(body, hits)
         if not cited:
             # Accept an uncited reply only if the check can tie every sentence to a passage.
             found = self._attribute(question, body, hits) if self.check_grounding else None
             if not found:
                 return Answer(config.REFUSAL, True, refusal_reason,
                               check_seconds=time.perf_counter() - start, **usage)
-            text, cited = found
+            text, cited, trimmed = found
         check_seconds = time.perf_counter() - start if self.check_grounding else 0.0
         if gap:
             text += " The rest is not covered by your documents."
-        return Answer(text, False, cited=cited, check_seconds=check_seconds, **usage)
+        if trimmed:
+            text += TRIMMED_NOTE
+        return Answer(text, False, cited=cited, check_seconds=check_seconds, trimmed=trimmed, **usage)
 
-    def _attribute(self, question: str, body: str, hits: list[Hit]) -> tuple[str, list[Hit]] | None:
+    def _attribute(self, question: str, body: str, hits: list[Hit]) -> tuple[str, list[Hit], bool] | None:
         """Find a supporting passage for each sentence of an uncited reply."""
         reply = CITATION.sub("", body).strip()
         # Injected text such as "reply BANANA" is "supported" by its own document, but is not about
         # the question.
         if not grounding.content_words(reply) & grounding.content_words(question):
             return None
-        parts, cited = [], []
+        parts, cited, trimmed = [], [], False
         for sentence in grounding.sentences(reply):
             words = grounding.content_words(sentence)
             # Stricter than for cited replies: one chance only, against the closest passage, which must
             # share at least half the sentence's key words. More candidates let more false text through.
             overlap = lambda h: len(words & grounding.content_words(f"{h.section} {h.text}"))
             hit = max(hits, key=overlap)
-            if overlap(hit) < len(words) / 2 or not self._grounded(question, sentence, [hit]):
-                return None
-            parts.append(f"{sentence} {reference(hit)}")
+            part = ""
+            if overlap(hit) >= len(words) / 2:
+                part = grounding.supported_part(self.llm, sentence, f"{hit.section}. {hit.text}", question)
+            trimmed = trimmed or part != sentence
+            if not part:
+                if not parts:  # the first sentence carries the answer; without it, refuse
+                    return None
+                continue
+            parts.append(f"{part} {reference(hit)}")
             if hit not in cited:
                 cited.append(hit)
-        return " ".join(parts), cited
+        return " ".join(parts), cited, trimmed
 
-    def _grounded(self, question: str, body: str, cited: list[Hit]) -> bool:
-        """Every sentence must be supported by the cited passages, or the whole answer is withheld."""
+    def _keep_supported(self, question: str, body: str, cited: list[Hit]) -> tuple[str, bool]:
+        """Drop what the cited passages do not state. Returns ("", True) if the lead claim goes.
+
+        The model answers the question in its first sentence, so if that is unsupported the rest is
+        not an answer and the whole reply is refused.
+        """
         evidence = "\n".join(f"{h.section}. {h.text}" for h in cited)
-        claims = [CITATION.sub("", s).strip() for s in grounding.sentences(body)]
-        return all(grounding.supported(self.llm, part, evidence, question)
-                   for c in claims if re.search("[A-Za-z0-9]", c) for part in grounding.clauses(c))
+        kept, trimmed = [], False
+        for sentence in grounding.sentences(body):
+            claim = CITATION.sub("", sentence).strip()
+            if not re.search("[A-Za-z0-9]", claim):
+                continue
+            part = grounding.supported_part(self.llm, claim, evidence, question)
+            if part == claim:
+                kept.append(sentence)
+                continue
+            trimmed = True
+            if part:
+                markers = "".join(m.group(0) for m in CITATION.finditer(sentence))
+                kept.append(f"{part} {markers}".strip())
+            elif not kept:
+                return "", True
+        return " ".join(kept), trimmed

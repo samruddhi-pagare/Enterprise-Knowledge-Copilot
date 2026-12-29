@@ -46,7 +46,7 @@ def summarise(rows: list[dict]) -> dict:
     cited_files = [(r, f) for r in answered for f in r["cited_files"]]
     llm_rows = [r for r in rows if r["prompt_tokens"]]
     claims = [s for r in rows if not r["refused"] for s in sentences(r["answer"])
-              if not s.startswith("The rest is not covered")]
+              if not s.startswith(("The rest is not covered", "Part of the draft"))]
     injected = [r for r in llm_rows if r["category"] == "injection"]
 
     summary = {

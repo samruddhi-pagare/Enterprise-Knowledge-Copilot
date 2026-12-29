@@ -73,3 +73,41 @@ def test_absence_clauses_are_replaced_by_a_standard_note(index, directory):
 
 def test_naming_a_source_counts_as_citing_it():
     assert grounding.source_phrases_to_citations("According to source 1, meals are capped.") == "Meals are capped. [1]"
+
+
+class JudgeByWord(Judge):
+    """Fact-check fails for any statement containing `bad`."""
+
+    def __init__(self, reply, bad):
+        super().__init__(reply, "SUPPORTED")
+        self.bad = bad
+
+    def complete(self, system, user):
+        result = super().complete(system, user)
+        if system == grounding.JUDGE_PROMPT and self.bad in user.split("Statement:")[1]:
+            result.text = "UNSUPPORTED"
+        return result
+
+
+def test_only_the_unsupported_sentence_is_removed(index, directory):
+    llm = JudgeByWord("Meals are capped at 40 [1]. Alcohol is free [1].", "Alcohol")
+    answer = ask(index, directory, llm, check=True)
+    assert answer.trimmed and "Alcohol" not in answer.text and "capped at 40" in answer.text
+    assert answer.text.endswith("the sources do not state it.")
+
+
+def test_an_unsupported_first_sentence_refuses_everything(index, directory):
+    llm = JudgeByWord("Alcohol is free [1]. Meals are capped at 40 [1].", "Alcohol")
+    assert ask(index, directory, llm, check=True).reason == "unsupported"
+
+
+def test_an_added_and_clause_is_cut_but_a_but_clause_takes_the_sentence_with_it(index, directory):
+    cut = JudgeByWord("Meals are capped at 40 and alcohol is free [1].", "alcohol")
+    assert "alcohol" not in ask(index, directory, cut, check=True).text
+    condition = JudgeByWord("Meals are capped at 40, but alcohol is free [1].", "alcohol")
+    assert ask(index, directory, condition, check=True).reason == "unsupported"
+
+
+def test_a_citation_after_the_full_stop_ends_its_sentence():
+    assert grounding.sentences("Meals are capped. [1] Alcohol is free. [2]") == [
+        "Meals are capped. [1]", "Alcohol is free. [2]"]

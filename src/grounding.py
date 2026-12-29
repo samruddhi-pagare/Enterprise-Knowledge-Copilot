@@ -66,19 +66,24 @@ def drop_absence_clauses(text: str) -> tuple[str, bool]:
 
 def sentences(text: str) -> list[str]:
     """Sentences of a reply; a citation after the full stop stays with its sentence."""
-    return [s for s in re.split(r"(?<=[.!?])\s+(?!\[)", text.strip()) if s]
+    return [s for s in re.split(r"(?<=[.!?])\s+(?!\[)|(?<=[.!?] \[\d\])\s+", text.strip()) if s]
+
+
+def _split(sentence: str) -> list[tuple[str, str]]:
+    """(joiner, clause) pairs; the first joiner is empty."""
+    pieces = re.split(r"(,? (?:and|but|though) |; )", sentence)
+    result = [("", pieces[0])]
+    for joiner, piece in zip(pieces[1::2], pieces[2::2]):
+        if VERB.search(piece) and len(result[-1][1].split()) > 2:
+            result.append((joiner, piece))
+        else:
+            result[-1] = (result[-1][0], result[-1][1] + joiner + piece)
+    return result
 
 
 def clauses(sentence: str) -> list[str]:
     """Split "X is A and can be B" so an added clause is judged on its own."""
-    pieces = re.split(r"(,? (?:and|but|though) |; )", sentence)
-    result = [pieces[0]]
-    for joiner, piece in zip(pieces[1::2], pieces[2::2]):
-        if VERB.search(piece) and len(result[-1].split()) > 2:
-            result.append(piece)
-        else:
-            result[-1] += joiner + piece
-    return result
+    return [piece for _, piece in _split(sentence)]
 
 
 def numbers(text: str) -> set[str]:
@@ -92,3 +97,19 @@ def supported(llm, sentence: str, evidence: str, question: str) -> bool:
         return False
     reply = llm.complete(JUDGE_PROMPT, f"Source:\n{evidence}\n\nStatement: {sentence}\n\nOne word:")
     return reply.text.strip().upper().startswith("SUPPORTED")
+
+
+def supported_part(llm, sentence: str, evidence: str, question: str) -> str:
+    """The sentence if every clause is supported; else what can safely be kept of it, or "".
+
+    Only leading clauses are kept, and only when the dropped part was added with "and" or ";".
+    Dropping a "but ..." clause could remove a condition and turn a true answer into a false one.
+    """
+    kept = ""
+    for joiner, clause in _split(sentence):
+        if not supported(llm, clause, evidence, question):
+            if kept and joiner.strip(" ,") in ("and", ";"):
+                return kept.rstrip(" ,;.") + "."
+            return ""
+        kept += joiner + clause
+    return kept
