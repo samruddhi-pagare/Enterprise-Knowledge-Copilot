@@ -1,6 +1,7 @@
 """Users, roles and document access lists.
 
-v1 has no authentication: the caller's user id is taken as given (see docs/DECISIONS.md, ADR-5).
+These functions trust the user id they are given. The CLI and web app sign the user in first
+with the demo-only check in auth.py (docs/DECISIONS.md, ADR-9).
 """
 import json
 from pathlib import Path

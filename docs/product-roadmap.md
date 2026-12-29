@@ -17,6 +17,9 @@ however it ranks.
 
 ## Now: make the demo trustworthy
 
+Built in Step 2 (scores kept as set beforehand). Groundedness and false refusals are only partly solved:
+see the [evaluation report](evaluation-report.md).
+
 | Item | R | I | C | E | RICE | Note |
 |---|---|---|---|---|---|---|
 | New unseen test questions | 10 | 2 | 100% | 0.5 | 40 | Do first: without it, no change below can be judged |

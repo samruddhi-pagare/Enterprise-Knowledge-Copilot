@@ -37,6 +37,17 @@ flowchart TD
     end
 ```
 
+## Checking an answer (added in Step 2)
+
+1. Sentences saying the sources lack something are removed and replaced by one standard note.
+2. Cited replies: every number must appear in the cited passages, and the local model must judge every
+   clause supported.
+3. Uncited replies: each sentence must share a word with the question as a whole reply, and pass the same
+   check against its closest passage, which then becomes its citation.
+4. Otherwise the whole answer is refused.
+
+Code: `src/grounding.py`. Sign-in (`src/auth.py`, demo-only) sits in front of the CLI and web app.
+
 ## Permission model
 
 - Six roles: `employee`, `manager`, `hr`, `finance`, `it_security`, `product`.

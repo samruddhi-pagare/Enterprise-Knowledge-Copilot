@@ -88,6 +88,19 @@ evaluation measures whether cited files are the expected ones.
 - **ADR-6:** requiring a citation blocks some bad replies but also rejects correct uncited ones. The
   threshold rejected one correct passage on the test split (score 0.638 against 0.64).
 
+## ADR-10: A second model call checks each answer
+
+**Why:** a citation shows where to look, not that the passage says it. Numbers must appear in the cited
+passage, and the local model must judge every clause as supported, or the answer is withheld. Uncited
+replies are accepted only if each sentence passes against the closest passage.
+
+**Rejected, on dev pairs:** number matching alone (caught 22 of 63); word overlap (caught 7 to 55 and
+blocked 2 to 21 true answers depending on the cut-off); a second judge prompt (more complexity for little
+gain). A dedicated entailment model was not downloaded or tried.
+
+**Cost:** about 2 s more per answer, more refusals, and it still misses some claims
+(see the [evaluation report](evaluation-report.md)). Set `EKC_CHECK_GROUNDING=0` to turn it off.
+
 ## ADR-9: Demo-only local sign-in
 
 **Why:** before this, anyone could pick any user from a list, so the permission model could be skipped

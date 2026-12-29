@@ -8,6 +8,16 @@ Needs `requirements-dev.txt`, Ollama running and the model pulled. It builds a f
 `sample_data/`, runs every question, and writes `results/<date-time>.json` (every answer and the raw
 model output) and `.md` (summary).
 
+## Other scripts
+
+| Script | What it does |
+|---|---|
+| `regrade.py` | Re-scores saved runs with the hand grades in `grades.jsonl` (strict correctness) |
+| `replay.py RUN.json LABEL` | Re-runs answer logic on saved model replies, for paired comparisons |
+| `run_checks.py dev\|test` | Groundedness check on the labelled pairs |
+| `run_uncited.py dev\|test` | What the uncited-reply rule rescues and lets through |
+| `run_holdout.py LABEL` | The 16 frozen questions. Never tune on them |
+
 ## Question set (101)
 
 | Category | Count | Expected behaviour |
