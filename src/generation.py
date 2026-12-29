@@ -143,7 +143,8 @@ class Copilot:
             if not found:
                 return Answer(config.REFUSAL, True, refusal_reason,
                               check_seconds=time.perf_counter() - start, **usage)
-            text, cited, trimmed = found
+            text, cited, dropped = found
+            trimmed = trimmed or dropped
         check_seconds = time.perf_counter() - start if self.check_grounding else 0.0
         if gap:
             text += " The rest is not covered by your documents."

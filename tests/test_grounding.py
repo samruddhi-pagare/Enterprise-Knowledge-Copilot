@@ -111,3 +111,9 @@ def test_an_added_and_clause_is_cut_but_a_but_clause_takes_the_sentence_with_it(
 def test_a_citation_after_the_full_stop_ends_its_sentence():
     assert grounding.sentences("Meals are capped. [1] Alcohol is free. [2]") == [
         "Meals are capped. [1]", "Alcohol is free. [2]"]
+
+
+def test_the_note_survives_when_the_removed_sentence_held_the_only_citation(index, directory):
+    llm = JudgeByWord("Meals are capped at 40. Alcohol is free [1].", "Alcohol")
+    answer = ask(index, directory, llm, check=True)
+    assert answer.trimmed and answer.cited and answer.text.endswith("the sources do not state it.")
