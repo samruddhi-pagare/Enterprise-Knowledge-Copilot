@@ -135,5 +135,5 @@ class Copilot:
         """Every sentence must be supported by the cited passages, or the whole answer is withheld."""
         evidence = "\n".join(f"{h.section}. {h.text}" for h in cited)
         claims = [CITATION.sub("", s).strip() for s in grounding.sentences(body)]
-        return all(grounding.supported(self.llm, c, evidence, question)
-                   for c in claims if re.search("[A-Za-z0-9]", c))
+        return all(grounding.supported(self.llm, part, evidence, question)
+                   for c in claims if re.search("[A-Za-z0-9]", c) for part in grounding.clauses(c))

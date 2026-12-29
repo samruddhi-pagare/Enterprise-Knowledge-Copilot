@@ -32,8 +32,8 @@ def main(split: str) -> None:
             best = [h for h in gold if any(re.search(p, h.text) for p in q["required"])] or gold[:1]
             evidence = "\n".join(f"{h.section}. {h.text}" for h in best)
             start = time.perf_counter()
-            pair["passed"] = all(grounding.supported(copilot.llm, s, evidence, q["question"])
-                                 for s in grounding.sentences(pair["answer"]))
+            pair["passed"] = all(grounding.supported(copilot.llm, part, evidence, q["question"])
+                                 for s in grounding.sentences(pair["answer"]) for part in grounding.clauses(s))
             pair["seconds"] = time.perf_counter() - start
 
     bad = [p for p in pairs if not p["supported"]]

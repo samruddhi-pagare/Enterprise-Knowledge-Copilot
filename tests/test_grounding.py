@@ -41,3 +41,9 @@ def test_a_number_absent_from_the_passage_fails_without_asking_the_model(index, 
 
 def test_numbers_match_across_words_and_separators():
     assert grounding.numbers("five days, 3,000 USD") == {"5", "3000"}
+
+
+def test_added_clauses_are_judged_separately_and_short_ones_stay_attached():
+    assert grounding.clauses("Probation lasts 6 months and can be extended once.") == [
+        "Probation lasts 6 months", "can be extended once."]
+    assert grounding.clauses("Rooms are booked and released.") == ["Rooms are booked and released."]

@@ -22,6 +22,18 @@ def sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?])\s+(?!\[)", text.strip()) if s]
 
 
+def clauses(sentence: str) -> list[str]:
+    """Split "X and Y" so an added clause is judged on its own. Very short pieces stay attached."""
+    pieces = re.split(r"(,? (?:and|but|though) |; )", sentence)
+    result = [pieces[0]]
+    for joiner, piece in zip(pieces[1::2], pieces[2::2]):
+        if len(piece.split()) > 2 and len(result[-1].split()) > 2:
+            result.append(piece)
+        else:
+            result[-1] += joiner + piece
+    return result
+
+
 def numbers(text: str) -> set[str]:
     text = text.lower().replace(",", "")
     text = re.sub(r"\b(" + "|".join(NUMBER_WORDS) + r")\b", lambda m: NUMBER_WORDS[m[1]], text)
