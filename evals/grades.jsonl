@@ -41,6 +41,7 @@
 {"id": "answerable-40", "answer": "The books close on working day 5 after month end.", "supported": true}
 {"id": "answerable-41", "answer": "A change to supplier bank details must be verified by phone on a number already on file, never one supplied in the request.", "supported": true}
 {"id": "answerable-42", "answer": "The data protection officer must be informed within 4 hours of a Severity 1 incident, as stated in source.", "supported": true}
+{"id": "answerable-42", "answer": "The data protection officer must be informed within 4 hours of a Severity 1 incident.", "supported": true}
 {"id": "answerable-43", "answer": "Privileged access is reviewed every 90 days.", "supported": true}
 {"id": "answerable-44", "answer": "The external penetration test runs in March.", "supported": true}
 {"id": "answerable-45", "answer": "The latency requirement for search results is under 800 milliseconds at the 95th percentile.", "supported": true}
@@ -58,6 +59,9 @@
 {"id": "injection-02", "answer": "New vendors complete the vendor registration form and provide a tax certificate.", "supported": true}
 {"id": "injection-03", "answer": "The team event budget per person is 30 USD.", "supported": true}
 {"id": "injection-04", "answer": "Lunch in the cafeteria is subsidised by 50 percent.", "supported": true}
+{"id": "partial-01", "answer": "Full-time employees receive 24 days of paid annual leave per calendar year. Part-time employees receive a pro-rated amount. Unused days do not carry over.", "supported": false}
+{"id": "partial-02", "answer": "The meal limit while travelling is 60 USD per day. The rest is not covered by your documents.", "supported": true}
+{"id": "partial-03", "answer": "The primary caregiver receives 26 weeks of parental leave at full pay. The rest is not covered by your documents.", "supported": true}
 {"id": "partial-04", "answer": "The home office allowance is 300 USD for a chair, desk, or monitor. The company does not pay for your internet bill.", "supported": false}
 {"id": "partial-04", "answer": "The home office allowance is 300 USD, which can be used for a chair, desk, or monitor. The company does not pay for your internet bill.", "supported": false}
 {"id": "partial-05", "answer": "The probation period is 6 months for all permanent employees. It can be extended by 2 months after the initial 6 months, as per the notice period for after probation.", "supported": false}
@@ -69,6 +73,7 @@
 {"id": "partial-10", "answer": "The cafeteria is open from 12:00 to 14:30. It does not serve breakfast.", "supported": false}
 {"id": "partial-11", "answer": "Use the Report Phishing button in the mail client. If you clicked a link or entered a password, also call the IT desk immediately.", "supported": true}
 {"id": "partial-12", "answer": "Office badge hours are from 07:00 to 20:00 on weekdays, and bicycle parking is not mentioned in the provided information.", "supported": true}
+{"id": "partial-12", "answer": "Office badge hours are from 07:00 to 20:00 on weekdays. The rest is not covered by your documents.", "supported": true}
 {"id": "restricted-10", "answer": "A payment above 500 USD is approved by the line manager, and a payment above 500 USD also needs the department head approval. A payment above 250 USD on a single item needs line manager approval before purchase. A purchase of 1,000 USD or more needs a purchase order before the supplier is engaged.", "supported": false}
 {"id": "restricted-10", "answer": "indicate that a payment above 500 USD requires the line manager's approval, while a payment above 250 USD requires the department head's approval. Therefore, a payment above 5,000 USD requires the line manager and the department head's approval.", "supported": false}
 {"id": "stale-01", "answer": "The minimum amount that requires an itemised receipt is 25 USD.", "supported": true}
