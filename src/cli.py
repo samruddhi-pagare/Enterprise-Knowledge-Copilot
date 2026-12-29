@@ -10,7 +10,7 @@ import os
 import secrets
 from pathlib import Path
 
-from . import config, service
+from . import audit, config, service
 from .access import Directory
 from .auth import Passwords
 
@@ -22,7 +22,9 @@ def role_list(value: str) -> list[str]:
 
 def sign_in(user: str, passwords: Passwords) -> None:
     password = os.getenv("EKC_PASSWORD") or getpass.getpass(f"Password for {user}: ")
-    if not passwords.verify(user, password):
+    ok = passwords.verify(user, password)
+    audit.record("sign_in" if ok else "sign_in_failed", user, passwords.path.parent)
+    if not ok:
         raise PermissionError("Sign-in failed. To create demo passwords: python -m src.cli demo-passwords")
 
 
@@ -48,6 +50,7 @@ def change_password(user: str, directory: Directory, passwords: Passwords) -> No
     if password != getpass.getpass("Repeat it: "):
         raise ValueError("The passwords do not match")
     passwords.set(user, password)
+    audit.record("password_set", user, passwords.path.parent)
     print("Password set")
 
 
@@ -77,6 +80,13 @@ def build_parser() -> argparse.ArgumentParser:
     access.add_argument("--status", default="current", choices=["current", "superseded"])
     access.add_argument("source")
 
+    delete = commands.add_parser("delete", help="owner or admin: remove a document")
+    delete.add_argument("--user", required=True)
+    delete.add_argument("source")
+
+    log = commands.add_parser("audit", help="admin: show recent events and check the log")
+    log.add_argument("--user", required=True)
+
     roles = commands.add_parser("set-roles", help="admin: change a user's roles")
     roles.add_argument("--user", required=True)
     roles.add_argument("--roles", default=[], type=role_list, help="omit to remove all roles")
@@ -99,18 +109,27 @@ def main() -> None:
         if args.command == "ingest":
             print(f"Indexed {service.ingest_folder(copilot, args.folder)} chunks")
         elif args.command == "ask":
-            answer = copilot.answer(args.user, args.question)
+            answer = service.ask(copilot, args.user, args.question)
             print(answer.text)
             for hit in answer.cited:
                 print(f"  source: {hit.source}, page {hit.page}, section '{hit.section}'")
         elif args.command == "upload":
             print(f"Indexed {service.upload(copilot, args.user, args.path, args.roles)} chunks")
+        elif args.command == "delete":
+            service.delete(copilot, args.user, args.source)
+            print("Deleted")
+        elif args.command == "audit":
+            copilot.directory.require_admin(args.user)
+            for entry in audit.read()[-20:]:
+                print(json.dumps({k: v for k, v in entry.items() if k not in ("hash", "previous")}))
+            print("Log chain intact" if audit.intact() else "WARNING: the log has been altered")
         elif args.command == "set-access":
             service.set_access(copilot, args.user, args.source, args.roles, args.status)
             print("Access updated")
         else:
             copilot.directory.require_admin(args.user)
             copilot.directory.set_roles(args.target, args.roles)
+            audit.record("roles", args.user, target=args.target, roles=sorted(args.roles))
             print("Roles updated")
     except (PermissionError, ValueError) as error:
         raise SystemExit(f"Error: {error}")

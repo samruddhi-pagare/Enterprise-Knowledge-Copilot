@@ -25,6 +25,8 @@ class Directory:
         data_dir = data_dir or config.DATA_DIR
         self.users_path = data_dir / "users.json"
         self.acl_path = data_dir / "acl.json"
+        self.deleted_path = data_dir / "deleted.json"
+        self.data_dir = data_dir
 
     def users(self) -> dict:
         return _load(self.users_path)
@@ -46,8 +48,31 @@ class Directory:
 
     def set_document(self, source: str, roles: list[str], owner: str, status: str = "current") -> None:
         _check_roles(roles)
-        entry = {"roles": sorted(set(roles)), "owner": owner, "status": status}
+        entry = {**self.documents().get(source, {}),
+                 "roles": sorted(set(roles)), "owner": owner, "status": status}
         _save(self.acl_path, {**self.documents(), source: entry})
+        if source in self.deleted():
+            _save(self.deleted_path, {k: v for k, v in self.deleted().items() if k != source})
+
+    def describe(self, source: str, **info) -> None:
+        """Add facts about a document (chunk count, content hash). Never changes who can read it."""
+        documents = self.documents()
+        documents[source] = {**documents[source], **info}
+        _save(self.acl_path, documents)
+
+    def deleted(self) -> dict:
+        return _load(self.deleted_path)
+
+    def remove_document(self, source: str, by: str) -> None:
+        _save(self.acl_path, {k: v for k, v in self.documents().items() if k != source})
+        _save(self.deleted_path, {**self.deleted(), source: by})
+
+    def check_delete(self, user: str, source: str) -> None:
+        entry = self.documents().get(source)
+        allowed = entry and (config.ADMIN_ROLE in self.roles(user)
+                             or (entry["owner"] == user and set(self.roles(user)) - {"employee"}))
+        if not allowed:  # same message for missing and forbidden, so names are not confirmed
+            raise PermissionError("Only the owner or an administrator can delete this document")
 
     def require_admin(self, user: str) -> None:
         if config.ADMIN_ROLE not in self.roles(user):

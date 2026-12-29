@@ -32,7 +32,9 @@ class Passwords:
 
     def _write(self, data: dict) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        temporary = self.path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        temporary.replace(self.path)  # a crash mid-write cannot leave half a file
 
     def has(self, user: str) -> bool:
         return user in self._read()
@@ -40,6 +42,8 @@ class Passwords:
     def set(self, user: str, password: str) -> None:
         if len(password) < MIN_LENGTH:
             raise ValueError(f"Use at least {MIN_LENGTH} characters")
+        if user.lower() in password.lower():
+            raise ValueError("The password must not contain the user name")
         salt = secrets.token_bytes(16)
         entry = {"salt": salt.hex(), "hash": _hash(password, salt).hex(), "failures": 0, "locked_until": 0}
         self._write({**self._read(), user: entry})

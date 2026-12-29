@@ -59,6 +59,23 @@ class Index:
                         **_access_fields(roles, status)} for c in chunks],
         )
 
+    def delete(self, source: str) -> None:
+        self.collection.delete(where={"source": source})
+
+    def passages(self, source: str, roles: list[str]) -> list[Hit]:
+        """One document's passages, only if the roles may read it."""
+        if not set(roles) & set(config.ROLES):
+            return []
+        stored = self.collection.get(where={"source": source})
+        rows = sorted(zip(stored["ids"], stored["documents"], stored["metadatas"]),
+                      key=lambda row: int(row[0].rsplit(":", 1)[1]))
+        hits = []
+        for _, text, meta in rows:
+            readers = [r for r in config.ROLES if meta[f"role_{r}"]]
+            if set(readers) & set(roles):
+                hits.append(Hit(meta["source"], meta["page"], meta["section"], text, 1.0, readers))
+        return hits
+
     def set_access(self, source: str, roles: list[str], status: str) -> None:
         """Change who can read a document without re-embedding it."""
         ids = self.collection.get(where={"source": source})["ids"]

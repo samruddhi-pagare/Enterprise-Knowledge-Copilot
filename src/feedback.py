@@ -10,10 +10,10 @@ from . import config
 
 
 def record(user: str, question: str, answer: str, refused: bool, helpful: bool,
-           data_dir: Path | None = None) -> None:
+           data_dir: Path | None = None, comment: str = "") -> None:
     path = (data_dir or config.DATA_DIR) / "feedback.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     entry = {"time": datetime.now().isoformat(timespec="seconds"), "user": user, "question": question,
-             "answer": answer, "refused": refused, "helpful": helpful}
+             "answer": answer, "refused": refused, "helpful": helpful, "comment": comment}
     with path.open("a", encoding="utf-8") as file:
         file.write(json.dumps(entry) + "\n")

@@ -24,6 +24,9 @@ THRESHOLD = float(os.getenv("EKC_THRESHOLD", "0.64"))
 # Second model call that withholds answers the cited passages do not state.
 CHECK_GROUNDING = os.getenv("EKC_CHECK_GROUNDING", "1") == "1"
 
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+SESSION_MINUTES = 30  # idle time before the web app signs a user out
+
 ROLES = ("employee", "manager", "hr", "finance", "it_security", "product")
 ADMIN_ROLE = "it_security"
 REFUSAL = "I can't find this in your documents."
