@@ -87,3 +87,15 @@ evaluation measures whether cited files are the expected ones.
   larger model is the first experiment to run.
 - **ADR-6:** requiring a citation blocks some bad replies but also rejects correct uncited ones. The
   threshold rejected one correct passage on the test split (score 0.638 against 0.64).
+
+## ADR-9: Demo-only local sign-in
+
+**Why:** before this, anyone could pick any user from a list, so the permission model could be skipped
+with one click. Passwords are set on the machine, stored as salted scrypt hashes in the gitignored
+`data/` folder, and an account locks for 5 minutes after 5 failures.
+
+**Rejected:** SSO or an identity provider (the right answer for real use; needs a tenant and setup).
+Passwords in a config file (would end up committed). A sign-in library (more dependency for a demo).
+
+**Limits:** no MFA, expiry, password recovery or audit trail. Anyone with access to the machine's files
+can read the documents or reset passwords. A refresh of the web page signs you out.

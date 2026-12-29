@@ -1,13 +1,54 @@
-"""Command line interface: python -m src.cli --help"""
+"""Command line interface: python -m src.cli --help
+
+Commands that act as a user ask for that user's password (demo-only sign-in, see src/auth.py).
+It is read from a hidden prompt, or from EKC_PASSWORD for scripts.
+"""
 import argparse
+import getpass
+import json
+import os
+import secrets
 from pathlib import Path
 
 from . import config, service
+from .access import Directory
+from .auth import Passwords
 
 
 def role_list(value: str) -> list[str]:
     """Comma-separated, so the option cannot swallow the argument that follows it."""
     return [role.strip() for role in value.split(",") if role.strip()]
+
+
+def sign_in(user: str, passwords: Passwords) -> None:
+    password = os.getenv("EKC_PASSWORD") or getpass.getpass(f"Password for {user}: ")
+    if not passwords.verify(user, password):
+        raise PermissionError("Sign-in failed. To create demo passwords: python -m src.cli demo-passwords")
+
+
+def create_demo_passwords(directory: Directory, passwords: Passwords) -> None:
+    """Give every user without a password a random one, shown once and never written to disk."""
+    users = directory.users() or json.loads((config.SAMPLE_DIR / "users.json").read_text(encoding="utf-8"))
+    missing = [user for user in sorted(users) if not passwords.has(user)]
+    for user in missing:
+        password = secrets.token_urlsafe(12)
+        passwords.set(user, password)
+        print(f"{user:16s} {password}")
+    print("DEMO ONLY. Copy these now; they are not shown again." if missing else
+          f"Every user already has a password. To reset all, delete {passwords.path}")
+
+
+def change_password(user: str, directory: Directory, passwords: Passwords) -> None:
+    users = directory.users() or json.loads((config.SAMPLE_DIR / "users.json").read_text(encoding="utf-8"))
+    if user not in users:
+        raise ValueError(f"Unknown user: {user}")
+    if passwords.has(user):
+        sign_in(user, passwords)
+    password = getpass.getpass("New password: ")
+    if password != getpass.getpass("Repeat it: "):
+        raise ValueError("The passwords do not match")
+    passwords.set(user, password)
+    print("Password set")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -16,6 +57,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     ingest = commands.add_parser("ingest", help="index a folder (default: sample_data)")
     ingest.add_argument("folder", nargs="?", type=Path, default=config.SAMPLE_DIR)
+
+    commands.add_parser("demo-passwords", help="create random demo passwords, shown once")
+    password = commands.add_parser("set-password", help="set or change one user's password")
+    password.add_argument("--user", required=True)
 
     ask = commands.add_parser("ask", help="ask a question as a user")
     ask.add_argument("--user", required=True)
@@ -41,8 +86,16 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
-    copilot = service.build_copilot()
     try:
+        if args.command == "demo-passwords":
+            create_demo_passwords(Directory(), Passwords())
+            return
+        if args.command == "set-password":
+            change_password(args.user, Directory(), Passwords())
+            return
+        if args.command != "ingest":
+            sign_in(args.user, Passwords())
+        copilot = service.build_copilot()
         if args.command == "ingest":
             print(f"Indexed {service.ingest_folder(copilot, args.folder)} chunks")
         elif args.command == "ask":

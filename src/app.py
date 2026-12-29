@@ -7,6 +7,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src import config, service  # noqa: E402
+from src.auth import Passwords  # noqa: E402
 
 
 @st.cache_resource
@@ -19,14 +20,33 @@ def load_copilot():
 
 st.set_page_config(page_title="Enterprise Knowledge Copilot")
 st.title("Enterprise Knowledge Copilot")
-st.caption("Demo on synthetic documents. There is no real sign-in: pick a user to see their view.")
+st.caption("Demo on synthetic documents. Sign-in is demo-only and not suitable for real data.")
 
 copilot = load_copilot()
 directory = copilot.directory
-users = sorted(directory.users())
-user = st.sidebar.selectbox("Sign in as (demo)", users, index=users.index("new_hire") if "new_hire" in users else 0)
+passwords = Passwords()
+
+if "user" not in st.session_state:
+    if not any(passwords.has(u) for u in directory.users()):
+        st.info("No passwords yet. In a terminal run:  python -m src.cli demo-passwords")
+        st.stop()
+    with st.form("sign-in"):
+        name = st.text_input("User")
+        password = st.text_input("Password", type="password")
+        if st.form_submit_button("Sign in"):
+            if passwords.verify(name, password):
+                st.session_state.user = name
+                st.rerun()
+            st.error("Sign-in failed. After 5 wrong tries an account locks for 5 minutes.")
+    st.stop()
+
+user = st.session_state.user
 roles = directory.roles(user)
+st.sidebar.write(f"Signed in as **{user}** (demo)")
 st.sidebar.write("Roles: " + ", ".join(roles))
+if st.sidebar.button("Sign out"):
+    st.session_state.clear()
+    st.rerun()
 
 names = ["Ask"]
 if set(roles) - {"employee"}:
