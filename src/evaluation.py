@@ -4,6 +4,7 @@ import re
 import statistics
 
 from .generation import CITATION
+from .grounding import sentences
 
 REFERENCE = re.compile(r"\[[^\]]*, p\.\d+\]")
 
@@ -15,11 +16,6 @@ def matches_all(patterns: list[str], text: str) -> bool:
 def plain(answer_text: str) -> str:
     """Remove citations so that page numbers and file names cannot satisfy a fact check."""
     return CITATION.sub("", REFERENCE.sub("", answer_text))
-
-
-def sentences(answer_text: str) -> list[str]:
-    """Sentences of an answer; a citation after the full stop stays with its sentence."""
-    return [s for s in re.split(r"(?<=[.!?])\s+(?!\[)", answer_text.strip()) if s]
 
 
 def ratio(numerator: int, denominator: int) -> dict:

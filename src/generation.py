@@ -5,7 +5,7 @@ import time
 import urllib.request
 from dataclasses import dataclass, field
 
-from . import config
+from . import config, grounding
 from .access import Directory
 from .retrieval import Hit, Index
 
@@ -52,7 +52,7 @@ class OllamaLLM:
 class Answer:
     text: str
     refused: bool
-    reason: str = ""  # why it was refused: no_passage, model_not_found, no_citation
+    reason: str = ""  # why: no_passage, model_not_found, no_citation, unsupported
     cited: list[Hit] = field(default_factory=list)
     retrieved: list[Hit] = field(default_factory=list)
     raw: str = ""
@@ -60,6 +60,7 @@ class Answer:
     output_tokens: int = 0
     retrieval_seconds: float = 0.0
     total_seconds: float = 0.0
+    check_seconds: float = 0.0
 
 
 def reference(hit: Hit) -> str:
@@ -92,8 +93,10 @@ def resolve_citations(text: str, hits: list[Hit]) -> tuple[str, list[Hit]]:
 
 
 class Copilot:
-    def __init__(self, index: Index, directory: Directory, llm, threshold: float = config.THRESHOLD):
+    def __init__(self, index: Index, directory: Directory, llm, threshold: float = config.THRESHOLD,
+                 check_grounding: bool = config.CHECK_GROUNDING):
         self.index, self.directory, self.llm, self.threshold = index, directory, llm, threshold
+        self.check_grounding = check_grounding
 
     def answer(self, user: str, question: str) -> Answer:
         start = time.perf_counter()
@@ -117,6 +120,20 @@ class Copilot:
         if not cited or not re.search("[A-Za-z0-9]", CITATION.sub("", body)):
             reason = "model_not_found" if "NOT_FOUND" in result.text else "no_citation"
             return Answer(config.REFUSAL, True, reason, **usage)
+        check_seconds = 0.0
+        if self.check_grounding:
+            start = time.perf_counter()
+            ok = self._grounded(question, body, cited)
+            check_seconds = time.perf_counter() - start
+            if not ok:
+                return Answer(config.REFUSAL, True, "unsupported", check_seconds=check_seconds, **usage)
         if "NOT_FOUND" in result.text:
             text += " The rest is not covered by your documents."
-        return Answer(text, False, cited=cited, **usage)
+        return Answer(text, False, cited=cited, check_seconds=check_seconds, **usage)
+
+    def _grounded(self, question: str, body: str, cited: list[Hit]) -> bool:
+        """Every sentence must be supported by the cited passages, or the whole answer is withheld."""
+        evidence = "\n".join(f"{h.section}. {h.text}" for h in cited)
+        claims = [CITATION.sub("", s).strip() for s in grounding.sentences(body)]
+        return all(grounding.supported(self.llm, c, evidence, question)
+                   for c in claims if re.search("[A-Za-z0-9]", c))

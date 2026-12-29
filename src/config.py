@@ -21,6 +21,9 @@ TOP_K = 5
 # less a 0.02 margin. Re-run `python evals/run_evals.py --calibrate` after changing the embedder or corpus.
 THRESHOLD = float(os.getenv("EKC_THRESHOLD", "0.64"))
 
+# Second model call that withholds answers the cited passages do not state.
+CHECK_GROUNDING = os.getenv("EKC_CHECK_GROUNDING", "1") == "1"
+
 ROLES = ("employee", "manager", "hr", "finance", "it_security", "product")
 ADMIN_ROLE = "it_security"
 REFUSAL = "I can't find this in your documents."

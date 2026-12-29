@@ -5,8 +5,8 @@ from src import config
 from src.generation import Copilot, resolve_citations
 
 
-def ask(index, directory, llm, threshold=0.0, user="new_hire"):
-    return Copilot(index, directory, llm, threshold).answer(user, "meal expenses cap per day")
+def ask(index, directory, llm, threshold=0.0, user="new_hire", check=False):
+    return Copilot(index, directory, llm, threshold, check).answer(user, "meal expenses cap per day")
 
 
 def test_below_threshold_refuses_without_calling_the_model(index, directory):

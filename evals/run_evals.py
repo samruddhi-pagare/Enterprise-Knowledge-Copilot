@@ -84,6 +84,7 @@ def run_question(copilot, q, manifest) -> dict:
         "output_tokens": answer.output_tokens,
         "retrieval_seconds": answer.retrieval_seconds,
         "total_seconds": answer.total_seconds,
+        "check_seconds": answer.check_seconds,
     }
 
 
@@ -101,6 +102,7 @@ def run_config(copilot) -> dict:
         "chunk_overlap": config.CHUNK_OVERLAP,
         "top_k": config.TOP_K,
         "threshold": copilot.threshold,
+        "grounding_check": copilot.check_grounding,
         "documents": len(copilot.directory.documents()),
         "chunks": copilot.index.collection.count(),
         "machine": f"{platform.system()} {platform.release()}, {platform.processor()}, CPU only",
