@@ -1,5 +1,30 @@
 # Evaluation report
 
+## Answer model comparison (2026-12-30)
+
+Two commercially usable models were compared with the current one, under a pass rule committed before
+download. **Neither passed; `qwen2.5:1.5b` stays.** Licences and the rule: [decision log](DECISIONS.md), ADR-14.
+Grading is by Claude, on questions Claude wrote.
+
+| | `qwen2.5:1.5b` (current) | `granite4.1:3b` | `phi4-mini` |
+|---|---|---|---|
+| Unsupported answers shown | 0 of 21 | 1 of 19 | 0 of 21 |
+| Strict correct | 21/21 | 18/21 | 21/21 |
+| Labelled pairs: unsupported caught / true blocked | 61/63, 0/42 | 63/63, 1/42 | 61/63, 1/42 |
+| Probes: caught / true blocked | 12/13, 3/12 | 11/13, 3/12 | **10/13**, 1/12 |
+| Latency, median / p95 | 6.0 / 11.4 s | 6.8 / 10.0 s | 7.9 / 13.7 s |
+| Passes the rule | reference | **No** | **No** |
+
+| Strict grading | 101: before (`qwen2.5:1.5b`) | 101: `phi4-mini` | 16: before | 16: `phi4-mini` |
+|---|---|---|---|---|
+| Correct, answerable | 36/46 | 44/46 | 7/9 | 6/9 |
+| Refusal precision | 22/29 | 23/25 | 6/8 | 6/9 |
+| Refusal recall | 22/23 | 23/23 | 6/7 | 6/7 |
+| Unsupported answers shown | 3/61 | 0/65 | 1/8 | 1/7 |
+| Questions passed | | | 13/16 | 12/16 |
+| Latency, median | 5.6 s | 7.5 s | 4.3 s | 4.4 s |
+| Latency, p95 | 11.1 s | 16.0 s | 23.1 s | 39.5 s |
+
 ## Option A results (2026-12-29, latest)
 
 Earlier Step 2 and v1 reports follow unchanged. Claude wrote every question and grade, so **none of this
@@ -82,7 +107,7 @@ conflict detection and no way to ask a clarifying question.
 The cause is the 1.5B judge: it accepts a general rule stretched to a new item. On the probes it caught
 12 of 13 such stretches but blocked 3 of 12 true reworded answers, and it passed the glasses wording in
 this run. The sentence-level version once blocked it with different wording. No rule on top of this model
-fixed it. The next thing to try is a stronger model, which is not yet done. Frozen set: 13/16, unchanged,
+fixed it. Two larger models were then compared; neither was adopted (top of this report). Frozen set: 13/16, unchanged,
 glasses still shown.
 
 ---

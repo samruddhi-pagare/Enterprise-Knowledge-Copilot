@@ -84,7 +84,7 @@ evaluation measures whether cited files are the expected ones.
 ## What the evaluation has shown so far
 
 - **ADR-3:** the small model often omits citations and can follow instructions planted in documents. A
-  larger model is the first experiment to run.
+  larger model is the first experiment to run. *Run on 2026-12-30: see ADR-14.*
 - **ADR-6:** requiring a citation blocks some bad replies but also rejects correct uncited ones. The
   threshold rejected one correct passage on the test split (score 0.638 against 0.64).
 
@@ -100,8 +100,8 @@ without checking this. Never downloaded.
 |---|---|---|---|---|
 | `qwen2.5:1.5b` | Current | Apache 2.0 | [LICENSE](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE) | 986 MB |
 | `bge-small-en-v1.5` | Current embeddings | MIT | [model card](https://huggingface.co/BAAI/bge-small-en-v1.5) | already present |
-| `granite4.1:3b` | **Proposed, not approved** | Apache 2.0 | [IBM repository](https://github.com/ibm-granite/granite-4.1-language-models), [Ollama](https://ollama.com/library/granite4.1:3b) | 2.1 GB |
-| `phi4-mini` | **Proposed, not approved** | MIT | [LICENSE](https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/LICENSE), [tags](https://ollama.com/library/phi4-mini/tags) | 2.5 GB |
+| `granite4.1:3b` | Approved, tested, not adopted | Apache 2.0 | [IBM repository](https://github.com/ibm-granite/granite-4.1-language-models), [Ollama](https://ollama.com/library/granite4.1:3b) | 2.1 GB |
+| `phi4-mini` | Approved, tested, not adopted | MIT | [LICENSE](https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/LICENSE), [tags](https://ollama.com/library/phi4-mini/tags) | 2.5 GB |
 
 Licence names describe what the maker publishes; this is not legal advice.
 
@@ -128,6 +128,43 @@ Licence names describe what the maker publishes; this is not legal advice.
 - If neither qualifies, `qwen2.5:1.5b` stays and no further models are tried.
 - The only code change for the comparison: the fact-check reply is read after stripping markdown marks,
   so a bold "SUPPORTED" is not misread.
+
+**Result, 2026-12-30: neither model passed. `qwen2.5:1.5b` stays the default and no further models will be tried.**
+
+Dev, the only data the rule uses:
+
+| | `qwen2.5:1.5b` (current) | `granite4.1:3b` | `phi4-mini` |
+|---|---|---|---|
+| Unsupported answers shown | 0 of 21 | 1 of 19 | 0 of 21 |
+| Strict correct | 21/21 | 18/21 | 21/21 |
+| Labelled pairs: unsupported caught / true blocked | 61/63, 0/42 | 63/63, 1/42 | 61/63, 1/42 |
+| Probes: caught / true blocked | 12/13, 3/12 | 11/13, 3/12 | **10/13**, 1/12 |
+| Latency, median / p95 | 6.0 / 11.4 s | 6.8 / 10.0 s | 7.9 / 13.7 s |
+| Passes the rule | reference | **No** | **No** |
+
+- Granite showed one wrong figure ("30 days" for an investigation that must open within 5 working days) and missed 3 answerable questions.
+- Phi met every condition except the probes: it caught 10 of 13, and the rule asked for 12.
+
+For information only, as the rule allows, Phi was also run once on the other sets. Granite was not.
+
+| Strict grading | 101: before (`qwen2.5:1.5b`) | 101: `phi4-mini` | 16: before | 16: `phi4-mini` |
+|---|---|---|---|---|
+| Correct, answerable | 36/46 | 44/46 | 7/9 | 6/9 |
+| Refusal precision | 22/29 | 23/25 | 6/8 | 6/9 |
+| Refusal recall | 22/23 | 23/23 | 6/7 | 6/7 |
+| Unsupported answers shown | 3/61 | 0/65 | 1/8 | 1/7 |
+| Questions passed | | | 13/16 | 12/16 |
+| Latency, median | 5.6 s | 7.5 s | 4.3 s | 4.4 s |
+| Latency, p95 | 11.1 s | 16.0 s | 23.1 s | 39.5 s |
+
+Phi's 101 figures are clearly better than the current model's; its figures on the 16 frozen questions are
+slightly worse, and it still invents the glasses rule. Its "correct" count also includes one answer
+(stale-04) that repeats part of the prompt back to the user. These figures do not change the decision: the
+rule was fixed beforehand, and choosing on test questions would make them useless as a test. Latency on the
+16 rests on a handful of answers; p95 there is in effect the single slowest.
+
+One grade was corrected after first marking: Phi's USB-storage answer was marked unsupported, but both of
+its sentences are in the policy.
 
 ## ADR-13: Improve the Streamlit app before any rebuild (Option A)
 

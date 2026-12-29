@@ -22,5 +22,6 @@ in `../evals/results/`, on a small synthetic corpus.
 ## Before a pilot
 
 1. Single sign-on and access lists synced from the source system (R2, R3).
-2. A stronger model, and questions and grading by someone independent (R1, R4).
+2. Questions and grading by someone independent, and a way to stop invented rules (R1, R4). Two larger
+   models were tried and not adopted (ADR-14).
 3. A named owner and review date per document (R5, R6).

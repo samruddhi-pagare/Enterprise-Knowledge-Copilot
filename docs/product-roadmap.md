@@ -20,7 +20,7 @@ however it ranks.
 | Priority | Item | Why now | R | I | C | E | RICE |
 |---|---|---|---|---|---|---|---|
 | Must | Independent question set and grading | Every current figure is self-graded | 10 | 3 | 100% | 0.5 | 60 |
-| Must | Compare a stronger local model | Invention, missed citations and mix-ups are model behaviour | 10 | 3 | 80% | 1 | 24 |
+| Done | Compare a stronger local model | Neither candidate passed the rule (ADR-14); the current model stays | | | | | |
 | Should | Warn when current documents disagree | 1 of 3 handled | 5 | 3 | 50% | 2 | 3.8 |
 | Should | Handle vague questions | Confident answers to "Can I claim it?" | 6 | 2 | 50% | 1 | 6 |
 | Must | Five user interviews and a time-on-task baseline | The problem is still an assumption | 10 | 3 | 80% | 2 | 12 |

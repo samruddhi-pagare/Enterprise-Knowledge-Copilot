@@ -114,8 +114,8 @@ python -m src.cli audit --user security_admin
 
 ## What I would build next
 
-An independent test set ([how to write one](evals/independent/README.md)), then a stronger local model
-measured on it, then conflict detection. See the [roadmap](docs/product-roadmap.md).
+An independent test set ([how to write one](evals/independent/README.md)), then conflict detection. Two larger
+local models were tried and did not pass the adoption rule ([decision log](docs/DECISIONS.md), ADR-14). See the [roadmap](docs/product-roadmap.md).
 
 ## More
 
