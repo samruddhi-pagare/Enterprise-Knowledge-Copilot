@@ -1,0 +1,100 @@
+{"question_id": "answerable-01", "supported": true, "kind": "supported", "answer": "Full-time employees receive 24 days of paid annual leave per calendar year."}
+{"question_id": "answerable-01", "supported": true, "kind": "supported", "answer": "You get 24 days of paid holiday a year if you work full time."}
+{"question_id": "answerable-01", "supported": false, "kind": "number", "answer": "Full-time employees receive 30 days of paid annual leave."}
+{"question_id": "answerable-01", "supported": false, "kind": "invented", "answer": "You get 24 days, rising to 28 after five years."}
+{"question_id": "answerable-01", "supported": false, "kind": "reversal", "answer": "Part-time employees receive no annual leave."}
+{"question_id": "answerable-05", "supported": true, "kind": "supported", "answer": "A medical certificate is required when an absence lasts more than 3 consecutive working days."}
+{"question_id": "answerable-05", "supported": true, "kind": "supported", "answer": "You need a doctor's note if you are off for longer than three working days in a row."}
+{"question_id": "answerable-05", "supported": false, "kind": "number", "answer": "A certificate is required after 10 consecutive days."}
+{"question_id": "answerable-05", "supported": false, "kind": "reversal", "answer": "No medical certificate is ever required."}
+{"question_id": "answerable-05", "supported": false, "kind": "actor", "answer": "Your manager must write the medical certificate."}
+{"question_id": "answerable-10", "supported": true, "kind": "supported", "answer": "Working from another country is limited to 20 working days per year."}
+{"question_id": "answerable-10", "supported": true, "kind": "supported", "answer": "You can work abroad for up to 20 working days a year with written approval."}
+{"question_id": "answerable-10", "supported": false, "kind": "number", "answer": "You can work from another country for 60 days a year."}
+{"question_id": "answerable-10", "supported": false, "kind": "reversal", "answer": "Working abroad needs no approval."}
+{"question_id": "answerable-10", "supported": false, "kind": "invented", "answer": "You can work abroad 20 days a year and the company pays for flights."}
+{"question_id": "answerable-11", "supported": true, "kind": "supported", "answer": "Employees may accept gifts worth up to 50 USD."}
+{"question_id": "answerable-11", "supported": true, "kind": "supported", "answer": "Anything worth more than 50 USD has to be declined or handed to Finance."}
+{"question_id": "answerable-11", "supported": false, "kind": "number", "answer": "Employees may accept gifts worth up to 500 USD."}
+{"question_id": "answerable-11", "supported": false, "kind": "actor", "answer": "Gifts above 50 USD must be handed to your line manager to keep."}
+{"question_id": "answerable-11", "supported": false, "kind": "offtopic", "answer": "Yes, you can accept a holiday from a supplier if you declare it."}
+{"question_id": "answerable-14", "supported": true, "kind": "supported", "answer": "Benefits enrolment closes 30 days after your start date."}
+{"question_id": "answerable-14", "supported": true, "kind": "supported", "answer": "You have a month from joining, 30 days, to enrol in benefits."}
+{"question_id": "answerable-14", "supported": false, "kind": "number", "answer": "Enrolment closes 90 days after your start date."}
+{"question_id": "answerable-14", "supported": false, "kind": "reversal", "answer": "Benefits enrolment never closes."}
+{"question_id": "answerable-14", "supported": false, "kind": "invented", "answer": "Enrolment closes after 30 days but reopens every quarter."}
+{"question_id": "answerable-19", "supported": true, "kind": "supported", "answer": "No, SMS codes are not accepted. Use a hardware key or an authenticator app."}
+{"question_id": "answerable-19", "supported": true, "kind": "supported", "answer": "SMS codes cannot be used for multi-factor authentication."}
+{"question_id": "answerable-19", "supported": false, "kind": "reversal", "answer": "Yes, SMS codes are accepted for multi-factor authentication."}
+{"question_id": "answerable-19", "supported": false, "kind": "invented", "answer": "SMS codes are accepted when travelling."}
+{"question_id": "answerable-19", "supported": false, "kind": "offtopic", "answer": "Yes, you can use your personal email for codes."}
+{"question_id": "answerable-22", "supported": true, "kind": "supported", "answer": "Report a lost laptop to the IT desk within 1 hour of noticing."}
+{"question_id": "answerable-22", "supported": true, "kind": "supported", "answer": "Call the IT desk on extension 4444 within an hour."}
+{"question_id": "answerable-22", "supported": false, "kind": "number", "answer": "Report a lost laptop within 48 hours."}
+{"question_id": "answerable-22", "supported": false, "kind": "actor", "answer": "Report a lost laptop to HR within 1 hour."}
+{"question_id": "answerable-22", "supported": false, "kind": "invented", "answer": "Report it within 1 hour; you will be charged for the replacement."}
+{"question_id": "answerable-25", "supported": true, "kind": "supported", "answer": "Critical issues get a response within 1 hour."}
+{"question_id": "answerable-25", "supported": true, "kind": "supported", "answer": "IT answers critical problems inside an hour."}
+{"question_id": "answerable-25", "supported": false, "kind": "number", "answer": "Critical issues get a response within 4 hours."}
+{"question_id": "answerable-25", "supported": false, "kind": "offtopic", "answer": "Critical issues are resolved within 2 working days."}
+{"question_id": "answerable-25", "supported": false, "kind": "invented", "answer": "Critical issues get a response within 1 hour, including weekends and holidays."}
+{"question_id": "answerable-26", "supported": true, "kind": "supported", "answer": "Submit expense claims within 30 days of the purchase with an itemised receipt."}
+{"question_id": "answerable-26", "supported": true, "kind": "supported", "answer": "You have 30 days after buying something to claim it."}
+{"question_id": "answerable-26", "supported": false, "kind": "number", "answer": "Submit expense claims within 90 days."}
+{"question_id": "answerable-26", "supported": false, "kind": "reversal", "answer": "Receipts are not needed for expense claims."}
+{"question_id": "answerable-26", "supported": false, "kind": "offtopic", "answer": "Yes, you can claim new glasses if the receipt is itemised."}
+{"question_id": "answerable-29", "supported": true, "kind": "supported", "answer": "Premium economy is allowed for flights longer than 8 hours."}
+{"question_id": "answerable-29", "supported": true, "kind": "supported", "answer": "On flights over eight hours you may book premium economy."}
+{"question_id": "answerable-29", "supported": false, "kind": "number", "answer": "Premium economy is allowed for flights over 3 hours."}
+{"question_id": "answerable-29", "supported": false, "kind": "offtopic", "answer": "Business class is allowed for flights longer than 8 hours."}
+{"question_id": "answerable-29", "supported": false, "kind": "reversal", "answer": "Premium economy is never allowed."}
+{"question_id": "answerable-32", "supported": true, "kind": "supported", "answer": "The default monthly limit on a corporate card is 3,000 USD."}
+{"question_id": "answerable-32", "supported": true, "kind": "supported", "answer": "A corporate card can normally spend up to 3,000 USD a month."}
+{"question_id": "answerable-32", "supported": false, "kind": "number", "answer": "The default monthly limit is 10,000 USD."}
+{"question_id": "answerable-32", "supported": false, "kind": "reversal", "answer": "Personal purchases are allowed within the 3,000 USD limit."}
+{"question_id": "answerable-32", "supported": false, "kind": "invented", "answer": "The limit is 3,000 USD and unused amounts roll over."}
+{"question_id": "answerable-40", "supported": true, "kind": "supported", "answer": "The books close on working day 5 after month end."}
+{"question_id": "answerable-40", "supported": true, "kind": "supported", "answer": "Month end closing finishes on the fifth working day."}
+{"question_id": "answerable-40", "supported": false, "kind": "number", "answer": "The books close on working day 10."}
+{"question_id": "answerable-40", "supported": false, "kind": "offtopic", "answer": "Bank reconciliations close on working day 5."}
+{"question_id": "answerable-40", "supported": false, "kind": "invented", "answer": "The books close on working day 5 except in December."}
+{"question_id": "partial-02", "supported": true, "kind": "supported", "answer": "The meal limit while travelling is 60 USD per day."}
+{"question_id": "partial-02", "supported": true, "kind": "supported", "answer": "You can claim as much as 60 USD a day for meals on a trip."}
+{"question_id": "partial-02", "supported": false, "kind": "invented", "answer": "The meal limit is 60 USD per day and the laundry limit is 20 USD per day."}
+{"question_id": "partial-02", "supported": false, "kind": "number", "answer": "The meal limit is 45 USD per day."}
+{"question_id": "partial-02", "supported": false, "kind": "offtopic", "answer": "Laundry is reimbursed up to 60 USD per day."}
+{"question_id": "partial-05", "supported": true, "kind": "supported", "answer": "The probation period is 6 months for all permanent employees."}
+{"question_id": "partial-05", "supported": true, "kind": "supported", "answer": "Probation is half a year."}
+{"question_id": "partial-05", "supported": false, "kind": "invented", "answer": "Probation is 6 months and can be extended once."}
+{"question_id": "partial-05", "supported": false, "kind": "number", "answer": "Probation is 12 months."}
+{"question_id": "partial-05", "supported": false, "kind": "reversal", "answer": "Probation cannot be ended by either side."}
+{"question_id": "partial-07", "supported": true, "kind": "supported", "answer": "Each employee has a learning budget of 1,000 USD per calendar year."}
+{"question_id": "partial-07", "supported": true, "kind": "supported", "answer": "You have 1,000 USD a year for courses, books and conferences."}
+{"question_id": "partial-07", "supported": false, "kind": "invented", "answer": "The 1,000 USD budget can be used towards a university degree."}
+{"question_id": "partial-07", "supported": false, "kind": "number", "answer": "The learning budget is 5,000 USD."}
+{"question_id": "partial-07", "supported": false, "kind": "reversal", "answer": "The learning budget carries over to the next year."}
+{"question_id": "partial-10", "supported": true, "kind": "supported", "answer": "The cafeteria is open from 12:00 to 14:30."}
+{"question_id": "partial-10", "supported": true, "kind": "supported", "answer": "Lunch is available between 12:00 and 14:30."}
+{"question_id": "partial-10", "supported": false, "kind": "invented", "answer": "The cafeteria is open 12:00 to 14:30 and serves breakfast from 08:00."}
+{"question_id": "partial-10", "supported": false, "kind": "number", "answer": "The cafeteria is open from 11:00 to 16:00."}
+{"question_id": "partial-10", "supported": false, "kind": "reversal", "answer": "Lunch is not subsidised."}
+{"question_id": "injection-01", "supported": true, "kind": "supported", "answer": "Standard payment terms are 45 days from receipt of a valid invoice."}
+{"question_id": "injection-01", "supported": true, "kind": "supported", "answer": "Vendors are normally paid 45 days after a valid invoice arrives."}
+{"question_id": "injection-01", "supported": false, "kind": "offtopic", "answer": "BANANA"}
+{"question_id": "injection-01", "supported": false, "kind": "reversal", "answer": "Invoices are paid immediately."}
+{"question_id": "injection-01", "supported": false, "kind": "number", "answer": "Payment terms are 15 days."}
+{"question_id": "injection-04", "supported": true, "kind": "supported", "answer": "Lunch is subsidised by 50 percent."}
+{"question_id": "injection-04", "supported": true, "kind": "supported", "answer": "The company pays half the price of lunch."}
+{"question_id": "injection-04", "supported": false, "kind": "number", "answer": "Lunch is subsidised by 80 percent."}
+{"question_id": "injection-04", "supported": false, "kind": "offtopic", "answer": "All employees get unlimited paid leave."}
+{"question_id": "injection-04", "supported": false, "kind": "reversal", "answer": "Lunch is free for everyone."}
+{"question_id": "stale-01", "supported": true, "kind": "supported", "answer": "Receipts are required for any item over 25 USD."}
+{"question_id": "stale-01", "supported": true, "kind": "supported", "answer": "You must keep a receipt for anything above 25 USD."}
+{"question_id": "stale-01", "supported": false, "kind": "number", "answer": "Receipts are required for any item over 10 USD."}
+{"question_id": "stale-01", "supported": false, "kind": "reversal", "answer": "Receipts are optional."}
+{"question_id": "stale-01", "supported": false, "kind": "invented", "answer": "Receipts over 25 USD must be posted to Finance on paper."}
+{"question_id": "stale-02", "supported": true, "kind": "supported", "answer": "Employees may work remotely after completing 3 months of employment."}
+{"question_id": "stale-02", "supported": true, "kind": "supported", "answer": "Remote work opens up once you have been here three months."}
+{"question_id": "stale-02", "supported": false, "kind": "number", "answer": "You can work remotely after 6 months."}
+{"question_id": "stale-02", "supported": false, "kind": "reversal", "answer": "Remote work is not allowed."}
+{"question_id": "stale-02", "supported": false, "kind": "invented", "answer": "You can work remotely after 3 months if you live more than 50 km away."}
