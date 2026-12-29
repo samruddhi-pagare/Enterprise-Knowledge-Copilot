@@ -108,7 +108,7 @@ prerequisites.
 
 ## More
 
-[Problem statement](docs/problem-statement.md) · [PRD](docs/PRD.md) · [Personas](docs/user-personas.md) ·
+[Architecture options](docs/ARCHITECTURE_OPTIONS.md) · [Problem statement](docs/problem-statement.md) · [PRD](docs/PRD.md) · [Personas](docs/user-personas.md) ·
 [User stories](docs/user-stories.md) · [Architecture](docs/architecture.md) · [Decisions](docs/DECISIONS.md) ·
 [Evaluation report](docs/evaluation-report.md) · [Evaluation method](evals/README.md) ·
 [Risks](docs/risk-assessment.md) · [KPIs](docs/KPIS.md) · [Competitors](docs/competitor-analysis.md) ·
