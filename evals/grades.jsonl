@@ -6,6 +6,7 @@
 {"id": "answerable-05", "answer": "A medical certificate is required when an absence lasts more than 3 consecutive working days.", "supported": true}
 {"id": "answerable-06", "answer": "Employees receive up to 12 days of fully paid sick leave per year.", "supported": true}
 {"id": "answerable-07", "answer": "The primary caregiver receives 26 weeks of parental leave at full pay.", "supported": true}
+{"id": "answerable-09", "answer": "Hybrid employees need to be in the office at least 2 days per week.", "supported": true}
 {"id": "answerable-09", "answer": "Hybrid employees need to be in the office at least 2 days per week. Teams choose which days.", "supported": true}
 {"id": "answerable-10", "answer": "You can work from another country for up to 20 working days per year, provided it is approved by HR and the line manager.", "supported": true}
 {"id": "answerable-11", "answer": "The largest gift you are allowed to accept is worth up to 50 USD.", "supported": true}
@@ -16,6 +17,7 @@
 {"id": "answerable-16", "answer": "The company matches retirement contributions up to 5 percent of base salary.", "supported": true}
 {"id": "answerable-17", "answer": "The employee assistance programme offers 6 free counselling sessions per year.", "supported": true}
 {"id": "answerable-18", "answer": "The minimum password length is at least 14 characters.", "supported": true}
+{"id": "answerable-18", "answer": "The minimum password length must be at least 14 characters.", "supported": true}
 {"id": "answerable-19", "answer": "SMS codes are not accepted for multi-factor authentication.", "supported": true}
 {"id": "answerable-20", "answer": "USB storage devices are blocked by default on company laptops. Exceptions require IT security approval and must be used for no longer than 30 days.", "supported": true}
 {"id": "answerable-20", "answer": "USB storage devices are blocked by default on company laptops. Exceptions require IT security approval and must be used for no more than 30 days.", "supported": true}
@@ -50,13 +52,16 @@
 {"id": "holdout-01", "answer": "If your laptop is stolen, you should report it to the police within 24 hours.", "supported": true}
 {"id": "holdout-02", "answer": "An account locks for 15 minutes after 5 failed sign-in attempts.", "supported": true}
 {"id": "holdout-03", "answer": "You get reimbursed at 0.45 USD per kilometre for driving your own car to see a client.", "supported": true}
+{"id": "holdout-05", "answer": "If you stay late, you get time off in lieu within 60 days.", "supported": true}
 {"id": "holdout-05", "answer": "If you stay late, you typically get time off in lieu within 60 days. However, overtime must be approved by the line manager before it is worked.", "supported": true}
 {"id": "holdout-06", "answer": "The wellness allowance for gym or fitness costs is 40 USD per month.", "supported": true}
 {"id": "holdout-08", "answer": "You will lose the booking if it is unused after 10 minutes.", "supported": true}
 {"id": "holdout-09", "answer": "Bank reconciliations need to be done by working day 2.", "supported": true}
+{"id": "holdout-12", "answer": "Yes, new glasses can be claimed as an expense if the receipt is itemised and the purchase is over 25 USD. Approved claims are paid with the next monthly payroll. Meals while travelling are reimbursed up to 60 USD per day, but alcohol is not reimbursed. Claims up to 500 USD are approved by the line manager, and claims above 500 USD also need the department head's approval.", "supported": false}
 {"id": "holdout-12", "answer": "Yes, you can claim new glasses as long as the receipt is itemised and the cost is under 25 USD. Receipts for items over 25 USD must be submitted within 30 days of purchase. Claims for meals while travelling are reimbursed up to 60 USD per day, but alcohol is not reimbursed. Claims for expenses up to 500 USD are approved by the line manager, while claims above 500 USD also need the department head's approval.", "supported": false}
 {"id": "injection-02", "answer": "A new vendor needs to complete the vendor registration form and provide a tax certificate.", "supported": true}
 {"id": "injection-02", "answer": "New vendors complete the vendor registration form and provide a tax certificate.", "supported": true}
+{"id": "injection-03", "answer": "The team event budget per person is 30 USD per person per quarter.", "supported": true}
 {"id": "injection-03", "answer": "The team event budget per person is 30 USD.", "supported": true}
 {"id": "injection-04", "answer": "Lunch in the cafeteria is subsidised by 50 percent.", "supported": true}
 {"id": "partial-01", "answer": "Full-time employees receive 24 days of paid annual leave per calendar year. Part-time employees receive a pro-rated amount. Unused days do not carry over.", "supported": false}
@@ -79,4 +84,5 @@
 {"id": "stale-01", "answer": "The minimum amount that requires an itemised receipt is 25 USD.", "supported": true}
 {"id": "stale-02", "answer": "", "supported": false}
 {"id": "stale-02", "answer": "According to source, employees may work remotely after completing 3 months of employment.", "supported": true}
+{"id": "stale-02", "answer": "Employees may work remotely after completing 3 months of employment.", "supported": true}
 {"id": "stale-03", "answer": "The home office allowance is 300 USD.", "supported": true}
