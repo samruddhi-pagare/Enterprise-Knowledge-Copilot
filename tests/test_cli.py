@@ -29,3 +29,14 @@ def test_a_command_acting_as_a_user_needs_their_password(tmp_path, monkeypatch):
     cli.sign_in("new_hire", passwords)
     with pytest.raises(PermissionError):
         cli.sign_in("security_admin", passwords)
+
+
+def test_ranking_metrics():
+    from src import evaluation
+
+    row = {"expect": "answer", "gold": ["b"], "retrieved_files": ["a", "b", "b", "c"], "refused": True,
+           "correct": False, "prompt_tokens": 0, "forbidden_hit": False, "passed": False,
+           "category": "x", "total_seconds": 1.0, "retrieval_seconds": 0.1, "output_tokens": 0}
+    summary = evaluation.summarise([row])
+    assert summary["mean_reciprocal_rank"]["value"] == 0.5
+    assert (summary["precision_at_1"]["n"], summary["precision_at_3"]["n"], summary["precision_at_3"]["of"]) == (0, 2, 3)

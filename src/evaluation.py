@@ -49,8 +49,18 @@ def summarise(rows: list[dict]) -> dict:
               if not s.startswith(("The rest is not covered", "Part of the draft"))]
     injected = [r for r in llm_rows if r["category"] == "injection"]
 
+    found = lambda r: [f in r["gold"] for f in r["retrieved_files"]]  # per retrieved chunk, best first
+    first = [next((1 / i for i, hit in enumerate(found(r), 1) if hit), 0) for r in with_gold]
     summary = {
         "questions": len(rows),
+        # Share of the top k chunks that come from an expected document. Low values are normal when
+        # the answer sits in one short section and k is larger than that.
+        **{f"precision_at_{k}": ratio(sum(sum(found(r)[:k]) for r in with_gold),
+                                      sum(len(found(r)[:k]) for r in with_gold)) for k in (1, 3, 5)},
+        "mean_reciprocal_rank": {"value": round(sum(first) / len(first), 3) if first else None,
+                                 "of": len(first)},
+        "all_sources_at_5": ratio(sum(set(r["gold"]) <= set(r["retrieved_files"][:5]) for r in with_gold),
+                                  len(with_gold)),
         **{f"recall_at_{k}": ratio(sum(bool(set(r["gold"]) & set(r["retrieved_files"][:k])) for r in with_gold),
                                    len(with_gold)) for k in (1, 3, 5)},
         "answer_correctness": ratio(sum(r["correct"] for r in answerable), len(answerable)),

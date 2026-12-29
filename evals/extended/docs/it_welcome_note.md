@@ -1,0 +1,2 @@
+# Passwords
+Passwords must be at least 12 characters.
