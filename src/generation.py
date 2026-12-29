@@ -150,9 +150,11 @@ class Copilot:
         parts, cited = [], []
         for sentence in grounding.sentences(reply):
             words = grounding.content_words(sentence)
-            closest = sorted(hits, key=lambda h: len(words & grounding.content_words(h.text)), reverse=True)
-            hit = next((h for h in closest[:2] if self._grounded(question, sentence, [h])), None)
-            if hit is None:
+            # Stricter than for cited replies: one chance only, against the closest passage, which must
+            # share at least half the sentence's key words. More candidates let more false text through.
+            overlap = lambda h: len(words & grounding.content_words(f"{h.section} {h.text}"))
+            hit = max(hits, key=overlap)
+            if overlap(hit) < len(words) / 2 or not self._grounded(question, sentence, [hit]):
                 return None
             parts.append(f"{sentence} {reference(hit)}")
             if hit not in cited:
