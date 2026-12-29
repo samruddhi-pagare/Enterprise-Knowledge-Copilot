@@ -1,12 +1,13 @@
 """Web UI: streamlit run src/app.py"""
 import sys
 import tempfile
+import textwrap
 from pathlib import Path
 
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src import config, service  # noqa: E402
+from src import config, feedback, service  # noqa: E402
 from src.auth import Passwords  # noqa: E402
 
 
@@ -55,21 +56,48 @@ if config.ADMIN_ROLE in roles:
     names.append("Manage access")
 tabs = dict(zip(names, st.tabs(names)))
 
+REFUSAL_HELP = {
+    "no_passage": "Nothing you have access to looked relevant enough to answer from.",
+    "model_not_found": "The closest passages did not contain the answer.",
+    "no_citation": "A draft answer could not be tied to a source, so it was withheld.",
+    "unsupported": "A draft answer said more than the sources do, so it was withheld.",
+}
+
+
+def show_answer(question: str, answer) -> None:
+    if answer.refused:
+        st.warning(f"**{answer.text}**\n\n{REFUSAL_HELP.get(answer.reason, '')}")
+        st.caption("Try naming the policy or using different words, or ask the team that owns the topic.")
+    else:
+        st.text(answer.text)  # plain text: document content is untrusted
+        st.caption("Check the passage before acting: an answer can be wrong even with a citation.")
+        st.subheader("Sources")
+        for hit in answer.cited:
+            with st.expander(f"{hit.source}, page {hit.page}: {hit.section}", expanded=len(answer.cited) == 1):
+                st.text(textwrap.fill(hit.text, 90))
+    st.caption(f"{answer.total_seconds:.1f}s")
+
+
+def rate(question: str, answer) -> None:
+    choice = st.feedback("thumbs", key=f"rating-{st.session_state.asked}")
+    if choice is not None and st.session_state.get("rated") != (st.session_state.asked, choice):
+        feedback.record(user, question, answer.text, answer.refused, helpful=choice == 1)
+        st.session_state.rated = (st.session_state.asked, choice)
+    if choice is not None:
+        st.caption("Thanks. Your rating is stored on this machine.")
+
+
 with tabs["Ask"]:
     with st.form("ask"):
         question = st.text_input("Your question")
         asked = st.form_submit_button("Ask")
     if asked and question.strip():
-        with st.spinner("Searching your documents..."):
-            answer = copilot.answer(user, question)
-        if answer.refused:
-            st.warning(answer.text)
-        else:
-            st.text(answer.text)  # plain text: document content is untrusted
-            for hit in answer.cited:
-                with st.expander(f"{hit.source}, page {hit.page}: {hit.section}"):
-                    st.text(hit.text)
-        st.caption(f"{answer.total_seconds:.1f}s")
+        with st.spinner("Searching your documents and checking the answer..."):
+            st.session_state.last = (question, copilot.answer(user, question))
+        st.session_state.asked = st.session_state.get("asked", 0) + 1
+    if "last" in st.session_state:
+        show_answer(*st.session_state.last)
+        rate(*st.session_state.last)
 
 if "Upload" in tabs:
     with tabs["Upload"]:
