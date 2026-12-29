@@ -20,6 +20,50 @@ JUDGE_PROMPT = ("You check whether a source supports a statement. Reply with one
                 "about something the source does not mention.")
 
 
+# The model saying what the sources lack. It is not a claim the sources can support, so it is never
+# shown or judged; the answer carries a standard note instead.
+ABSENCE = re.compile(r"(?i)\b(not (specified|mentioned|covered|stated|addressed)|no mention|"
+                     r"(does|do) not (say|mention|specify))\b")
+JOINER = re.compile(r"(,? (?:and|but|though|while) |; )")
+SOURCE_PHRASE = re.compile(r"(?i),?\s*\b(?:according to|as (?:stated|mentioned) in|as per) source \[?(\d+)\]?,?")
+STOP = set("what when where which with from that this have does your they them their there will would "
+           "should must many much long about into than then also only".split())
+
+
+def content_words(text: str) -> set[str]:
+    return {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in STOP
+            and w not in ("the", "and", "for", "are", "you", "can", "how", "get", "our", "may", "not")}
+
+
+def source_phrases_to_citations(text: str) -> str:
+    """Turn "According to source 1, X." into "X. [1]"."""
+    result = []
+    for sentence in sentences(text):
+        numbers_named = SOURCE_PHRASE.findall(sentence)
+        if numbers_named:
+            sentence = SOURCE_PHRASE.sub("", sentence).strip()
+            sentence = sentence[:1].upper() + sentence[1:] + "".join(f" [{n}]" for n in numbers_named)
+        result.append(sentence)
+    return " ".join(result)
+
+
+def drop_absence_clauses(text: str) -> tuple[str, bool]:
+    """Remove "... is not mentioned" clauses, keeping any citation they carried."""
+    kept_sentences, dropped = [], False
+    for sentence in sentences(text):
+        pieces = JOINER.split(sentence)
+        bad = [p for p in pieces[::2] if ABSENCE.search(p)]
+        if not bad:
+            kept_sentences.append(sentence)
+            continue
+        dropped = True
+        good = [p for p in pieces[::2] if not ABSENCE.search(p)]
+        if good:
+            markers = "".join(m for p in bad for m in re.findall(r"\s*\[\d+\]", p))
+            kept_sentences.append(" and ".join(good).rstrip(" ,.") + "." + markers)
+    return " ".join(kept_sentences), dropped
+
+
 def sentences(text: str) -> list[str]:
     """Sentences of a reply; a citation after the full stop stays with its sentence."""
     return [s for s in re.split(r"(?<=[.!?])\s+(?!\[)", text.strip()) if s]

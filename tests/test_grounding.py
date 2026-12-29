@@ -52,3 +52,24 @@ def test_added_clauses_are_judged_separately_and_short_ones_stay_attached():
 def test_a_list_of_nouns_is_not_split():
     text = "It needs written approval from HR and the line manager."
     assert grounding.clauses(text) == [text]
+
+
+def test_uncited_reply_is_cited_when_supported(index, directory):
+    answer = ask(index, directory, Judge("Meal expenses are capped at 40.", "SUPPORTED"), check=True)
+    assert answer.text == "Meal expenses are capped at 40. [expenses.md, p.1]"
+
+
+def test_uncited_reply_is_refused_when_unsupported_or_off_topic(index, directory):
+    for reply, verdict in [("Meal expenses are capped at 40.", "UNSUPPORTED"), ("BANANA", "SUPPORTED")]:
+        assert ask(index, directory, Judge(reply, verdict), check=True).reason == "no_citation"
+
+
+def test_absence_clauses_are_replaced_by_a_standard_note(index, directory):
+    llm = Judge("Meals are capped at 40 [1], and laundry is not mentioned in the sources.", "SUPPORTED")
+    answer = ask(index, directory, llm, check=True)
+    assert "laundry" not in answer.text and "laundry" not in llm.checked[0]
+    assert answer.text.endswith("The rest is not covered by your documents.")
+
+
+def test_naming_a_source_counts_as_citing_it():
+    assert grounding.source_phrases_to_citations("According to source 1, meals are capped.") == "Meals are capped. [1]"

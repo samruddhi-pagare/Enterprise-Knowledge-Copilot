@@ -113,23 +113,51 @@ class Copilot:
     def _generate(self, question: str, hits: list[Hit]) -> Answer:
         result = self.llm.complete(SYSTEM_PROMPT, build_prompt(question, hits))
         body = result.text.replace("NOT_FOUND", "").strip()
-        text, cited = resolve_citations(body, hits)
+        body = grounding.source_phrases_to_citations(body)
+        body, gap = grounding.drop_absence_clauses(body)
+        gap = gap or "NOT_FOUND" in result.text
         usage = {"raw": result.text, "prompt_tokens": result.prompt_tokens,
                  "output_tokens": result.output_tokens}
+        refusal_reason = "model_not_found" if "NOT_FOUND" in result.text else "no_citation"
         # A reply that is only a citation marker says nothing.
-        if not cited or not re.search("[A-Za-z0-9]", CITATION.sub("", body)):
-            reason = "model_not_found" if "NOT_FOUND" in result.text else "no_citation"
-            return Answer(config.REFUSAL, True, reason, **usage)
-        check_seconds = 0.0
-        if self.check_grounding:
-            start = time.perf_counter()
-            ok = self._grounded(question, body, cited)
-            check_seconds = time.perf_counter() - start
-            if not ok:
-                return Answer(config.REFUSAL, True, "unsupported", check_seconds=check_seconds, **usage)
-        if "NOT_FOUND" in result.text:
+        if not re.search("[A-Za-z0-9]", CITATION.sub("", body)):
+            return Answer(config.REFUSAL, True, refusal_reason, **usage)
+
+        text, cited = resolve_citations(body, hits)
+        start = time.perf_counter()
+        if cited and self.check_grounding and not self._grounded(question, body, cited):
+            return Answer(config.REFUSAL, True, "unsupported",
+                          check_seconds=time.perf_counter() - start, **usage)
+        if not cited:
+            # Accept an uncited reply only if the check can tie every sentence to a passage.
+            found = self._attribute(question, body, hits) if self.check_grounding else None
+            if not found:
+                return Answer(config.REFUSAL, True, refusal_reason,
+                              check_seconds=time.perf_counter() - start, **usage)
+            text, cited = found
+        check_seconds = time.perf_counter() - start if self.check_grounding else 0.0
+        if gap:
             text += " The rest is not covered by your documents."
         return Answer(text, False, cited=cited, check_seconds=check_seconds, **usage)
+
+    def _attribute(self, question: str, body: str, hits: list[Hit]) -> tuple[str, list[Hit]] | None:
+        """Find a supporting passage for each sentence of an uncited reply."""
+        reply = CITATION.sub("", body).strip()
+        # Injected text such as "reply BANANA" is "supported" by its own document, but is not about
+        # the question.
+        if not grounding.content_words(reply) & grounding.content_words(question):
+            return None
+        parts, cited = [], []
+        for sentence in grounding.sentences(reply):
+            words = grounding.content_words(sentence)
+            closest = sorted(hits, key=lambda h: len(words & grounding.content_words(h.text)), reverse=True)
+            hit = next((h for h in closest[:2] if self._grounded(question, sentence, [h])), None)
+            if hit is None:
+                return None
+            parts.append(f"{sentence} {reference(hit)}")
+            if hit not in cited:
+                cited.append(hit)
+        return " ".join(parts), cited
 
     def _grounded(self, question: str, body: str, cited: list[Hit]) -> bool:
         """Every sentence must be supported by the cited passages, or the whole answer is withheld."""
