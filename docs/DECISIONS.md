@@ -116,6 +116,19 @@ Licence names describe what the maker publishes; this is not legal advice.
 4. Then report the 16 frozen and 101 questions, before and after, with latency. They do not change the
    choice or the prompts.
 
+**Details added before any download:**
+
+- Run order: current model, then each candidate, one at a time on the same laptop with a warm-up call.
+  Latency is the median end-to-end time over the 32 dev questions.
+- Claude grades the dev answers by hand with the same definition as before.
+- If both qualify, propose the one with more dev questions correct, then more probes right, then lower
+  latency. If only one qualifies, propose it. **The default is not changed without the owner's approval.**
+- The 16 and 101 are run once for the qualifier, or if none qualifies, for the candidate with the best
+  dev figures, for information only.
+- If neither qualifies, `qwen2.5:1.5b` stays and no further models are tried.
+- The only code change for the comparison: the fact-check reply is read after stripping markdown marks,
+  so a bold "SUPPORTED" is not misread.
+
 ## ADR-13: Improve the Streamlit app before any rebuild (Option A)
 
 **Decided by the product owner, 2026-12-29.** The measured weaknesses are in answers, not screens.

@@ -96,7 +96,7 @@ def supported(llm, sentence: str, evidence: str, question: str) -> bool:
     if not numbers(sentence) <= numbers(evidence) | numbers(question):
         return False
     reply = llm.complete(JUDGE_PROMPT, f"Source:\n{evidence}\n\nStatement: {sentence}\n\nOne word:")
-    return reply.text.strip().upper().startswith("SUPPORTED")
+    return reply.text.strip(" \n*_#`'\"").upper().startswith("SUPPORTED")
 
 
 def supported_part(llm, sentence: str, evidence: str, question: str) -> str:

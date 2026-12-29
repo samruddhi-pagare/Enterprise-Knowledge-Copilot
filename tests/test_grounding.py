@@ -117,3 +117,7 @@ def test_the_note_survives_when_the_removed_sentence_held_the_only_citation(inde
     llm = JudgeByWord("Meals are capped at 40. Alcohol is free [1].", "Alcohol")
     answer = ask(index, directory, llm, check=True)
     assert answer.trimmed and answer.cited and answer.text.endswith("the sources do not state it.")
+
+
+def test_a_verdict_in_bold_is_read(index, directory):
+    assert not ask(index, directory, Judge("Meals are capped at 40 [1].", "**Supported**"), check=True).refused
