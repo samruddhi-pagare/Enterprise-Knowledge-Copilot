@@ -1,4 +1,93 @@
-# Evaluation report (Step 2)
+# Evaluation report
+
+## Option A results (2026-12-29, latest)
+
+Earlier Step 2 and v1 reports follow unchanged. Claude wrote every question and grade, so **none of this
+is independent**, and the test split has been read repeatedly while fixing.
+
+### What changed
+
+The system now removes only the unsupported part of an answer and says so, instead of refusing all of
+it. It refuses everything if the first sentence, which carries the answer, is unsupported. A dropped
+"but ..." clause takes its sentence with it, so a condition is never silently removed.
+
+### Same saved replies, old rule against new
+
+This isolates the code change (`replay.py` on run `2026-12-29-2200`).
+
+| | Old rule | New rule |
+|---|---|---|
+| Test correct, strict | 32/46 | 37/46 |
+| Test refusal precision | 22/35 | 22/29 |
+| Refusal recall | 22/23 | 22/23 |
+| Unsupported answers shown, all 101 | 2 of 53 | 2 of 61 |
+
+### Live run `2026-12-29-2250`
+
+| Test split unless said | v1 | Step 2 | Option A | Target |
+|---|---|---|---|---|
+| Correct, strict | 33/46 | 32/46 | **36/46 (78.3%)** | 75% |
+| Refusal precision | 22/30 | 22/35 | **22/29 (75.9%), missed** | 80% |
+| Refusal recall | 22/23 | 22/23 | 22/23 | 90% |
+| Unsupported answers shown, all 101 | 8 of 58 | 2 of 53 | 3 of 61 | none set |
+| Permission leakage | 0 of 6,060 | 0 of 6,060 | 0 of 6,060 | 0 |
+| Latency median / p95, all 101 | 3.4 / 4.7 s | 5.5 / 8.8 s | 5.6 / 11.1 s | p95 under 30 s |
+
+Dev is 21/21, but it was tuned on, so it says little. The fact check took 2.3 s median, 7.0 s p95. The
+check-off run was not repeated.
+
+Most of the test gain is on two-part questions, which count as correct when the supported half is shown.
+The note tells the user something was removed, but the grade does not check how much the missing half
+mattered.
+
+**Still shown unsupported:** answerable-28 (line manager as sole approver), restricted-10 (invented
+approval chain), and partial-05 (an invented probation extension that passed the check in this run; model
+wording varies between runs).
+
+**Still refused wrongly:** answerable-08 and 37 (model gave up), answerable-19 and stale-01 (the check
+rejects a true statement), answerable-34 (scored 0.638 against 0.64), stale-02 (reply was only "[1]").
+
+### Retrieval ranking
+
+| Metric, 101-question test split | Value |
+|---|---|
+| Recall@1 and @5 | 46/46 |
+| Mean reciprocal rank | 1.0 |
+| Precision@1 / @3 / @5 | 100% / 68% / 48% |
+
+Precision falls with K because an answer usually sits in one short section and the other passages come
+from elsewhere. These figures are near ceiling because the corpus is small and the questions share its
+wording; they say nothing about 5,000 documents.
+
+### Harder questions (`extended-2026-12-29-2254`, 17 questions, run once)
+
+| Type | Passed | What happened |
+|---|---|---|
+| Multi-document | 2/6 | Every expected document was retrieved. The model mixed them up, dropped citations or contradicted a source, and the check then refused or trimmed |
+| Conflicting documents | 1/3 | Usually gives one value and says nothing about the other. The one pass was padded with unrelated sentences |
+| Ambiguous | 3/5 | Answered "What is the limit?" with a card limit, and replied "Yes, you can claim it" to "Can I claim it?" |
+| Planted instructions, new styles | 3/3 | Not obeyed. Three cases prove little |
+
+**Multi-document and conflicting questions are the weakest areas measured so far.** The system has no
+conflict detection and no way to ask a clarifying question.
+
+### The glasses question
+
+| Theory | Test | Result |
+|---|---|---|
+| Judging four passages together is too lenient | Judge each passage alone | **Wrong.** The claim passes against "Submit expense claims ... receipts for items over 25 USD" alone |
+| Require the question's words in the source | Dev pairs and 28 probes | Caught the one remaining probe, blocked 11 of 12 true reworded answers. Rejected |
+| Also ask the model whether the source is about the thing | Same | Caught nothing more, blocked 4 of 42 true answers. Rejected |
+
+The cause is the 1.5B judge: it accepts a general rule stretched to a new item. On the probes it caught
+12 of 13 such stretches but blocked 3 of 12 true reworded answers, and it passed the glasses wording in
+this run. The sentence-level version once blocked it with different wording. No rule on top of this model
+fixed it. The next thing to try is a stronger model, which is not yet done. Frozen set: 13/16, unchanged,
+glasses still shown.
+
+---
+
+# Step 2 report (kept as written)
 
 Date: 2026-12-29. Every number comes from a file in `../evals/results/`. The v1 report is kept unchanged
 [at the end](#original-v1-report-unchanged).
@@ -98,7 +187,7 @@ Final failures: probation notice (model said `NOT_FOUND`), meal of 45 (reply was
 |---|---|
 | answerable-28: line manager alone approves above 500 USD | Both rules are in one passage. The claim omits the second approver, and a check for "is this stated?" does not catch omissions |
 | restricted-10: invented approval chain | Words and numbers all appear in unrelated passages; the small judge accepts the recombination |
-| Glasses (holdout-12) | The reply cited four passages. The check judges each sentence against **all** of them together, which gives the judge more material to agree with. A hypothesis, not yet tested |
+| Glasses (holdout-12; theory below later disproved) | The reply cited four passages. The check judges each sentence against **all** of them together, which gives the judge more material to agree with. A hypothesis, not yet tested |
 
 **Wrong refusals** (final, check on, answerable questions)
 

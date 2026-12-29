@@ -44,7 +44,11 @@ flowchart TD
    clause supported.
 3. Uncited replies: each sentence must share a word with the question as a whole reply, and pass the same
    check against its closest passage, which then becomes its citation.
-4. Otherwise the whole answer is refused.
+4. An unsupported part is removed and the user told. If the first sentence fails, the whole answer is
+   refused.
+
+The web app is `src/app.py` (sign-in) and `src/ui.py` (pages). `service.py` holds the rules for upload,
+delete, library, history and audit, so an API could reuse them.
 
 Code: `src/grounding.py`. Sign-in (`src/auth.py`, demo-only) sits in front of the CLI and web app.
 

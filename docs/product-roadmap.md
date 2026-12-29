@@ -15,6 +15,21 @@ RICE = Reach x Impact x Confidence / Effort.
 **Gates override scores.** An item marked "gate" must ship before any pilot with real documents,
 however it ranks.
 
+## Current plan (Option A), reprioritised 2026-12-29 from evaluation evidence
+
+| Priority | Item | Why now | R | I | C | E | RICE |
+|---|---|---|---|---|---|---|---|
+| Must | Independent question set and grading | Every current figure is self-graded | 10 | 3 | 100% | 0.5 | 60 |
+| Must | Compare a stronger local model | Invention, missed citations and mix-ups are model behaviour | 10 | 3 | 80% | 1 | 24 |
+| Should | Warn when current documents disagree | 1 of 3 handled | 5 | 3 | 50% | 2 | 3.8 |
+| Should | Handle vague questions | Confident answers to "Can I claim it?" | 6 | 2 | 50% | 1 | 6 |
+| Must | Five user interviews and a time-on-task baseline | The problem is still an assumption | 10 | 3 | 80% | 2 | 12 |
+| Could | Semantic duplicate detection, re-indexing on change | Stale and repeated content | 4 | 1 | 50% | 1 | 2 |
+| Won't yet | Option B, follow-up questions, connectors | No evidence they are the constraint | | | | | |
+
+MoSCoW sets the order where it differs from RICE: the interviews are a "Must" because they could cancel
+other work. Reassess Option B when quality targets hold on the independent set.
+
 ## Now: make the demo trustworthy
 
 Built in Step 2 (scores kept as set beforehand). Groundedness and false refusals are only partly solved:

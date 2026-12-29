@@ -1,7 +1,7 @@
 # KPIs and measurement plan
 
-**Nothing here has been measured.** v1 has no users and no usage logging. This is a proposed
-instrumentation plan. Targets are hypotheses to revisit after a pilot.
+**No KPI here has been measured: there are no users.** The app now logs some events on one machine (see
+below), which is instrumentation, not evidence. This remains a proposed plan. Targets are hypotheses to revisit after a pilot.
 
 ## Events to log
 
@@ -47,3 +47,24 @@ Survey-based "minutes saved" is kept as a sentiment signal only.
 |---|---|
 | Cost per query | Infrastructure and model spend divided by questions |
 | Cost per accepted answer | The same spend divided by accepted answers |
+
+## What is logged today
+
+| Event field | Logged | Where |
+|---|---|---|
+| User, role changes, sign-ins | Yes | Audit log |
+| Asked, refused, refusal reason, cited documents | Yes | Audit log |
+| Rating and reason | Yes | Feedback file |
+| Latency, token counts, citation opened | No | Needed for cost and acceptance measures |
+| Pseudonymous ids, retention | No | Needed before a pilot |
+
+## North Star (proposed)
+
+**Weekly successful knowledge resolutions per active employee.** A resolution is an answer shown, not
+rated unhelpful, with no rephrased question from the same user within 5 minutes. It cannot yet be
+computed: rephrasing is not detected and there are no users.
+
+## Offline quality, kept separate from the KPIs above
+
+Targets and measured values are in the [evaluation report](evaluation-report.md). They describe the system
+on synthetic questions, not value to anyone.

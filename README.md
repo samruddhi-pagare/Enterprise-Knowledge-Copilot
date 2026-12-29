@@ -79,36 +79,48 @@ of this is independent. [Full report](docs/evaluation-report.md).
 | Metric | v1 | Now | Target |
 |---|---|---|---|
 | Permission leakage, all questions as all users | 0 of 6,060 | **0 of 6,060** | 0 |
-| Unsupported answers shown, all 101 | 8 of 58 | **2 of 53** | none set |
-| Correct | 33/46 | **32/46, missed** | 75% |
+| Correct | 33/46 | **36/46** | 75% |
+| Unsupported answers shown, all 101 | 8 of 58 | **3 of 61** | none set |
 | Refusal recall | 22/23 | 22/23 | 90% |
-| Refusal precision | 22/30 | **22/35, missed** | 80% |
-| Latency, median / p95 | 3.4 / 4.7 s | 5.5 / 8.8 s | p95 under 30 s |
+| Refusal precision | 22/30 | **22/29, missed** | 80% |
+| Latency, median / p95 | 3.4 / 4.7 s | 5.6 / 11.1 s | p95 under 30 s |
 
 v1 was first reported as 80.4% correct. That grader ignored invented claims.
 
 ## What still fails
 
-- **It can still invent.** On 16 frozen questions it made up a rule about claiming glasses, as it did
-  before the check existed.
-- **It over-refuses.** A two-part answer with one unsupported claim is withheld entirely.
-- **Prompt injection is not solved.** The raw model obeyed a planted instruction in 1 of 3 cases.
+- **It can still invent.** It makes up that new glasses can be claimed on expenses.
+- **Questions needing two documents:** 2 of 6 handled. **Conflicting documents:** it usually picks one
+  value without saying there is another.
+- **Vague questions** sometimes get a confident answer.
+- **Prompt injection is not solved.**
+
+## Features
+
+Ask with cited passages, partial answers flagged as partial, refusal with the closest documents you can
+read, personal history, document library, upload, delete, duplicate check, access management, ratings,
+audit log and an activity page. Status of each: [implementation status](docs/IMPLEMENTATION_STATUS.md).
+
+```powershell
+python -m src.cli audit --user security_admin
+```
 
 ## Known limitations
 
-- Sign-in is demo-only: no SSO, MFA or audit log. Do not use real data.
+- Demo-grade security only: see [security and privacy](docs/SECURITY_AND_PRIVACY.md). Do not use real data.
 - DOCX has no fixed pages. Scanned PDFs are not read. PDF and text headings are guessed.
-- English only, single questions, no handling of current documents that disagree.
+- English only, single questions, no follow-ups.
 - Not tested at 5,000 documents or with concurrent users. No [KPI](docs/KPIS.md) has been measured.
 
 ## What I would build next
 
-See the [project audit](docs/PROJECT_AUDIT.md): an independent test set, a larger model, then a pilot's
-prerequisites.
+An independent test set ([how to write one](evals/independent/README.md)), then a stronger local model
+measured on it, then conflict detection. See the [roadmap](docs/product-roadmap.md).
 
 ## More
 
-[Architecture options](docs/ARCHITECTURE_OPTIONS.md) · [Problem statement](docs/problem-statement.md) · [PRD](docs/PRD.md) · [Personas](docs/user-personas.md) ·
+[Architecture options](docs/ARCHITECTURE_OPTIONS.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md) ·
+[Security and privacy](docs/SECURITY_AND_PRIVACY.md) · [AI evaluation framework](docs/AI_EVALUATION_FRAMEWORK.md) · [Problem statement](docs/problem-statement.md) · [PRD](docs/PRD.md) · [Personas](docs/user-personas.md) ·
 [User stories](docs/user-stories.md) · [Architecture](docs/architecture.md) · [Decisions](docs/DECISIONS.md) ·
 [Evaluation report](docs/evaluation-report.md) · [Evaluation method](evals/README.md) ·
 [Risks](docs/risk-assessment.md) · [KPIs](docs/KPIS.md) · [Competitors](docs/competitor-analysis.md) ·

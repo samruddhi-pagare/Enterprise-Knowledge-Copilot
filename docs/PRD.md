@@ -1,6 +1,6 @@
 # PRD: Enterprise Knowledge Copilot
 
-Status: v1 (portfolio MVP). The company is a scenario from the project brief, not a real customer.
+Status: portfolio MVP, updated 2026-12-29. The company is a scenario from the project brief, not a real customer.
 Targets below are goals set before evaluation, not results. Results are in `../evals/results/`.
 
 ## Problem
@@ -30,27 +30,36 @@ restricted document does not get deployed, so permission safety outranks answer 
 3. Every answer is checkable: it points to a file and page.
 4. Then maximise the share of questions answered.
 
-## Scope for v1
+## Scope
+
+Built (status of each in [implementation status](IMPLEMENTATION_STATUS.md)):
 
 - Ingest PDF, DOCX, Markdown and text files, with page and section metadata.
-- Ask natural-language questions and get answers with citations.
-- Refuse when the permitted documents do not support an answer.
-- Role-based access control enforced inside retrieval.
-- Administer access: set who can read a document, and what roles a user has.
-- Upload a document and choose who can read it.
-- Exclude documents marked superseded.
-- CLI and a small web UI.
-- A reproducible evaluation harness.
+- Ask single questions and get answers with citations and the cited passages.
+- Refuse when permitted documents do not support an answer. If only part is unsupported, remove that part
+  and say so.
+- Role-based access enforced inside retrieval, including in history and the document library.
+- Demo sign-in, document library, upload, delete, exact-duplicate check, access administration.
+- Personal history, ratings, audit log, activity counts.
+- Web app, CLI and a reproducible evaluation harness.
 
-## Non-goals
+## Non-goals for now
 
-- Real authentication or SSO. v1 takes the user identity as given, so it is not safe to deploy.
+- SSO, MFA, encryption and retention. **Not safe for real data.**
+- A separate front end and API (Option B, deferred; see [options](ARCHITECTURE_OPTIONS.md)).
 - Connectors to SharePoint, Drive, Confluence or Slack.
-- OCR of scanned documents, tables as structured data, images.
-- Multi-turn conversation memory.
-- Non-English documents.
-- Answering from general knowledge.
-- Production scale, high availability and audit logging.
+- OCR, tables as structured data, images.
+- Follow-up questions and streaming. Streaming would show text before it has been checked.
+- Non-English documents, and answering from general knowledge.
+
+## Requirements found by evaluation, not yet met
+
+| Requirement | Acceptance | Now |
+|---|---|---|
+| Say when current documents disagree | Both values shown with their sources | 1 of 3 |
+| Answer questions needing two documents | At least 75% on an independent set | 2 of 6 |
+| Ask for clarification of vague questions | No confident answer to a question with no subject | 3 of 5 |
+| Never invent an entitlement | 0 on an independent set | Fails (glasses) |
 
 ## Success metrics for the MVP
 
@@ -71,5 +80,8 @@ Online adoption and time-saved metrics are defined in `KPIS.md`. None has been m
 
 ## Release criteria beyond the MVP
 
-Real identity from SSO, document ACLs synced from the source system, an audit log, a security review,
-and a pilot with a time-on-task baseline.
+Real identity from SSO, document ACLs synced from the source system, a tamper-proof audit store, a
+security review, an independent evaluation, and a pilot with a time-on-task baseline.
+
+Measured results against these targets are in the [evaluation report](evaluation-report.md). Targets above
+are unchanged from before the first evaluation.

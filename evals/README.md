@@ -17,6 +17,9 @@ model output) and `.md` (summary).
 | `run_checks.py dev\|test` | Groundedness check on the labelled pairs |
 | `run_uncited.py dev\|test` | What the uncited-reply rule rescues and lets through |
 | `run_holdout.py LABEL` | The 16 frozen questions. Never tune on them |
+| `run_extended.py` | Multi-document, conflicting, ambiguous and injection questions |
+| `run_independent.py run\|score` | A set written and graded by someone else; see `independent/README.md` |
+| `compare_guards.py OUT.json` | Candidate guards on dev and probe pairs |
 
 ## Question set (101)
 

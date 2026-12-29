@@ -88,6 +88,25 @@ evaluation measures whether cited files are the expected ones.
 - **ADR-6:** requiring a citation blocks some bad replies but also rejects correct uncited ones. The
   threshold rejected one correct passage on the test split (score 0.638 against 0.64).
 
+## ADR-13: Improve the Streamlit app before any rebuild (Option A)
+
+**Decided by the product owner, 2026-12-29.** The measured weaknesses are in answers, not screens.
+Business rules stay in `service.py` so a later API (Option B) can reuse them and their tests.
+
+## ADR-12: Personal history and an audit log as local files
+
+**Why:** users need to find past answers, and an admin needs to see who did what. History is re-checked
+against current permissions on every display, so revoked access also hides old answers. The audit log
+keeps no question text and chains hashes so edits show. **Limits:** demo-grade; see
+[security](SECURITY_AND_PRIVACY.md).
+
+## ADR-11: Remove only the unsupported part of an answer
+
+**Why:** refusing a whole two-part answer for one bad claim hid true information and was the biggest
+cause of wrong refusals. **Guards:** the first sentence must hold or everything is refused; only clauses
+added with "and" or ";" are cut; the user is told. **Risk:** a partial answer may be read as complete.
+**Rejected:** extra guards against stretched rules (see the evaluation report).
+
 ## ADR-10: A second model call checks each answer
 
 **Why:** a citation shows where to look, not that the passage says it. Numbers must appear in the cited

@@ -6,6 +6,9 @@ Date: 2026-12-29. Branch `build/mvp` (not pushed; `main` still holds the empty s
 **Status words.** *Verified*: exercised in the running product or a saved evaluation run. *Tested*: covered
 by automated tests only. *Partial*: some of it exists. *Missing*: not there.
 
+> **Update, later on 2026-12-29:** several gaps below were then addressed under Option A. Current state:
+> [implementation status](IMPLEMENTATION_STATUS.md). The audit itself is left as written.
+
 ## Executive summary
 
 The repository is a working, evaluated RAG prototype with permission-filtered retrieval. It is **not**
