@@ -47,3 +47,8 @@ def test_added_clauses_are_judged_separately_and_short_ones_stay_attached():
     assert grounding.clauses("Probation lasts 6 months and can be extended once.") == [
         "Probation lasts 6 months", "can be extended once."]
     assert grounding.clauses("Rooms are booked and released.") == ["Rooms are booked and released."]
+
+
+def test_a_list_of_nouns_is_not_split():
+    text = "It needs written approval from HR and the line manager."
+    assert grounding.clauses(text) == [text]

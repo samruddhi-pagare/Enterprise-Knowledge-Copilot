@@ -12,6 +12,9 @@ import re
 NUMBER_WORDS = dict(zip("one two three four five six seven eight nine ten eleven twelve".split(),
                         map(str, range(1, 13))))
 
+# A piece is a clause of its own only if it has a verb: "HR and the line manager" must not be split.
+VERB = re.compile(r"\b(is|are|was|were|be|can|cannot|may|might|must|will|would|should|does|do|has|have)\b")
+
 JUDGE_PROMPT = ("You check whether a source supports a statement. Reply with one word: SUPPORTED or "
                 "UNSUPPORTED. UNSUPPORTED if the statement adds, changes or reverses anything, or is "
                 "about something the source does not mention.")
@@ -23,11 +26,11 @@ def sentences(text: str) -> list[str]:
 
 
 def clauses(sentence: str) -> list[str]:
-    """Split "X and Y" so an added clause is judged on its own. Very short pieces stay attached."""
+    """Split "X is A and can be B" so an added clause is judged on its own."""
     pieces = re.split(r"(,? (?:and|but|though) |; )", sentence)
     result = [pieces[0]]
     for joiner, piece in zip(pieces[1::2], pieces[2::2]):
-        if len(piece.split()) > 2 and len(result[-1].split()) > 2:
+        if VERB.search(piece) and len(result[-1].split()) > 2:
             result.append(piece)
         else:
             result[-1] += joiner + piece
