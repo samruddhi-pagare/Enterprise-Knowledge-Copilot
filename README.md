@@ -3,7 +3,19 @@
 Ask questions about company documents and get answers that cite the file and page, limited to what you
 are allowed to read. A portfolio MVP built on **synthetic documents**; not ready to deploy.
 
-![The web app answering a question with a citation](assets/screenshot/ask.jpg)
+## Read this first
+
+- **The results are self-graded.** Claude wrote the documents and questions and also marked the answers.
+  Nobody independent has checked them.
+- **The system still invents a rule.** Asked whether new glasses can be claimed on expenses, it says yes.
+  No document says that.
+- **Sign-in is demo-only.** It is not real authentication. Do not use real data.
+- **It was built with [Claude Code](https://claude.com/claude-code),** which wrote the code, documents,
+  test questions and grading under my direction.
+
+![An earlier version of the web app answering a question with a citation](assets/screenshot/ask.jpg)
+
+*Screenshot of an earlier version, before sign-in and the current pages.*
 
 ## Problem
 
