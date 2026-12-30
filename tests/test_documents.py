@@ -1,7 +1,7 @@
 """Library, delete, duplicates, history and audit log."""
 import pytest
 
-from src import audit, history, service
+from src import audit, config, history, service
 from src.generation import Answer, Copilot
 
 
@@ -78,3 +78,10 @@ def test_audit_log_detects_an_edited_line(tmp_path):
     log = tmp_path / "audit.jsonl"
     log.write_text(log.read_text().replace("x.md", "y.md"))
     assert not audit.intact(tmp_path)
+
+
+def test_a_file_over_the_size_limit_is_rejected(copilot, tmp_path):
+    big = make(tmp_path, "big.md", "x" * (config.MAX_UPLOAD_BYTES + 1))
+    with pytest.raises(ValueError, match="larger than 10 MB"):
+        service.upload(copilot, "hr_owner", big, ["employee"])
+    assert "big.md" not in copilot.directory.documents()
