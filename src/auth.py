@@ -11,11 +11,12 @@ import secrets
 import time
 from pathlib import Path
 
-from . import config
+from . import audit, config
 
 MAX_FAILURES = 5
 LOCK_SECONDS = 300
 MIN_LENGTH = 10
+UNKNOWN_USER = "(unknown user)"
 
 
 def _hash(password: str, salt: bytes) -> bytes:
@@ -47,6 +48,14 @@ class Passwords:
         salt = secrets.token_bytes(16)
         entry = {"salt": salt.hex(), "hash": _hash(password, salt).hex(), "failures": 0, "locked_until": 0}
         self._write({**self._read(), user: entry})
+
+    def sign_in(self, user: str, password: str) -> bool:
+        """Verify and write the audit log. A name that is not a user is never logged as typed:
+        people type passwords into the user box."""
+        ok = self.verify(user, password)
+        audit.record("sign_in" if ok else "sign_in_failed", user if self.has(user) else UNKNOWN_USER,
+                     self.path.parent)
+        return ok
 
     def verify(self, user: str, password: str) -> bool:
         """False for a wrong password, an unknown user or a locked account, without saying which."""
