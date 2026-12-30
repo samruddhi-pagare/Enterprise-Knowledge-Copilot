@@ -27,8 +27,8 @@ needs something outside the code.
 | Activity page | Verified | Counts from local logs, not analytics |
 | Ranking metrics, harder question types | Verified | `run_evals.py`, `run_extended.py` |
 | Independent evaluation set | **Blocked** | Needs a person who did not build the system |
-| Larger model comparison | **Blocked** | Needs approval to download a model |
+| Larger model comparison | Done | Granite and Phi did not pass the rule; `qwen2.5:1.5b` stays (decision log, ADR-14) |
 | Multi-turn chat, streaming | Not started | Streaming would show text before it is checked |
 | SSO, MFA, encryption, retention | Not started | Required before real data |
 | Separate front end and API (Option B) | Not started | Deferred by decision |
-| Push to GitHub, CI run, fresh-clone check | Not started | Waiting for approval to push |
+| Push to GitHub, CI run, fresh-clone check | Done | `build/mvp` pushed on 2026-12-30, not merged; CI passed with 65 tests; quick start worked from a fresh clone and environment |
