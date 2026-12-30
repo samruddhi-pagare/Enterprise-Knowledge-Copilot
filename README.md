@@ -13,9 +13,9 @@ are allowed to read. A portfolio MVP built on **synthetic documents**; not ready
 - **It was built with [Claude Code](https://claude.com/claude-code),** which wrote the code, documents,
   test questions and grading under my direction.
 
-![An earlier version of the web app answering a question with a citation](assets/screenshot/ask.jpg)
+![The signed-in web app answering a question with a citation](assets/screenshot/ask.jpg)
 
-*Screenshot of an earlier version, before sign-in and the current pages.*
+*The signed-in demo app answering a sample question. Captured by Claude Code.*
 
 ## Problem
 

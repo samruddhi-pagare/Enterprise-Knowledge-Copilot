@@ -4,6 +4,8 @@ As of 2026-12-29, branch `build/mvp` (Option A). **Verified**: exercised in the 
 evaluation run. **Tested**: automated tests only. **Implemented**: code exists, not checked. **Blocked**:
 needs something outside the code.
 
+Browser checks were run by Claude Code, not by the project owner.
+
 | Feature | Status | Evidence or gap |
 |---|---|---|
 | Ingest PDF, DOCX, MD, TXT | Tested | `test_ingestion.py`; no OCR |
@@ -13,14 +15,14 @@ needs something outside the code.
 | Removing only the unsupported part of an answer | Verified | Replay and live runs |
 | Demo sign-in, lockout | Verified / Tested | Sign-in in browser; lockout in `test_auth.py` |
 | 30-minute idle sign-out | Implemented | Not exercised |
-| Question page: suggestions, sources, copy, rating | Verified / Implemented | Suggestion, sources and open-document in browser; copy and rating not re-checked after the redesign |
-| Refusal help with closest readable documents | Implemented | Refusal screen not re-checked after the redesign |
+| Question page: suggestions, sources, copy, rating | Verified / Implemented | Suggestion, sources, open-document and copy checked in a browser by Claude Code (copy in Chrome, 2026-12-30); rating not re-checked after the redesign |
+| Refusal help with closest readable documents | Verified | Seen in a browser by Claude Code, 2026-12-30 |
 | Conversation history (single questions) | Verified | Browser; hiding after revocation in tests |
 | Document library and detail | Verified | Browser |
-| Delete document | Tested | Page test; not clicked in a browser |
+| Delete document | Verified | Claude Code, in a browser, 2026-12-30: gone from the library and search, stored copy removed |
 | Duplicate detection | Tested | Exact same bytes only, among documents the uploader can see |
-| Upload with size, type and content checks | Tested | File picker not used in a browser |
-| Processing status | Implemented | Shown during upload; ingestion is synchronous |
+| Upload with size, type and content checks | Verified / Tested | One Markdown upload by Claude Code in a browser; rejections in automated tests |
+| Processing status | Verified | Upload result shown in a browser; ingestion is synchronous |
 | Change who can read a document | Tested | Page test |
 | Change a user's roles | Implemented | CLI only |
 | Audit log | Verified | Browser and `test_documents.py`; demo-grade |
