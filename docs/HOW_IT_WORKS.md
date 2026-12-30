@@ -9,7 +9,7 @@ came from, using only documents you are allowed to read. If it cannot find the a
 anyone.
 
 Screenshots were taken on 2026-12-30 from a fresh copy of the code, with made-up documents and demo
-users. They are unedited. Example values in the hidden steps come from real runs.
+users. Three were retaken after bug fixes the same day. They are unedited. Example values in the hidden steps come from real runs.
 
 ## The whole flow
 
@@ -65,7 +65,12 @@ Claims up to 500 USD are approved by the line manager. Claims above 500 USD also
 
 - **What you click:** type a user name and password, press *Sign in*.
 - **What happens:** the password is compared with a scrambled copy. Five wrong tries lock the account for
-  five minutes. After 30 idle minutes you are signed out.
+  five minutes. After 30 idle minutes you are signed out. Signing out returns you to this screen with the
+  menu cleared:
+
+![The sign-in page after signing out, with no menu](../assets/walkthrough/17-after-sign-out.jpg)
+
+- **Also:** a failed attempt with a name that is not a user is logged only as "(unknown user)".
 - **File:** `src/auth.py`, `src/app.py`.
 - **Why it matters:** who you are decides what you can read. **This sign-in is demo-only.** A real company
   would use its single sign-on.
@@ -174,7 +179,7 @@ These three results are from a real run.
 ![Thumbs down with a reason box](../assets/walkthrough/06-feedback.jpg)
 
 - **What you click:** thumbs up or down. After thumbs down, pick a reason.
-- **File:** `src/feedback.py`.
+- **File:** `src/feedback.py`. One rating is kept per answer; choosing a reason updates it.
 - **Why it matters:** this is how a real team would find bad answers. It stays on your computer.
 
 ### 13. History
@@ -213,8 +218,8 @@ These three results are from a real run.
   line was changed.
 - **Why it matters:** a security team will ask "who did what?" before approving a tool like this.
 
-The counts in this picture are small because the demo log was restarted during testing (see the
-[audit](FINAL_AUDIT.md)).
+The counts are small because this is a fresh demo. The oldest line is a failed sign-in where a made-up
+password was typed into the **User** box: only "(unknown user)" was kept.
 
 ## Where it fails
 
@@ -227,21 +232,20 @@ receipt is itemised and the cost is under 25 USD."* The fact check removed "and 
 but **kept the invented "Yes"**. The policy says how to submit claims, and the small model treats that as
 permission to claim anything. The picture also shows extra unrelated rules and awkward line breaks.
 
-### The old menu stays after you sign out
+### Found in testing and fixed
 
-![The sign-in page still showing the previous user's menu](../assets/walkthrough/17-menu-after-sign-out.jpg)
+The [audit](FINAL_AUDIT.md) on 2026-12-30 found three bugs that were fixed the same day:
 
-Only the sign-in form is shown beside it, but it looks like you are still signed in. Reloading the page
-clears the menu. (Clicking the leftover items was not tested.)
+- A password typed into the **User** box was written to the audit log in plain text. Logs made by the
+  earlier version are not cleaned.
+- The previous user's menu stayed on screen after sign-out.
+- A thumbs-down with a reason was saved twice.
 
-### A password typed in the wrong box is written to the log
-
-If you type your password into **User** by mistake, the failed attempt is saved with that text, and the
-administrator can read it on the Activity page. No picture, because it would show a password.
+The glasses problem above is **not** fixed.
 
 ### Other limits
 
-- Rating thumbs down and then choosing a reason saves **two** ratings.
+- Long answers break in odd places, and some table columns are cut off.
 - When an upload is refused you only see "Failed" until you click it open.
 - Questions needing two documents: 2 of 6 handled in testing. Conflicting documents: it usually picks one
   value without saying there is another. Vague questions can get confident answers.

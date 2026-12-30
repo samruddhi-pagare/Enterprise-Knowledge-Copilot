@@ -1,19 +1,24 @@
 # Final audit, 2026-12-30
 
 Run by Claude Code (the AI that also built the project), so this is **not an independent audit**.
-No app code was changed. Tested: `main` at `b1252e2`, freshly cloned from GitHub to a folder outside
+The audit itself changed no app code. Tested: `main` at `b1252e2`, freshly cloned from GitHub to a folder outside
 OneDrive, with made-up documents and throwaway demo users.
 
 A plain-English tour with screenshots is in [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
 
+**Update, later the same day:** bugs 1, 2 and 3 were then fixed (section 4). The tables below show the
+result after the fixes; section 4 keeps what was found.
+
 ## Summary
 
-The product works as a demo. Permissions held in every test. Four things to know before showing it:
+The product works as a demo. Permissions held in every test.
 
-1. **A password typed into the User box is written to the audit log in plain text** (bug 1).
-2. **It invents "Yes, you can claim new glasses"** (known, still true).
-3. After sign-out the previous user's menu stays on screen (bug 2).
-4. One thumbs-down with a reason is saved twice (bug 3).
+| Found by the audit | Now |
+|---|---|
+| A password typed into the User box was written to the audit log in plain text | **Fixed** |
+| The previous user's menu stayed on screen after sign-out | **Fixed** |
+| One thumbs-down with a reason was saved twice | **Fixed** |
+| It invents "Yes, you can claim new glasses" | **Still true.** Not attempted |
 
 ## 1. Repository check
 
@@ -32,7 +37,8 @@ Two notes:
   keeping it out of synced folders.
 - Your local `main` branch is 71 commits behind GitHub. Nothing is lost; it was never updated.
 
-The audit documents and screenshots from today are new and are not on GitHub until you approve a push.
+**Logged passwords on this computer:** `data/` contains no audit log, so no password was logged there.
+Nothing was deleted from it.
 
 ## 2. Features
 
@@ -40,8 +46,8 @@ The audit documents and screenshots from today are new and are not on GitHub unt
 
 | Feature | Result | Evidence |
 |---|---|---|
-| Sign-in | **Partly** | Web and command line: right password accepted, wrong and unknown refused, locked after 5 failures (command line). Fault: bug 1 |
-| Sign-out | **Partly** | Signs out and is logged. Fault: bug 2 |
+| Sign-in | Works (fixed) | Web and command line: right password accepted, wrong and unknown refused, locked after 5 failures (command line). Bug 1 fixed |
+| Sign-out | Works (fixed) | Signs out, is logged, and the menu is cleared (checked in the browser from the History page). An empty side panel can remain |
 | Idle sign-out (30 min) | Works | Simulated 31 idle minutes in Streamlit's test tool: "You were signed out after being idle". Not waited in real time |
 | Asking, with citations | Works | Meal limit: "60 USD" with `expense_policy.pdf, p.1` and the passage; *Open the whole document* opened it |
 | Refusal | Works | Pet question refused with a reason and the closest readable documents |
@@ -53,17 +59,16 @@ The audit documents and screenshots from today are new and are not on GitHub unt
 | Access page (admin) | Works | Marked a document superseded and back; saved and logged |
 | Copy answer: panel | Works | Shows the answer with its citation |
 | Copy answer: clipboard | **Not tested** | The test browser blocks clipboard writing. It passed in Chrome earlier today on the same app code |
-| Feedback | **Partly** | Saved. Bug 3 |
+| Feedback | Works (fixed) | Thumbs-down then a reason left one saved rating |
 | History | Works | Listed own questions with refusals marked; *Clear my history* emptied it |
-| Audit log | **Partly** | Records events without question text; tampering is reported. Fault: bug 1. Removing the last lines is not detected (documented) |
-| Activity page | Works | Counts and log shown. Long values are cut off. The demo log was restarted mid-test (see below), so counts in the screenshot are small |
+| Audit log | Works (fixed) | Records events without question text; tampering is reported; unknown names are not logged as typed. Removing the last lines is not detected (documented) |
+| Activity page | Works | Counts, refusal reasons and log shown; a failed sign-in appears as "(unknown user)". Long values are cut off |
 | Command line | Works | `ingest`, `demo-passwords`, `set-password`, `ask`, `upload`, `set-access`, `delete`, `audit`, `set-roles` all ran. The hidden password prompt itself was not typed into (its input was substituted) |
-| Automated tests | Works | 66 passed, 1 warning |
+| Automated tests | Works | 70 passed (66 before the fixes; the 4 new tests fail without them), 1 warning |
 | Fresh install of dependencies | **Not tested** | This run used the existing Python environment |
 
-**About the restarted log:** during testing a throwaway demo password was typed into the User box by
-mistake, which is how bug 1 was found. That demo log was deleted, and the screenshot showing the value
-was not used.
+**How bug 1 was found:** during testing a throwaway demo password was typed into the User box by
+mistake. That demo log was deleted, and the screenshot showing the value was not used.
 
 ## 3. The glasses question
 
@@ -77,15 +82,19 @@ was not used.
 
 The fact check removed one clause and kept the invented "Yes". A real user could act on this.
 
-## 4. Bugs found (not fixed)
+## 4. Bugs found
 
-| # | Severity | Bug | How to see it | Cause |
+| # | Severity | What was found | Cause | Status |
 |---|---|---|---|---|
-| 1 | High | Text typed in **User** is saved in the audit log (up to 40 characters) and visible to the admin. A password typed there is stored in plain text | Sign in with a password in the User box | `src/app.py`, the failed sign-in is recorded with the raw name |
-| 2 | Medium | Previous user's page menu stays on the sign-in screen after sign-out | Sign out | Not diagnosed |
-| 3 | Medium | Thumbs-down with a reason writes two feedback records, so counts would be inflated | Rate down, pick a reason, read `feedback.jsonl` | Rating saved once without and once with the reason |
-| 4 | Low | Answers are broken at 100 characters, giving ragged lines and split citations | The glasses answer | `src/ui.py`, `textwrap.fill` |
-| 5 | Low | Table columns cut off | Documents and Activity pages | Layout |
+| 1 | High | Text typed in **User** was saved in the audit log (up to 40 characters) and visible to the admin, so a password typed there was stored in plain text | The failed sign-in was recorded with the raw name, in the web app and the command line | **Fixed:** unknown names are logged as `(unknown user)`. Test in `tests/test_auth.py` |
+| 2 | Medium | Previous user's page menu stayed on the sign-in screen after sign-out | The sign-in screen declared no menu of its own, so the browser kept the old one | **Fixed:** it now declares a hidden one. Test in `tests/test_app.py` |
+| 3 | Medium | Thumbs-down with a reason wrote two feedback records | The rating was saved once without and once with the reason | **Fixed:** one record per answer, replaced when the reason or thumb changes. Tests in `tests/test_feedback.py` and `tests/test_app.py` |
+| 4 | Low | Answers are broken at 100 characters, giving ragged lines and split citations | `src/ui.py`, `textwrap.fill` | Open |
+| 5 | Low | Table columns cut off on Documents and Activity | Layout | Open |
+
+Limits of the fixes: logs written by the earlier version are not cleaned. Feedback saved before the fix
+may still contain duplicates. Saving a rating now rewrites the feedback file, which is fine for a demo
+but could lose a rating if two people saved at the same moment.
 
 Also minor: the "left out" note appears both in the answer and in a box below it; a refused upload shows
 only "Failed" until opened.
@@ -107,18 +116,17 @@ only "Failed" until opened.
 
 **Statements elsewhere that are wrong or out of date:**
 
-- `SECURITY_AND_PRIVACY.md` says passwords are "never stored or logged in clear". **Bug 1 makes this
-  false** when a password is typed into the wrong box.
+- `SECURITY_AND_PRIVACY.md` said passwords were never logged in clear, which bug 1 made false. It is
+  now corrected and records the flaw.
 - `IMPLEMENTATION_STATUS.md` still says the work is on `build/mvp` and not merged.
 - `PROJECT_AUDIT.md` says nothing was pushed. It is a dated snapshot.
 
 ## 6. Suggested order of fixes
 
-1. Do not log the typed user name when it is not a known user (bug 1), and correct the security document.
-2. Stop answering "Yes" where no passage mentions the thing asked about (glasses). This needs new dev
+1. Stop answering "Yes" where no passage mentions the thing asked about (glasses). This needs new dev
    questions; the 16 held-out ones stay untouched.
-3. Clear the menu on sign-out (bug 2) and save feedback once (bug 3).
-4. Update the two out-of-date documents.
+2. Fix the line breaks and cut-off columns (bugs 4 and 5).
+3. Update the two out-of-date documents.
 
 ## 7. Not covered
 
