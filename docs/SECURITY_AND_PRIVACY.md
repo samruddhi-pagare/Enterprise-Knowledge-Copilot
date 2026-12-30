@@ -39,7 +39,9 @@ Deleting the file removes the whole history; editing a line makes the app report
 
 ## Data flow
 
-Documents, questions and answers stay on the machine: embeddings and the language model run locally.
+The copilot does not send documents, questions or answers off the machine: embeddings and the language
+model run locally. Two things can: a `data/` folder inside OneDrive or Dropbox, which gets uploaded, and
+the Ollama desktop app, which connects to `ollama.com` (see [LOCAL_DEPLOYMENT.md](LOCAL_DEPLOYMENT.md)).
 Model weights are downloaded once from Hugging Face and Ollama. Streamlit usage statistics are off.
 
 | Stored in `data/` | Contains |

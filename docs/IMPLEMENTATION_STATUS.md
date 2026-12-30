@@ -1,6 +1,6 @@
 # Implementation status
 
-As of 2026-12-29, branch `build/mvp` (Option A). **Verified**: exercised in the running app or a saved
+As of 2026-12-30, branch `main` (Option A). **Verified**: exercised in the running app or a saved
 evaluation run. **Tested**: automated tests only. **Implemented**: code exists, not checked. **Blocked**:
 needs something outside the code.
 
@@ -14,8 +14,8 @@ Browser checks were run by Claude Code, not by the project owner.
 | Groundedness check | Verified | Still misses unsupported claims |
 | Removing only the unsupported part of an answer | Verified | Replay and live runs |
 | Demo sign-in, lockout | Verified / Tested | Sign-in in browser; lockout in `test_auth.py` |
-| 30-minute idle sign-out | Implemented | Not exercised |
-| Question page: suggestions, sources, copy, rating | Verified / Implemented | Suggestion, sources, open-document and copy checked in a browser by Claude Code (copy in Chrome, 2026-12-30); rating not re-checked after the redesign |
+| 30-minute idle sign-out | Tested | Simulated in Streamlit's test tool; not waited in real time |
+| Question page: suggestions, sources, copy, rating | Verified | Claude Code, in a browser, 2026-12-30 (copy in Chrome); one rating saved per answer |
 | Refusal help with closest readable documents | Verified | Seen in a browser by Claude Code, 2026-12-30 |
 | Conversation history (single questions) | Verified | Browser; hiding after revocation in tests |
 | Document library and detail | Verified | Browser |
@@ -25,7 +25,7 @@ Browser checks were run by Claude Code, not by the project owner.
 | Processing status | Verified | Upload result shown in a browser; ingestion is synchronous |
 | Change who can read a document | Tested | Page test |
 | Change a user's roles | Implemented | CLI only |
-| Audit log | Verified | Browser and `test_documents.py`; demo-grade |
+| Audit log | Verified | Browser and tests; unknown user names are not logged as typed; demo-grade |
 | Activity page | Verified | Counts from local logs, not analytics |
 | Ranking metrics, harder question types | Verified | `run_evals.py`, `run_extended.py` |
 | Independent evaluation set | **Blocked** | Needs a person who did not build the system |
@@ -33,4 +33,5 @@ Browser checks were run by Claude Code, not by the project owner.
 | Multi-turn chat, streaming | Not started | Streaming would show text before it is checked |
 | SSO, MFA, encryption, retention | Not started | Required before real data |
 | Separate front end and API (Option B) | Not started | Deferred by decision |
-| Push to GitHub, CI run, fresh-clone check | Done | `build/mvp` pushed on 2026-12-30, not merged; CI passed with 65 tests; quick start worked from a fresh clone and environment |
+| Running without outside connections | Verified, with a condition | Not with the Ollama desktop app running; Wi-Fi-off test not yet run. See [LOCAL_DEPLOYMENT.md](LOCAL_DEPLOYMENT.md) |
+| Push to GitHub, CI run, fresh-clone check | Done | Merged into `main` by pull requests; CI passes; [final audit](FINAL_AUDIT.md) ran from a fresh clone |

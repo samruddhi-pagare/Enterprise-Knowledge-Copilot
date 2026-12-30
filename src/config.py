@@ -6,8 +6,24 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
+
+# Telemetry is always off. These are read when the libraries are first imported, so src/__init__.py
+# imports this module before any of them.
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+os.environ["ANONYMIZED_TELEMETRY"] = "False"
+os.environ["DO_NOT_TRACK"] = "1"
+# 1 = never go online, not even to download a missing model.
+OFFLINE = os.getenv("EKC_OFFLINE", "0") == "1"
+if OFFLINE:
+    os.environ["HF_HUB_OFFLINE"] = os.environ["TRANSFORMERS_OFFLINE"] = "1"
 DATA_DIR = Path(os.getenv("EKC_DATA_DIR", ROOT / "data"))
 SAMPLE_DIR = ROOT / "sample_data"
+
+
+def synced(folder: Path) -> bool:
+    """True if a cloud sync client would copy the folder off this machine."""
+    return any(part.lower().startswith(("onedrive", "dropbox", "google drive", "iclouddrive"))
+               for part in folder.resolve().parts)
 
 EMBED_MODEL = os.getenv("EKC_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "

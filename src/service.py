@@ -14,6 +14,10 @@ from .retrieval import Index, LocalEmbedder
 
 
 def build_copilot(data_dir: Path | None = None) -> Copilot:
+    folder = data_dir or config.DATA_DIR
+    if config.OFFLINE and config.synced(folder):
+        raise RuntimeError("EKC_OFFLINE=1 but the data folder is in a synced folder, so documents and "
+                           "questions would be uploaded. Set EKC_DATA_DIR to a folder outside it.")
     return Copilot(Index(LocalEmbedder(), data_dir), Directory(data_dir), OllamaLLM())
 
 

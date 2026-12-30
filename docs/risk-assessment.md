@@ -11,7 +11,7 @@ in `../evals/results/`, on a small synthetic corpus.
 | R4 | **Prompt injection through documents** | Medium | High | Untrusted-source prompt, source blocks cannot be closed by text, fact check, library warning | `injection` cases | **Open.** Obeyed by the raw model in 1 of 3 main cases, 0 of 3 new ones. No reliable defence |
 | R5 | **Stale documents** | High | High | `superseded` status excluded inside the query | `stale` category | Superseded files are excluded. Depends on someone marking them; deleted files are not removed from the index |
 | R6 | **Conflicting current documents** | Medium | High | None | Extended set | **Open, measured.** Both values surfaced in 1 of 3 |
-| R7 | **PII exposure** | Medium | High | Access lists only; local models, so no text leaves the machine | Not tested | Open. No PII detection, redaction or retention control |
+| R7 | **PII exposure** | Medium | High | Access lists only; local models; see LOCAL_DEPLOYMENT.md for what still connects out | Not tested | Open. No PII detection, redaction or retention control |
 | R8 | **Over-refusal** | High | Medium: users stop using it | Uncited replies rescued; only unsupported parts removed | Refusal precision | **Improved, still short:** test 22/29 (target 80%) |
 | R9 | **Cost blowout** | Low with local models, high if moved to a hosted API | Medium | Top 5 chunks, capped output, no model call below the threshold | Token counts only | No paid cost today. Hardware, energy and hosted-API cost not measured |
 | R10 | **Latency at scale** | Medium | Medium | Small model, local index | Latency on 121 chunks, one user | Not measured at 5,000 documents or with concurrent users |

@@ -1,6 +1,12 @@
 [server]
 # Sign-in is demo-only, so never listen beyond this machine.
 address = "localhost"
+showEmailPrompt = false
+
+[client]
+# No "Deploy" button, menu or help links that lead to outside websites.
+toolbarMode = "minimal"
+showErrorLinks = false
 
 [browser]
 gatherUsageStats = false
