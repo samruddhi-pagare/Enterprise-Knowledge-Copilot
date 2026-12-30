@@ -174,7 +174,8 @@ def upload_page(copilot, user: str) -> None:
     st.header("Upload")
     roles = copilot.directory.roles(user)
     limit = config.MAX_UPLOAD_BYTES // (1024 * 1024)
-    file = st.file_uploader(f"PDF, DOCX, Markdown or text, up to {limit} MB", type=["pdf", "docx", "md", "txt"])
+    file = st.file_uploader(f"PDF, DOCX, Markdown or text, up to {limit} MB", type=["pdf", "docx", "md", "txt"],
+                            max_upload_size=limit)
     grant = st.multiselect("Who can read it", sorted(set(roles) | {"employee"}))
     st.caption("Uploading a file with the name of one you own replaces it.")
     if st.button("Upload", type="primary") and file:
