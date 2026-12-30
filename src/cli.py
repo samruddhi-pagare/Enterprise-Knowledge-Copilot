@@ -22,9 +22,7 @@ def role_list(value: str) -> list[str]:
 
 def sign_in(user: str, passwords: Passwords) -> None:
     password = os.getenv("EKC_PASSWORD") or getpass.getpass(f"Password for {user}: ")
-    ok = passwords.verify(user, password)
-    audit.record("sign_in" if ok else "sign_in_failed", user, passwords.path.parent)
-    if not ok:
+    if not passwords.sign_in(user, password):
         raise PermissionError("Sign-in failed. To create demo passwords: python -m src.cli demo-passwords")
 
 

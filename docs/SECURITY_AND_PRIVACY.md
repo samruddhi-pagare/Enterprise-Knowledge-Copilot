@@ -7,7 +7,7 @@
 | Area | What exists | What production needs |
 |---|---|---|
 | Sign-in | Local passwords, salted scrypt hashes, lockout after 5 failures, 30-minute idle sign-out | SSO with MFA from the identity provider |
-| Password handling | Minimum 10 characters, not containing the user name; never stored or logged in clear | Leaves with SSO |
+| Password handling | Minimum 10 characters, not containing the user name; never stored or logged in clear (see the fixed flaw below) | Leaves with SSO |
 | Document permissions | Role list per document, applied inside the search query, default deny, fail-closed check | Access lists synced from the source system |
 | Managing vs reading | An admin can change access and delete, but sees content only with a matching role | The same, plus approval for access changes |
 | User data isolation | History is per user and re-checked against current permissions when shown | Server-side storage with enforced ownership |
@@ -26,6 +26,16 @@
 - Lockout lets someone lock another user out for 5 minutes.
 - Removing lines from the end of the audit log is not detected.
 - If `data/` is in a synced folder, its contents leave the machine. Set `EKC_DATA_DIR` elsewhere.
+
+## Flaw found and fixed, 2026-12-30
+
+Until this date the web app and command line wrote whatever was typed as the user name into the audit
+log when sign-in failed. A password typed into the **User** box was therefore stored in plain text and
+shown to the administrator. Now a name that is not a user is logged as `(unknown user)`, and a test
+checks it. The trade-off: the log no longer shows which unknown names were tried.
+
+**Old logs are not cleaned.** If you ran an earlier version, check `audit.jsonl` in your data folder.
+Deleting the file removes the whole history; editing a line makes the app report the log as altered.
 
 ## Data flow
 

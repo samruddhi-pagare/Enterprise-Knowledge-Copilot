@@ -2,6 +2,7 @@
 import re
 import tempfile
 import textwrap
+import uuid
 from collections import Counter
 from pathlib import Path
 
@@ -76,7 +77,7 @@ def rate(copilot, user: str, question: str, answer) -> None:
     rating = (st.session_state.asked, choice, comment)
     if st.session_state.get("rated") != rating:
         feedback.record(user, question, answer.text, answer.refused, choice == 1,
-                        copilot.directory.data_dir, comment)
+                        copilot.directory.data_dir, comment, st.session_state.rating_id)
         st.session_state.rated = rating
     st.caption("Thanks. Your rating is stored on this machine.")
 
@@ -97,6 +98,7 @@ def ask_page(copilot, user: str) -> None:
         with st.spinner("Searching your documents and checking the answer..."):
             st.session_state.last = (question, service.ask(copilot, user, question))
         st.session_state.asked = st.session_state.get("asked", 0) + 1
+        st.session_state.rating_id = uuid.uuid4().hex
     if "last" not in st.session_state:
         return
     suggestions.empty()
