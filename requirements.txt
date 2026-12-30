@@ -1,0 +1,6 @@
+chromadb==1.5.9
+sentence-transformers==6.3.0
+pypdf==7.4.2
+python-docx==1.2.0
+python-dotenv==1.2.5
+streamlit==1.69.0

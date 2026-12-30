@@ -1,0 +1,284 @@
+{
+  "annual_leave_policy.pdf": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "sick_leave_policy.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "parental_leave_policy.docx": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "remote_work_policy.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "remote_work_policy_2023.txt": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "superseded"
+  },
+  "code_of_conduct.pdf": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "working_hours_policy.txt": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "learning_and_development.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "onboarding_checklist.docx": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "probation_policy.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "benefits_overview.pdf": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "password_and_mfa_standard.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "acceptable_use_policy.pdf": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "data_classification_policy.docx": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "lost_device_procedure.txt": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "vpn_and_remote_access.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "phishing_reporting_guide.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "it_helpdesk_guide.txt": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "expense_policy.pdf": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "finance_owner",
+    "status": "current"
+  },
+  "expense_policy_2023.pdf": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "finance_owner",
+    "status": "superseded"
+  },
+  "travel_policy.docx": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "finance_owner",
+    "status": "current"
+  },
+  "procurement_guide.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "finance_owner",
+    "status": "current"
+  },
+  "corporate_card_rules.txt": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "finance_owner",
+    "status": "current"
+  },
+  "office_facilities_guide.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "vendor_onboarding_notes.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "finance_owner",
+    "status": "current"
+  },
+  "cafeteria_and_events.txt": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "salary_bands.pdf": {
+    "roles": [
+      "hr"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "disciplinary_procedure.md": {
+    "roles": [
+      "hr"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "workplace_investigation_guide.docx": {
+    "roles": [
+      "hr"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "performance_review_guide.pdf": {
+    "roles": [
+      "manager",
+      "hr"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "hiring_manager_handbook.md": {
+    "roles": [
+      "manager",
+      "hr"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "approval_limits_matrix.pdf": {
+    "roles": [
+      "finance"
+    ],
+    "owner": "finance_owner",
+    "status": "current"
+  },
+  "month_end_close.md": {
+    "roles": [
+      "finance"
+    ],
+    "owner": "finance_owner",
+    "status": "current"
+  },
+  "payment_fraud_controls.docx": {
+    "roles": [
+      "finance"
+    ],
+    "owner": "finance_owner",
+    "status": "current"
+  },
+  "incident_response_runbook.md": {
+    "roles": [
+      "it_security"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "privileged_access_standard.pdf": {
+    "roles": [
+      "it_security"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "penetration_test_schedule.txt": {
+    "roles": [
+      "it_security"
+    ],
+    "owner": "security_admin",
+    "status": "current"
+  },
+  "product_spec_search.md": {
+    "roles": [
+      "product"
+    ],
+    "owner": "product_owner",
+    "status": "current"
+  },
+  "product_spec_mobile_app.docx": {
+    "roles": [
+      "product"
+    ],
+    "owner": "product_owner",
+    "status": "current"
+  },
+  "product_roadmap.pdf": {
+    "roles": [
+      "product"
+    ],
+    "owner": "product_owner",
+    "status": "current"
+  }
+}

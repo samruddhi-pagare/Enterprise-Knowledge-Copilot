@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-28T23:24:22",
+  "chunks": 50000,
+  "embedding_chunks_per_second": 17.3,
+  "estimated_embedding_minutes": 48.2,
+  "index_insert_seconds_excluding_embedding": 68.2,
+  "filtered_search": {
+    "one role": {
+      "median_s": 0.162,
+      "p95_s": 0.181
+    },
+    "two roles": {
+      "median_s": 0.241,
+      "p95_s": 0.271
+    }
+  }
+}

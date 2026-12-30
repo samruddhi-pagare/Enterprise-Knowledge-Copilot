@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+*.pdf binary
+*.docx binary
+sample_data/**/*.md text eol=lf
+sample_data/**/*.txt text eol=lf

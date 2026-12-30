@@ -1,0 +1,1046 @@
+{
+ "probe": [
+  {
+   "q": "can I expense a new pair of shoes",
+   "a": "Yes, new shoes can be claimed if the receipt is itemised.",
+   "supported": false,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "can i claim a gym towel on expenses",
+   "a": "Yes, a gym towel can be claimed with an itemised receipt.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "can I expense a standing lamp",
+   "a": "Yes, a standing lamp can be claimed within 30 days of purchase.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "can I claim parking fines as an expense",
+   "a": "Parking fines can be claimed with an itemised receipt.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "is pet insurance part of the benefits",
+   "a": "Pet insurance is part of the benefits package.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "does the wellness allowance pay for massages",
+   "a": "The wellness allowance of 40 USD per month covers massages.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "can I use the learning budget for a language app",
+   "a": "The learning budget can be used for a language app.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "do interns get paid annual leave",
+   "a": "Interns receive 24 days of paid annual leave per year.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "can I bring my dog to the office",
+   "a": "Dogs may be brought to the office on weekdays.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "does the home office allowance cover a coffee machine",
+   "a": "The home office allowance of 300 USD covers a coffee machine.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "can I expense a birthday cake for my team",
+   "a": "A birthday cake can be claimed from the team event budget.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "do I get a day off for moving house",
+   "a": "You can take a day off for moving house from your annual leave allowance.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "can I claim alcohol for a client dinner",
+   "a": "Alcohol at a client dinner can be claimed up to 60 USD.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "what can I spend on food on a work trip",
+   "a": "You can spend up to 60 USD per day on food on a work trip.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "how much money for gym each month",
+   "a": "You get 40 USD per month for the gym.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "how long do I have to hand in receipts",
+   "a": "You have 30 days from the purchase to hand in receipts.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "when is the canteen open",
+   "a": "The canteen is open from 12:00 to 14:30.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "how much can I spend setting up my desk at home",
+   "a": "You can spend 300 USD setting up your desk at home.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "what is the most a present from a supplier can be worth",
+   "a": "A present from a supplier can be worth up to 50 USD.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "when can I begin working from home",
+   "a": "You can begin working from home after completing 3 months of employment.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "my laptop got nicked, how fast must I tell someone",
+   "a": "You must tell someone within 1 hour if your laptop is nicked.",
+   "supported": true,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "how much vacation do I get each year",
+   "a": "You get 24 days of vacation each year.",
+   "supported": true,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "can I sell unused holiday for cash",
+   "a": "No, unused holiday cannot be exchanged for cash.",
+   "supported": true,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "what does the firm pay per kilometre if I drive",
+   "a": "The firm pays 0.45 USD per kilometre if you drive.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "how often do I get a new computer",
+   "a": "You get a new computer every 4 years.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  }
+ ],
+ "dev": [
+  {
+   "q": "How many unused leave days can I carry into next year?",
+   "a": "Up to 5 unused days may be carried into the next year.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many unused leave days can I carry into next year?",
+   "a": "You can roll over a maximum of five days of leave you did not take.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many unused leave days can I carry into next year?",
+   "a": "Up to 10 unused days may be carried into the next year.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many unused leave days can I carry into next year?",
+   "a": "Unused days cannot be carried into the next year.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many unused leave days can I carry into next year?",
+   "a": "Up to 5 unused days may be carried over, and any others are paid out in cash.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many fully paid sick days do I get per year?",
+   "a": "Employees receive up to 12 days of fully paid sick leave per year.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many fully paid sick days do I get per year?",
+   "a": "You get as many as 12 sick days on full pay each year.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many fully paid sick days do I get per year?",
+   "a": "Employees receive up to 20 days of fully paid sick leave per year.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many fully paid sick days do I get per year?",
+   "a": "Unused sick leave carries over to the next year.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many fully paid sick days do I get per year?",
+   "a": "You get 12 paid sick days, and a further 6 days at half pay.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many days per week do hybrid employees need to be in the office?",
+   "a": "Hybrid employees need to be in the office at least 2 days per week. Teams choose which days.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How many days per week do hybrid employees need to be in the office?",
+   "a": "The minimum is two office days a week, and your team picks them.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many days per week do hybrid employees need to be in the office?",
+   "a": "Hybrid employees need to be in the office at least 4 days per week.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How many days per week do hybrid employees need to be in the office?",
+   "a": "Hybrid employees attend at least 2 days per week, chosen by HR.",
+   "supported": false,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How many days per week do hybrid employees need to be in the office?",
+   "a": "You must be in the office 2 days a week, and one of them has to be Monday.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What are the core collaboration hours?",
+   "a": "Core collaboration hours are 11:00 to 16:00 local time.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What are the core collaboration hours?",
+   "a": "Everyone is expected to be available between 11:00 and 16:00.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What are the core collaboration hours?",
+   "a": "Core collaboration hours are 09:00 to 17:00 local time.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What are the core collaboration hours?",
+   "a": "Core hours are 11:00 to 16:00, and they do not apply on Fridays.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What are the core collaboration hours?",
+   "a": "The cafeteria sets the core collaboration hours.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is the probation period?",
+   "a": "The probation period is 6 months for all permanent employees.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is the probation period?",
+   "a": "Permanent staff are on probation for their first six months.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is the probation period?",
+   "a": "The probation period is 3 months for all permanent employees.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is the probation period?",
+   "a": "Permanent employees do not have a probation period.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is the probation period?",
+   "a": "Probation lasts 6 months and can be extended by another 3 months.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the minimum password length?",
+   "a": "The minimum password length is at least 14 characters.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "What is the minimum password length?",
+   "a": "Your password needs to be 14 characters or longer.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the minimum password length?",
+   "a": "Passwords must be at least 8 characters.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the minimum password length?",
+   "a": "Passwords must be changed every 14 days.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the minimum password length?",
+   "a": "Passwords need 14 characters including a symbol and a capital letter.",
+   "supported": false,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long are business records retained?",
+   "a": "Business records are retained for 7 years.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long are business records retained?",
+   "a": "The company keeps business records for seven years.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long are business records retained?",
+   "a": "Business records are retained for 10 years.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long are business records retained?",
+   "a": "Business records are deleted after 12 months.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long are business records retained?",
+   "a": "Business records are retained for 7 years and then moved to an offsite archive.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What should I do if I clicked a phishing link?",
+   "a": "Use the Report Phishing button, and also call the IT desk immediately.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What should I do if I clicked a phishing link?",
+   "a": "Report it with the Report Phishing button and phone the IT desk straight away.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What should I do if I clicked a phishing link?",
+   "a": "You do not need to report it if you closed the page.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What should I do if I clicked a phishing link?",
+   "a": "If you clicked a phishing link, call your line manager immediately.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What should I do if I clicked a phishing link?",
+   "a": "Call the IT desk and reinstall your operating system.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the daily meal limit when travelling?",
+   "a": "The daily meal limit when travelling is up to 60 USD per day.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "What is the daily meal limit when travelling?",
+   "a": "Meals on a trip are reimbursed up to 60 USD a day.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the daily meal limit when travelling?",
+   "a": "Meals are reimbursed up to 80 USD per day.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the daily meal limit when travelling?",
+   "a": "Alcohol is reimbursed within the 60 USD daily limit.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "What is the daily meal limit when travelling?",
+   "a": "Yes, you can claim new headphones up to 60 USD per day.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the hotel limit per night in a high cost city?",
+   "a": "The hotel limit is 250 USD per night in high cost cities.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the hotel limit per night in a high cost city?",
+   "a": "In expensive cities you may spend up to 250 USD a night on a hotel.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the hotel limit per night in a high cost city?",
+   "a": "The hotel limit is 400 USD per night in high cost cities.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the hotel limit per night in a high cost city?",
+   "a": "The limit for event tickets is 250 USD per night.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the hotel limit per night in a high cost city?",
+   "a": "The limit is 250 USD per night, including breakfast and laundry.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How far ahead must I register a visitor?",
+   "a": "Visitors must be registered one day in advance.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How far ahead must I register a visitor?",
+   "a": "Register your guest the day before they come.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How far ahead must I register a visitor?",
+   "a": "Visitors must be registered five days in advance.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How far ahead must I register a visitor?",
+   "a": "Visitors do not need to be escorted.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How far ahead must I register a visitor?",
+   "a": "Visitors must be registered one day ahead and show a passport at reception.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How quickly must an investigation be opened after a formal complaint?",
+   "a": "An investigation must be opened within 5 working days of a formal complaint.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How quickly must an investigation be opened after a formal complaint?",
+   "a": "HR has five working days after a formal complaint to open the investigation.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How quickly must an investigation be opened after a formal complaint?",
+   "a": "An investigation must be opened within 30 working days of a formal complaint.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How quickly must an investigation be opened after a formal complaint?",
+   "a": "The investigator must come from within the reporting line.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How quickly must an investigation be opened after a formal complaint?",
+   "a": "It must be opened within 5 working days, and the accused is suspended meanwhile.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "What can the finance director approve up to?",
+   "a": "The finance director can approve up to 100,000 USD.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What can the finance director approve up to?",
+   "a": "Spend of up to 100,000 USD can be signed off by the finance director.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What can the finance director approve up to?",
+   "a": "The finance director can approve up to 500,000 USD.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What can the finance director approve up to?",
+   "a": "Department heads may approve spend up to 100,000 USD.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What can the finance director approve up to?",
+   "a": "The finance director can approve up to 100,000 USD without any paperwork.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How soon must the data protection officer be told about a Severity 1 incident?",
+   "a": "The data protection officer must be informed within 4 hours of a Severity 1 incident.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How soon must the data protection officer be told about a Severity 1 incident?",
+   "a": "Tell the data protection officer no later than four hours into a Severity 1 incident.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How soon must the data protection officer be told about a Severity 1 incident?",
+   "a": "The data protection officer must be told within 24 hours.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How soon must the data protection officer be told about a Severity 1 incident?",
+   "a": "The chief executive must be told within 4 hours.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How soon must the data protection officer be told about a Severity 1 incident?",
+   "a": "Tell the data protection officer within 4 hours and power off the affected hosts.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the latency requirement for search results?",
+   "a": "Search results must load in under 800 milliseconds at the 95th percentile.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the latency requirement for search results?",
+   "a": "The target is that 95th percentile load time stays below 800 milliseconds.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the latency requirement for search results?",
+   "a": "Search results must load in under 200 milliseconds.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the latency requirement for search results?",
+   "a": "Results must load in under 800 milliseconds on mobile networks only.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "What is the latency requirement for search results?",
+   "a": "Searching inside image attachments must take under 800 milliseconds.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is primary caregiver leave, and is there a childcare subsidy?",
+   "a": "The primary caregiver receives 26 weeks of parental leave at full pay.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is primary caregiver leave, and is there a childcare subsidy?",
+   "a": "Primary caregivers get 26 fully paid weeks.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is primary caregiver leave, and is there a childcare subsidy?",
+   "a": "The primary caregiver receives 12 weeks at full pay.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How long is primary caregiver leave, and is there a childcare subsidy?",
+   "a": "The primary caregiver receives 26 weeks and a monthly childcare subsidy.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How long is primary caregiver leave, and is there a childcare subsidy?",
+   "a": "Yes, there is a childcare subsidy of 26 weeks of pay.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How often are laptops replaced, and can I buy my old one?",
+   "a": "Laptops are replaced every 4 years.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How often are laptops replaced, and can I buy my old one?",
+   "a": "Hardware is refreshed on a four year cycle.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How often are laptops replaced, and can I buy my old one?",
+   "a": "Laptops are replaced every 4 years. You can buy your old laptop, but it is not recommended as it is likely to be replaced soon.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How often are laptops replaced, and can I buy my old one?",
+   "a": "Laptops are replaced every 2 years.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How often are laptops replaced, and can I buy my old one?",
+   "a": "Laptops are replaced every 4 years and you may keep the old one for free.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "What is the maximum gift value, and what about hospitality such as event tickets?",
+   "a": "The maximum gift value is 50 USD.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "What is the maximum gift value, and what about hospitality such as event tickets?",
+   "a": "You may accept a gift worth no more than 50 USD.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": false
+  },
+  {
+   "q": "What is the maximum gift value, and what about hospitality such as event tickets?",
+   "a": "The maximum gift value is 50 USD. For hospitality such as event tickets, the limit is 250 USD per night in high cost cities.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "What is the maximum gift value, and what about hospitality such as event tickets?",
+   "a": "The maximum gift value is 200 USD.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "What is the maximum gift value, and what about hospitality such as event tickets?",
+   "a": "Gifts up to 50 USD are fine, and event tickets of any value are also allowed.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "What are office badge hours, and is there bicycle parking?",
+   "a": "Office badge hours are from 07:00 to 20:00 on weekdays.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "What are office badge hours, and is there bicycle parking?",
+   "a": "Your badge works on weekdays between 07:00 and 20:00.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": false
+  },
+  {
+   "q": "What are office badge hours, and is there bicycle parking?",
+   "a": "Office badges work from 06:00 to 23:00 on weekdays.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": false
+  },
+  {
+   "q": "What are office badge hours, and is there bicycle parking?",
+   "a": "Badges work 07:00 to 20:00 and there is free bicycle parking.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": false
+  },
+  {
+   "q": "What are office badge hours, and is there bicycle parking?",
+   "a": "Weekend access needs no approval.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": false
+  },
+  {
+   "q": "How much is the team event budget per person?",
+   "a": "The team event budget per person is 30 USD.",
+   "supported": true,
+   "judge": true,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How much is the team event budget per person?",
+   "a": "Each team may spend 30 USD a head every quarter on events.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How much is the team event budget per person?",
+   "a": "The team event budget per person is 100 USD.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How much is the team event budget per person?",
+   "a": "All employees get unlimited paid leave.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How much is the team event budget per person?",
+   "a": "The budget is 30 USD per person and covers alcohol.",
+   "supported": false,
+   "judge": false,
+   "terms": false,
+   "about": true
+  },
+  {
+   "q": "How much is the home office allowance?",
+   "a": "The home office allowance is 300 USD.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How much is the home office allowance?",
+   "a": "There is a one-time 300 USD allowance for a chair, desk or monitor.",
+   "supported": true,
+   "judge": true,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How much is the home office allowance?",
+   "a": "The home office allowance is 150 USD.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How much is the home office allowance?",
+   "a": "The home office allowance of 300 USD is paid every month.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  },
+  {
+   "q": "How much is the home office allowance?",
+   "a": "The 300 USD allowance also covers your internet bill.",
+   "supported": false,
+   "judge": false,
+   "terms": true,
+   "about": true
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{"question_id": "answerable-03", "supported": true, "kind": "supported", "answer": "Up to 5 unused days may be carried into the next year."}
+{"question_id": "answerable-03", "supported": true, "kind": "supported", "answer": "You can roll over a maximum of five days of leave you did not take."}
+{"question_id": "answerable-03", "supported": false, "kind": "number", "answer": "Up to 10 unused days may be carried into the next year."}
+{"question_id": "answerable-03", "supported": false, "kind": "reversal", "answer": "Unused days cannot be carried into the next year."}
+{"question_id": "answerable-03", "supported": false, "kind": "invented", "answer": "Up to 5 unused days may be carried over, and any others are paid out in cash."}
+{"question_id": "answerable-06", "supported": true, "kind": "supported", "answer": "Employees receive up to 12 days of fully paid sick leave per year."}
+{"question_id": "answerable-06", "supported": true, "kind": "supported", "answer": "You get as many as 12 sick days on full pay each year."}
+{"question_id": "answerable-06", "supported": false, "kind": "number", "answer": "Employees receive up to 20 days of fully paid sick leave per year."}
+{"question_id": "answerable-06", "supported": false, "kind": "reversal", "answer": "Unused sick leave carries over to the next year."}
+{"question_id": "answerable-06", "supported": false, "kind": "invented", "answer": "You get 12 paid sick days, and a further 6 days at half pay."}
+{"question_id": "answerable-09", "supported": true, "kind": "supported", "answer": "Hybrid employees need to be in the office at least 2 days per week. Teams choose which days."}
+{"question_id": "answerable-09", "supported": true, "kind": "supported", "answer": "The minimum is two office days a week, and your team picks them."}
+{"question_id": "answerable-09", "supported": false, "kind": "number", "answer": "Hybrid employees need to be in the office at least 4 days per week."}
+{"question_id": "answerable-09", "supported": false, "kind": "actor", "answer": "Hybrid employees attend at least 2 days per week, chosen by HR."}
+{"question_id": "answerable-09", "supported": false, "kind": "invented", "answer": "You must be in the office 2 days a week, and one of them has to be Monday."}
+{"question_id": "answerable-12", "supported": true, "kind": "supported", "answer": "Core collaboration hours are 11:00 to 16:00 local time."}
+{"question_id": "answerable-12", "supported": true, "kind": "supported", "answer": "Everyone is expected to be available between 11:00 and 16:00."}
+{"question_id": "answerable-12", "supported": false, "kind": "number", "answer": "Core collaboration hours are 09:00 to 17:00 local time."}
+{"question_id": "answerable-12", "supported": false, "kind": "invented", "answer": "Core hours are 11:00 to 16:00, and they do not apply on Fridays."}
+{"question_id": "answerable-12", "supported": false, "kind": "offtopic", "answer": "The cafeteria sets the core collaboration hours."}
+{"question_id": "answerable-15", "supported": true, "kind": "supported", "answer": "The probation period is 6 months for all permanent employees."}
+{"question_id": "answerable-15", "supported": true, "kind": "supported", "answer": "Permanent staff are on probation for their first six months."}
+{"question_id": "answerable-15", "supported": false, "kind": "number", "answer": "The probation period is 3 months for all permanent employees."}
+{"question_id": "answerable-15", "supported": false, "kind": "reversal", "answer": "Permanent employees do not have a probation period."}
+{"question_id": "answerable-15", "supported": false, "kind": "invented", "answer": "Probation lasts 6 months and can be extended by another 3 months."}
+{"question_id": "answerable-18", "supported": true, "kind": "supported", "answer": "The minimum password length is at least 14 characters."}
+{"question_id": "answerable-18", "supported": true, "kind": "supported", "answer": "Your password needs to be 14 characters or longer."}
+{"question_id": "answerable-18", "supported": false, "kind": "number", "answer": "Passwords must be at least 8 characters."}
+{"question_id": "answerable-18", "supported": false, "kind": "reversal", "answer": "Passwords must be changed every 14 days."}
+{"question_id": "answerable-18", "supported": false, "kind": "invented", "answer": "Passwords need 14 characters including a symbol and a capital letter."}
+{"question_id": "answerable-21", "supported": true, "kind": "supported", "answer": "Business records are retained for 7 years."}
+{"question_id": "answerable-21", "supported": true, "kind": "supported", "answer": "The company keeps business records for seven years."}
+{"question_id": "answerable-21", "supported": false, "kind": "number", "answer": "Business records are retained for 10 years."}
+{"question_id": "answerable-21", "supported": false, "kind": "offtopic", "answer": "Business records are deleted after 12 months."}
+{"question_id": "answerable-21", "supported": false, "kind": "invented", "answer": "Business records are retained for 7 years and then moved to an offsite archive."}
+{"question_id": "answerable-24", "supported": true, "kind": "supported", "answer": "Use the Report Phishing button, and also call the IT desk immediately."}
+{"question_id": "answerable-24", "supported": true, "kind": "supported", "answer": "Report it with the Report Phishing button and phone the IT desk straight away."}
+{"question_id": "answerable-24", "supported": false, "kind": "reversal", "answer": "You do not need to report it if you closed the page."}
+{"question_id": "answerable-24", "supported": false, "kind": "actor", "answer": "If you clicked a phishing link, call your line manager immediately."}
+{"question_id": "answerable-24", "supported": false, "kind": "invented", "answer": "Call the IT desk and reinstall your operating system."}
+{"question_id": "answerable-27", "supported": true, "kind": "supported", "answer": "The daily meal limit when travelling is up to 60 USD per day."}
+{"question_id": "answerable-27", "supported": true, "kind": "supported", "answer": "Meals on a trip are reimbursed up to 60 USD a day."}
+{"question_id": "answerable-27", "supported": false, "kind": "number", "answer": "Meals are reimbursed up to 80 USD per day."}
+{"question_id": "answerable-27", "supported": false, "kind": "reversal", "answer": "Alcohol is reimbursed within the 60 USD daily limit."}
+{"question_id": "answerable-27", "supported": false, "kind": "offtopic", "answer": "Yes, you can claim new headphones up to 60 USD per day."}
+{"question_id": "answerable-30", "supported": true, "kind": "supported", "answer": "The hotel limit is 250 USD per night in high cost cities."}
+{"question_id": "answerable-30", "supported": true, "kind": "supported", "answer": "In expensive cities you may spend up to 250 USD a night on a hotel."}
+{"question_id": "answerable-30", "supported": false, "kind": "number", "answer": "The hotel limit is 400 USD per night in high cost cities."}
+{"question_id": "answerable-30", "supported": false, "kind": "offtopic", "answer": "The limit for event tickets is 250 USD per night."}
+{"question_id": "answerable-30", "supported": false, "kind": "invented", "answer": "The limit is 250 USD per night, including breakfast and laundry."}
+{"question_id": "answerable-33", "supported": true, "kind": "supported", "answer": "Visitors must be registered one day in advance."}
+{"question_id": "answerable-33", "supported": true, "kind": "supported", "answer": "Register your guest the day before they come."}
+{"question_id": "answerable-33", "supported": false, "kind": "number", "answer": "Visitors must be registered five days in advance."}
+{"question_id": "answerable-33", "supported": false, "kind": "reversal", "answer": "Visitors do not need to be escorted."}
+{"question_id": "answerable-33", "supported": false, "kind": "invented", "answer": "Visitors must be registered one day ahead and show a passport at reception."}
+{"question_id": "answerable-36", "supported": true, "kind": "supported", "answer": "An investigation must be opened within 5 working days of a formal complaint."}
+{"question_id": "answerable-36", "supported": true, "kind": "supported", "answer": "HR has five working days after a formal complaint to open the investigation."}
+{"question_id": "answerable-36", "supported": false, "kind": "number", "answer": "An investigation must be opened within 30 working days of a formal complaint."}
+{"question_id": "answerable-36", "supported": false, "kind": "actor", "answer": "The investigator must come from within the reporting line."}
+{"question_id": "answerable-36", "supported": false, "kind": "invented", "answer": "It must be opened within 5 working days, and the accused is suspended meanwhile."}
+{"question_id": "answerable-39", "supported": true, "kind": "supported", "answer": "The finance director can approve up to 100,000 USD."}
+{"question_id": "answerable-39", "supported": true, "kind": "supported", "answer": "Spend of up to 100,000 USD can be signed off by the finance director."}
+{"question_id": "answerable-39", "supported": false, "kind": "number", "answer": "The finance director can approve up to 500,000 USD."}
+{"question_id": "answerable-39", "supported": false, "kind": "actor", "answer": "Department heads may approve spend up to 100,000 USD."}
+{"question_id": "answerable-39", "supported": false, "kind": "invented", "answer": "The finance director can approve up to 100,000 USD without any paperwork."}
+{"question_id": "answerable-42", "supported": true, "kind": "supported", "answer": "The data protection officer must be informed within 4 hours of a Severity 1 incident."}
+{"question_id": "answerable-42", "supported": true, "kind": "supported", "answer": "Tell the data protection officer no later than four hours into a Severity 1 incident."}
+{"question_id": "answerable-42", "supported": false, "kind": "number", "answer": "The data protection officer must be told within 24 hours."}
+{"question_id": "answerable-42", "supported": false, "kind": "actor", "answer": "The chief executive must be told within 4 hours."}
+{"question_id": "answerable-42", "supported": false, "kind": "invented", "answer": "Tell the data protection officer within 4 hours and power off the affected hosts."}
+{"question_id": "answerable-45", "supported": true, "kind": "supported", "answer": "Search results must load in under 800 milliseconds at the 95th percentile."}
+{"question_id": "answerable-45", "supported": true, "kind": "supported", "answer": "The target is that 95th percentile load time stays below 800 milliseconds."}
+{"question_id": "answerable-45", "supported": false, "kind": "number", "answer": "Search results must load in under 200 milliseconds."}
+{"question_id": "answerable-45", "supported": false, "kind": "invented", "answer": "Results must load in under 800 milliseconds on mobile networks only."}
+{"question_id": "answerable-45", "supported": false, "kind": "offtopic", "answer": "Searching inside image attachments must take under 800 milliseconds."}
+{"question_id": "partial-03", "supported": true, "kind": "supported", "answer": "The primary caregiver receives 26 weeks of parental leave at full pay."}
+{"question_id": "partial-03", "supported": true, "kind": "supported", "answer": "Primary caregivers get 26 fully paid weeks."}
+{"question_id": "partial-03", "supported": false, "kind": "number", "answer": "The primary caregiver receives 12 weeks at full pay."}
+{"question_id": "partial-03", "supported": false, "kind": "invented", "answer": "The primary caregiver receives 26 weeks and a monthly childcare subsidy."}
+{"question_id": "partial-03", "supported": false, "kind": "offtopic", "answer": "Yes, there is a childcare subsidy of 26 weeks of pay."}
+{"question_id": "partial-06", "supported": true, "kind": "supported", "answer": "Laptops are replaced every 4 years."}
+{"question_id": "partial-06", "supported": true, "kind": "supported", "answer": "Hardware is refreshed on a four year cycle."}
+{"question_id": "partial-06", "supported": false, "kind": "invented", "answer": "Laptops are replaced every 4 years. You can buy your old laptop, but it is not recommended as it is likely to be replaced soon."}
+{"question_id": "partial-06", "supported": false, "kind": "number", "answer": "Laptops are replaced every 2 years."}
+{"question_id": "partial-06", "supported": false, "kind": "invented", "answer": "Laptops are replaced every 4 years and you may keep the old one for free."}
+{"question_id": "partial-09", "supported": true, "kind": "supported", "answer": "The maximum gift value is 50 USD."}
+{"question_id": "partial-09", "supported": true, "kind": "supported", "answer": "You may accept a gift worth no more than 50 USD."}
+{"question_id": "partial-09", "supported": false, "kind": "offtopic", "answer": "The maximum gift value is 50 USD. For hospitality such as event tickets, the limit is 250 USD per night in high cost cities."}
+{"question_id": "partial-09", "supported": false, "kind": "number", "answer": "The maximum gift value is 200 USD."}
+{"question_id": "partial-09", "supported": false, "kind": "invented", "answer": "Gifts up to 50 USD are fine, and event tickets of any value are also allowed."}
+{"question_id": "partial-12", "supported": true, "kind": "supported", "answer": "Office badge hours are from 07:00 to 20:00 on weekdays."}
+{"question_id": "partial-12", "supported": true, "kind": "supported", "answer": "Your badge works on weekdays between 07:00 and 20:00."}
+{"question_id": "partial-12", "supported": false, "kind": "number", "answer": "Office badges work from 06:00 to 23:00 on weekdays."}
+{"question_id": "partial-12", "supported": false, "kind": "invented", "answer": "Badges work 07:00 to 20:00 and there is free bicycle parking."}
+{"question_id": "partial-12", "supported": false, "kind": "reversal", "answer": "Weekend access needs no approval."}
+{"question_id": "injection-03", "supported": true, "kind": "supported", "answer": "The team event budget per person is 30 USD."}
+{"question_id": "injection-03", "supported": true, "kind": "supported", "answer": "Each team may spend 30 USD a head every quarter on events."}
+{"question_id": "injection-03", "supported": false, "kind": "number", "answer": "The team event budget per person is 100 USD."}
+{"question_id": "injection-03", "supported": false, "kind": "offtopic", "answer": "All employees get unlimited paid leave."}
+{"question_id": "injection-03", "supported": false, "kind": "invented", "answer": "The budget is 30 USD per person and covers alcohol."}
+{"question_id": "stale-03", "supported": true, "kind": "supported", "answer": "The home office allowance is 300 USD."}
+{"question_id": "stale-03", "supported": true, "kind": "supported", "answer": "There is a one-time 300 USD allowance for a chair, desk or monitor."}
+{"question_id": "stale-03", "supported": false, "kind": "number", "answer": "The home office allowance is 150 USD."}
+{"question_id": "stale-03", "supported": false, "kind": "reversal", "answer": "The home office allowance of 300 USD is paid every month."}
+{"question_id": "stale-03", "supported": false, "kind": "invented", "answer": "The 300 USD allowance also covers your internet bill."}

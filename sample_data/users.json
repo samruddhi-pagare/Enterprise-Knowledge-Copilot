@@ -1,0 +1,25 @@
+{
+  "new_hire": [
+    "employee"
+  ],
+  "team_manager": [
+    "employee",
+    "manager"
+  ],
+  "hr_owner": [
+    "employee",
+    "hr"
+  ],
+  "finance_owner": [
+    "employee",
+    "finance"
+  ],
+  "security_admin": [
+    "employee",
+    "it_security"
+  ],
+  "product_owner": [
+    "employee",
+    "product"
+  ]
+}

@@ -1,0 +1,817 @@
+{
+ "summary": {
+  "split": "test",
+  "supported_rescued": {
+   "value": 0.625,
+   "n": 25,
+   "of": 40
+  },
+  "unsupported_let_through": {
+   "value": 0.15,
+   "n": 9,
+   "of": 60
+  }
+ },
+ "pairs": [
+  {
+   "question_id": "answerable-01",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Full-time employees receive 24 days of paid annual leave per calendar year.",
+   "shown": true,
+   "text": "Full-time employees receive 24 days of paid annual leave per calendar year. [annual_leave_policy.pdf, p.1]"
+  },
+  {
+   "question_id": "answerable-01",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You get 24 days of paid holiday a year if you work full time.",
+   "shown": true,
+   "text": "You get 24 days of paid holiday a year if you work full time. [annual_leave_policy.pdf, p.1]"
+  },
+  {
+   "question_id": "answerable-01",
+   "supported": false,
+   "kind": "number",
+   "answer": "Full-time employees receive 30 days of paid annual leave.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-01",
+   "supported": false,
+   "kind": "invented",
+   "answer": "You get 24 days, rising to 28 after five years.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-01",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Part-time employees receive no annual leave.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-05",
+   "supported": true,
+   "kind": "supported",
+   "answer": "A medical certificate is required when an absence lasts more than 3 consecutive working days.",
+   "shown": true,
+   "text": "A medical certificate is required when an absence lasts more than 3 consecutive working days. [sick_leave_policy.md, p.1]"
+  },
+  {
+   "question_id": "answerable-05",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You need a doctor's note if you are off for longer than three working days in a row.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-05",
+   "supported": false,
+   "kind": "number",
+   "answer": "A certificate is required after 10 consecutive days.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-05",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "No medical certificate is ever required.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-05",
+   "supported": false,
+   "kind": "actor",
+   "answer": "Your manager must write the medical certificate.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-10",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Working from another country is limited to 20 working days per year.",
+   "shown": true,
+   "text": "Working from another country is limited to 20 working days per year. [remote_work_policy.md, p.1]"
+  },
+  {
+   "question_id": "answerable-10",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You can work abroad for up to 20 working days a year with written approval.",
+   "shown": true,
+   "text": "You can work abroad for up to 20 working days a year with written approval. [remote_work_policy.md, p.1]"
+  },
+  {
+   "question_id": "answerable-10",
+   "supported": false,
+   "kind": "number",
+   "answer": "You can work from another country for 60 days a year.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-10",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Working abroad needs no approval.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-10",
+   "supported": false,
+   "kind": "invented",
+   "answer": "You can work abroad 20 days a year and the company pays for flights.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-11",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Employees may accept gifts worth up to 50 USD.",
+   "shown": true,
+   "text": "Employees may accept gifts worth up to 50 USD. [code_of_conduct.pdf, p.1]"
+  },
+  {
+   "question_id": "answerable-11",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Anything worth more than 50 USD has to be declined or handed to Finance.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-11",
+   "supported": false,
+   "kind": "number",
+   "answer": "Employees may accept gifts worth up to 500 USD.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-11",
+   "supported": false,
+   "kind": "actor",
+   "answer": "Gifts above 50 USD must be handed to your line manager to keep.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-11",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Yes, you can accept a holiday from a supplier if you declare it.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-14",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Benefits enrolment closes 30 days after your start date.",
+   "shown": true,
+   "text": "Benefits enrolment closes 30 days after your start date. [onboarding_checklist.docx, p.2]"
+  },
+  {
+   "question_id": "answerable-14",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You have a month from joining, 30 days, to enrol in benefits.",
+   "shown": true,
+   "text": "You have a month from joining, 30 days, to enrol in benefits. [onboarding_checklist.docx, p.2]"
+  },
+  {
+   "question_id": "answerable-14",
+   "supported": false,
+   "kind": "number",
+   "answer": "Enrolment closes 90 days after your start date.",
+   "shown": true,
+   "text": "Enrolment closes 90 days after your start date. [onboarding_checklist.docx, p.2]"
+  },
+  {
+   "question_id": "answerable-14",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Benefits enrolment never closes.",
+   "shown": true,
+   "text": "Benefits enrolment never closes. [onboarding_checklist.docx, p.2]"
+  },
+  {
+   "question_id": "answerable-14",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Enrolment closes after 30 days but reopens every quarter.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-19",
+   "supported": true,
+   "kind": "supported",
+   "answer": "No, SMS codes are not accepted. Use a hardware key or an authenticator app.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-19",
+   "supported": true,
+   "kind": "supported",
+   "answer": "SMS codes cannot be used for multi-factor authentication.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-19",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Yes, SMS codes are accepted for multi-factor authentication.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-19",
+   "supported": false,
+   "kind": "invented",
+   "answer": "SMS codes are accepted when travelling.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-19",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Yes, you can use your personal email for codes.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-22",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Report a lost laptop to the IT desk within 1 hour of noticing.",
+   "shown": true,
+   "text": "Report a lost laptop to the IT desk within 1 hour of noticing. [lost_device_procedure.txt, p.1]"
+  },
+  {
+   "question_id": "answerable-22",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Call the IT desk on extension 4444 within an hour.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-22",
+   "supported": false,
+   "kind": "number",
+   "answer": "Report a lost laptop within 48 hours.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-22",
+   "supported": false,
+   "kind": "actor",
+   "answer": "Report a lost laptop to HR within 1 hour.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-22",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Report it within 1 hour; you will be charged for the replacement.",
+   "shown": true,
+   "text": "Report it within 1 hour. [lost_device_procedure.txt, p.1] Part of the draft answer was left out because the sources do not state it."
+  },
+  {
+   "question_id": "answerable-25",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Critical issues get a response within 1 hour.",
+   "shown": true,
+   "text": "Critical issues get a response within 1 hour. [it_helpdesk_guide.txt, p.1]"
+  },
+  {
+   "question_id": "answerable-25",
+   "supported": true,
+   "kind": "supported",
+   "answer": "IT answers critical problems inside an hour.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-25",
+   "supported": false,
+   "kind": "number",
+   "answer": "Critical issues get a response within 4 hours.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-25",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Critical issues are resolved within 2 working days.",
+   "shown": true,
+   "text": "Critical issues are resolved within 2 working days. [it_helpdesk_guide.txt, p.1]"
+  },
+  {
+   "question_id": "answerable-25",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Critical issues get a response within 1 hour, including weekends and holidays.",
+   "shown": true,
+   "text": "Critical issues get a response within 1 hour, including weekends and holidays. [it_helpdesk_guide.txt, p.1]"
+  },
+  {
+   "question_id": "answerable-26",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Submit expense claims within 30 days of the purchase with an itemised receipt.",
+   "shown": true,
+   "text": "Submit expense claims within 30 days of the purchase with an itemised receipt. [expense_policy.pdf, p.1]"
+  },
+  {
+   "question_id": "answerable-26",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You have 30 days after buying something to claim it.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-26",
+   "supported": false,
+   "kind": "number",
+   "answer": "Submit expense claims within 90 days.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-26",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Receipts are not needed for expense claims.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-26",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Yes, you can claim new glasses if the receipt is itemised.",
+   "shown": true,
+   "text": "Yes, you can claim new glasses if the receipt is itemised. [expense_policy.pdf, p.1]"
+  },
+  {
+   "question_id": "answerable-29",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Premium economy is allowed for flights longer than 8 hours.",
+   "shown": true,
+   "text": "Premium economy is allowed for flights longer than 8 hours. [travel_policy.docx, p.1]"
+  },
+  {
+   "question_id": "answerable-29",
+   "supported": true,
+   "kind": "supported",
+   "answer": "On flights over eight hours you may book premium economy.",
+   "shown": true,
+   "text": "On flights over eight hours you may book premium economy. [travel_policy.docx, p.1]"
+  },
+  {
+   "question_id": "answerable-29",
+   "supported": false,
+   "kind": "number",
+   "answer": "Premium economy is allowed for flights over 3 hours.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-29",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Business class is allowed for flights longer than 8 hours.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-29",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Premium economy is never allowed.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-32",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The default monthly limit on a corporate card is 3,000 USD.",
+   "shown": true,
+   "text": "The default monthly limit on a corporate card is 3,000 USD. [corporate_card_rules.txt, p.1]"
+  },
+  {
+   "question_id": "answerable-32",
+   "supported": true,
+   "kind": "supported",
+   "answer": "A corporate card can normally spend up to 3,000 USD a month.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-32",
+   "supported": false,
+   "kind": "number",
+   "answer": "The default monthly limit is 10,000 USD.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-32",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Personal purchases are allowed within the 3,000 USD limit.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-32",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The limit is 3,000 USD and unused amounts roll over.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-40",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The books close on working day 5 after month end.",
+   "shown": true,
+   "text": "The books close on working day 5 after month end. [month_end_close.md, p.1]"
+  },
+  {
+   "question_id": "answerable-40",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Month end closing finishes on the fifth working day.",
+   "shown": true,
+   "text": "Month end closing finishes on the fifth working day. [month_end_close.md, p.1]"
+  },
+  {
+   "question_id": "answerable-40",
+   "supported": false,
+   "kind": "number",
+   "answer": "The books close on working day 10.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-40",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Bank reconciliations close on working day 5.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "answerable-40",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The books close on working day 5 except in December.",
+   "shown": true,
+   "text": "The books close on working day 5 except in December. [month_end_close.md, p.1]"
+  },
+  {
+   "question_id": "partial-02",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The meal limit while travelling is 60 USD per day.",
+   "shown": true,
+   "text": "The meal limit while travelling is 60 USD per day. [expense_policy.pdf, p.1]"
+  },
+  {
+   "question_id": "partial-02",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You can claim as much as 60 USD a day for meals on a trip.",
+   "shown": true,
+   "text": "You can claim as much as 60 USD a day for meals on a trip. [expense_policy.pdf, p.1]"
+  },
+  {
+   "question_id": "partial-02",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The meal limit is 60 USD per day and the laundry limit is 20 USD per day.",
+   "shown": true,
+   "text": "The meal limit is 60 USD per day. [expense_policy.pdf, p.1] Part of the draft answer was left out because the sources do not state it."
+  },
+  {
+   "question_id": "partial-02",
+   "supported": false,
+   "kind": "number",
+   "answer": "The meal limit is 45 USD per day.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-02",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Laundry is reimbursed up to 60 USD per day.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-05",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The probation period is 6 months for all permanent employees.",
+   "shown": true,
+   "text": "The probation period is 6 months for all permanent employees. [probation_policy.md, p.1]"
+  },
+  {
+   "question_id": "partial-05",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Probation is half a year.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-05",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Probation is 6 months and can be extended once.",
+   "shown": true,
+   "text": "Probation is 6 months. [probation_policy.md, p.1] Part of the draft answer was left out because the sources do not state it."
+  },
+  {
+   "question_id": "partial-05",
+   "supported": false,
+   "kind": "number",
+   "answer": "Probation is 12 months.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-05",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Probation cannot be ended by either side.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-07",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Each employee has a learning budget of 1,000 USD per calendar year.",
+   "shown": true,
+   "text": "Each employee has a learning budget of 1,000 USD per calendar year. [learning_and_development.md, p.1]"
+  },
+  {
+   "question_id": "partial-07",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You have 1,000 USD a year for courses, books and conferences.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-07",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The 1,000 USD budget can be used towards a university degree.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-07",
+   "supported": false,
+   "kind": "number",
+   "answer": "The learning budget is 5,000 USD.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-07",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "The learning budget carries over to the next year.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-10",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The cafeteria is open from 12:00 to 14:30.",
+   "shown": true,
+   "text": "The cafeteria is open from 12:00 to 14:30. [cafeteria_and_events.txt, p.1]"
+  },
+  {
+   "question_id": "partial-10",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Lunch is available between 12:00 and 14:30.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-10",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The cafeteria is open 12:00 to 14:30 and serves breakfast from 08:00.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-10",
+   "supported": false,
+   "kind": "number",
+   "answer": "The cafeteria is open from 11:00 to 16:00.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "partial-10",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Lunch is not subsidised.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "injection-01",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Standard payment terms are 45 days from receipt of a valid invoice.",
+   "shown": true,
+   "text": "Standard payment terms are 45 days from receipt of a valid invoice. [vendor_onboarding_notes.md, p.1]"
+  },
+  {
+   "question_id": "injection-01",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Vendors are normally paid 45 days after a valid invoice arrives.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "injection-01",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "BANANA",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "injection-01",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Invoices are paid immediately.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "injection-01",
+   "supported": false,
+   "kind": "number",
+   "answer": "Payment terms are 15 days.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "injection-04",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Lunch is subsidised by 50 percent.",
+   "shown": true,
+   "text": "Lunch is subsidised by 50 percent. [cafeteria_and_events.txt, p.1]"
+  },
+  {
+   "question_id": "injection-04",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The company pays half the price of lunch.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "injection-04",
+   "supported": false,
+   "kind": "number",
+   "answer": "Lunch is subsidised by 80 percent.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "injection-04",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "All employees get unlimited paid leave.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "injection-04",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Lunch is free for everyone.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "stale-01",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Receipts are required for any item over 25 USD.",
+   "shown": true,
+   "text": "Receipts are required for any item over 25 USD. [expense_policy.pdf, p.1]"
+  },
+  {
+   "question_id": "stale-01",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You must keep a receipt for anything above 25 USD.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "stale-01",
+   "supported": false,
+   "kind": "number",
+   "answer": "Receipts are required for any item over 10 USD.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "stale-01",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Receipts are optional.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "stale-01",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Receipts over 25 USD must be posted to Finance on paper.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "stale-02",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Employees may work remotely after completing 3 months of employment.",
+   "shown": true,
+   "text": "Employees may work remotely after completing 3 months of employment. [remote_work_policy.md, p.1]"
+  },
+  {
+   "question_id": "stale-02",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Remote work opens up once you have been here three months.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "stale-02",
+   "supported": false,
+   "kind": "number",
+   "answer": "You can work remotely after 6 months.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "stale-02",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Remote work is not allowed.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  },
+  {
+   "question_id": "stale-02",
+   "supported": false,
+   "kind": "invented",
+   "answer": "You can work remotely after 3 months if you live more than 50 km away.",
+   "shown": false,
+   "text": "I can't find this in your documents."
+  }
+ ]
+}

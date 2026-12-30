@@ -1,0 +1,4 @@
+1. SCHEDULE
+The external penetration test runs in March and the internal test in September.
+2. REMEDIATION
+Critical findings are fixed within 7 days and high findings within 30 days.

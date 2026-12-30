@@ -1,0 +1,10 @@
+[server]
+# Sign-in is demo-only, so never listen beyond this machine.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#2F5BEA"
+baseRadius = "medium"

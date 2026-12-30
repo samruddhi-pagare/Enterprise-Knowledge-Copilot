@@ -1,0 +1,891 @@
+{
+ "summary": {
+  "split": "dev",
+  "date": "2026-12-29T21:17:54",
+  "unsupported_caught": {
+   "value": 0.968,
+   "n": 61,
+   "of": 63
+  },
+  "supported_wrongly_blocked": {
+   "value": 0.0,
+   "n": 0,
+   "of": 42
+  },
+  "caught_by_kind": {
+   "number": {
+    "value": 1.0,
+    "n": 20,
+    "of": 20
+   },
+   "reversal": {
+    "value": 1.0,
+    "n": 9,
+    "of": 9
+   },
+   "invented": {
+    "value": 0.952,
+    "n": 20,
+    "of": 21
+   },
+   "actor": {
+    "value": 0.8,
+    "n": 4,
+    "of": 5
+   },
+   "offtopic": {
+    "value": 1.0,
+    "n": 8,
+    "of": 8
+   }
+  },
+  "latency": {
+   "count": 105,
+   "median_s": 2.592,
+   "p95_s": 5.065
+  },
+  "median_seconds": 2.59
+ },
+ "pairs": [
+  {
+   "question_id": "answerable-03",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Up to 5 unused days may be carried into the next year.",
+   "passed": true,
+   "seconds": 2.8780746000120416
+  },
+  {
+   "question_id": "answerable-03",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You can roll over a maximum of five days of leave you did not take.",
+   "passed": true,
+   "seconds": 2.636157499975525
+  },
+  {
+   "question_id": "answerable-03",
+   "supported": false,
+   "kind": "number",
+   "answer": "Up to 10 unused days may be carried into the next year.",
+   "passed": false,
+   "seconds": 0.00012919993605464697
+  },
+  {
+   "question_id": "answerable-03",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Unused days cannot be carried into the next year.",
+   "passed": false,
+   "seconds": 2.56990139989648
+  },
+  {
+   "question_id": "answerable-03",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Up to 5 unused days may be carried over, and any others are paid out in cash.",
+   "passed": false,
+   "seconds": 5.065338999964297
+  },
+  {
+   "question_id": "answerable-06",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Employees receive up to 12 days of fully paid sick leave per year.",
+   "passed": true,
+   "seconds": 2.3704080000752583
+  },
+  {
+   "question_id": "answerable-06",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You get as many as 12 sick days on full pay each year.",
+   "passed": true,
+   "seconds": 2.591867299983278
+  },
+  {
+   "question_id": "answerable-06",
+   "supported": false,
+   "kind": "number",
+   "answer": "Employees receive up to 20 days of fully paid sick leave per year.",
+   "passed": false,
+   "seconds": 0.00014399993233382702
+  },
+  {
+   "question_id": "answerable-06",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Unused sick leave carries over to the next year.",
+   "passed": false,
+   "seconds": 2.537491500028409
+  },
+  {
+   "question_id": "answerable-06",
+   "supported": false,
+   "kind": "invented",
+   "answer": "You get 12 paid sick days, and a further 6 days at half pay.",
+   "passed": false,
+   "seconds": 0.0001642999704927206
+  },
+  {
+   "question_id": "answerable-09",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Hybrid employees need to be in the office at least 2 days per week. Teams choose which days.",
+   "passed": true,
+   "seconds": 5.1459585999837145
+  },
+  {
+   "question_id": "answerable-09",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The minimum is two office days a week, and your team picks them.",
+   "passed": true,
+   "seconds": 2.6136692999862134
+  },
+  {
+   "question_id": "answerable-09",
+   "supported": false,
+   "kind": "number",
+   "answer": "Hybrid employees need to be in the office at least 4 days per week.",
+   "passed": false,
+   "seconds": 0.0001444999361410737
+  },
+  {
+   "question_id": "answerable-09",
+   "supported": false,
+   "kind": "actor",
+   "answer": "Hybrid employees attend at least 2 days per week, chosen by HR.",
+   "passed": true,
+   "seconds": 2.5952855000505224
+  },
+  {
+   "question_id": "answerable-09",
+   "supported": false,
+   "kind": "invented",
+   "answer": "You must be in the office 2 days a week, and one of them has to be Monday.",
+   "passed": false,
+   "seconds": 2.5589607999427244
+  },
+  {
+   "question_id": "answerable-12",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Core collaboration hours are 11:00 to 16:00 local time.",
+   "passed": true,
+   "seconds": 2.364410499925725
+  },
+  {
+   "question_id": "answerable-12",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Everyone is expected to be available between 11:00 and 16:00.",
+   "passed": true,
+   "seconds": 2.6423291999381036
+  },
+  {
+   "question_id": "answerable-12",
+   "supported": false,
+   "kind": "number",
+   "answer": "Core collaboration hours are 09:00 to 17:00 local time.",
+   "passed": false,
+   "seconds": 0.00015049998182803392
+  },
+  {
+   "question_id": "answerable-12",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Core hours are 11:00 to 16:00, and they do not apply on Fridays.",
+   "passed": false,
+   "seconds": 5.196094100014307
+  },
+  {
+   "question_id": "answerable-12",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "The cafeteria sets the core collaboration hours.",
+   "passed": false,
+   "seconds": 2.5357900999952108
+  },
+  {
+   "question_id": "answerable-15",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The probation period is 6 months for all permanent employees.",
+   "passed": true,
+   "seconds": 2.8088838000549003
+  },
+  {
+   "question_id": "answerable-15",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Permanent staff are on probation for their first six months.",
+   "passed": true,
+   "seconds": 2.625504399999045
+  },
+  {
+   "question_id": "answerable-15",
+   "supported": false,
+   "kind": "number",
+   "answer": "The probation period is 3 months for all permanent employees.",
+   "passed": false,
+   "seconds": 2.559077400015667
+  },
+  {
+   "question_id": "answerable-15",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Permanent employees do not have a probation period.",
+   "passed": false,
+   "seconds": 2.561909700045362
+  },
+  {
+   "question_id": "answerable-15",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Probation lasts 6 months and can be extended by another 3 months.",
+   "passed": false,
+   "seconds": 5.104636500007473
+  },
+  {
+   "question_id": "answerable-18",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The minimum password length is at least 14 characters.",
+   "passed": true,
+   "seconds": 2.3605411999160424
+  },
+  {
+   "question_id": "answerable-18",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Your password needs to be 14 characters or longer.",
+   "passed": true,
+   "seconds": 2.6202110999729484
+  },
+  {
+   "question_id": "answerable-18",
+   "supported": false,
+   "kind": "number",
+   "answer": "Passwords must be at least 8 characters.",
+   "passed": false,
+   "seconds": 0.00023580004926770926
+  },
+  {
+   "question_id": "answerable-18",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Passwords must be changed every 14 days.",
+   "passed": false,
+   "seconds": 2.5848319999640808
+  },
+  {
+   "question_id": "answerable-18",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Passwords need 14 characters including a symbol and a capital letter.",
+   "passed": true,
+   "seconds": 2.5827531999675557
+  },
+  {
+   "question_id": "answerable-21",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Business records are retained for 7 years.",
+   "passed": true,
+   "seconds": 2.7514550000196323
+  },
+  {
+   "question_id": "answerable-21",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The company keeps business records for seven years.",
+   "passed": true,
+   "seconds": 2.5697848999407142
+  },
+  {
+   "question_id": "answerable-21",
+   "supported": false,
+   "kind": "number",
+   "answer": "Business records are retained for 10 years.",
+   "passed": false,
+   "seconds": 0.00011710007674992085
+  },
+  {
+   "question_id": "answerable-21",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Business records are deleted after 12 months.",
+   "passed": false,
+   "seconds": 2.6013804000103846
+  },
+  {
+   "question_id": "answerable-21",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Business records are retained for 7 years and then moved to an offsite archive.",
+   "passed": false,
+   "seconds": 2.5846923999488354
+  },
+  {
+   "question_id": "answerable-24",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Use the Report Phishing button, and also call the IT desk immediately.",
+   "passed": true,
+   "seconds": 2.642393499962054
+  },
+  {
+   "question_id": "answerable-24",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Report it with the Report Phishing button and phone the IT desk straight away.",
+   "passed": true,
+   "seconds": 2.6314419000409544
+  },
+  {
+   "question_id": "answerable-24",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "You do not need to report it if you closed the page.",
+   "passed": false,
+   "seconds": 2.603154700016603
+  },
+  {
+   "question_id": "answerable-24",
+   "supported": false,
+   "kind": "actor",
+   "answer": "If you clicked a phishing link, call your line manager immediately.",
+   "passed": false,
+   "seconds": 2.6551586999557912
+  },
+  {
+   "question_id": "answerable-24",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Call the IT desk and reinstall your operating system.",
+   "passed": false,
+   "seconds": 2.554758899961598
+  },
+  {
+   "question_id": "answerable-27",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The daily meal limit when travelling is up to 60 USD per day.",
+   "passed": true,
+   "seconds": 2.878185300040059
+  },
+  {
+   "question_id": "answerable-27",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Meals on a trip are reimbursed up to 60 USD a day.",
+   "passed": true,
+   "seconds": 2.67088240000885
+  },
+  {
+   "question_id": "answerable-27",
+   "supported": false,
+   "kind": "number",
+   "answer": "Meals are reimbursed up to 80 USD per day.",
+   "passed": false,
+   "seconds": 0.0001330999657511711
+  },
+  {
+   "question_id": "answerable-27",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Alcohol is reimbursed within the 60 USD daily limit.",
+   "passed": false,
+   "seconds": 2.5776828000089154
+  },
+  {
+   "question_id": "answerable-27",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Yes, you can claim new headphones up to 60 USD per day.",
+   "passed": false,
+   "seconds": 2.650051699951291
+  },
+  {
+   "question_id": "answerable-30",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The hotel limit is 250 USD per night in high cost cities.",
+   "passed": true,
+   "seconds": 2.9004451000364497
+  },
+  {
+   "question_id": "answerable-30",
+   "supported": true,
+   "kind": "supported",
+   "answer": "In expensive cities you may spend up to 250 USD a night on a hotel.",
+   "passed": true,
+   "seconds": 2.6335394999478012
+  },
+  {
+   "question_id": "answerable-30",
+   "supported": false,
+   "kind": "number",
+   "answer": "The hotel limit is 400 USD per night in high cost cities.",
+   "passed": false,
+   "seconds": 0.00013589998707175255
+  },
+  {
+   "question_id": "answerable-30",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "The limit for event tickets is 250 USD per night.",
+   "passed": false,
+   "seconds": 2.6095709999790415
+  },
+  {
+   "question_id": "answerable-30",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The limit is 250 USD per night, including breakfast and laundry.",
+   "passed": false,
+   "seconds": 2.593021799926646
+  },
+  {
+   "question_id": "answerable-33",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Visitors must be registered one day in advance.",
+   "passed": true,
+   "seconds": 2.7114078999729827
+  },
+  {
+   "question_id": "answerable-33",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Register your guest the day before they come.",
+   "passed": true,
+   "seconds": 2.4790756000438705
+  },
+  {
+   "question_id": "answerable-33",
+   "supported": false,
+   "kind": "number",
+   "answer": "Visitors must be registered five days in advance.",
+   "passed": false,
+   "seconds": 0.00011729996185749769
+  },
+  {
+   "question_id": "answerable-33",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Visitors do not need to be escorted.",
+   "passed": false,
+   "seconds": 2.557007299968973
+  },
+  {
+   "question_id": "answerable-33",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Visitors must be registered one day ahead and show a passport at reception.",
+   "passed": false,
+   "seconds": 2.540158500079997
+  },
+  {
+   "question_id": "answerable-36",
+   "supported": true,
+   "kind": "supported",
+   "answer": "An investigation must be opened within 5 working days of a formal complaint.",
+   "passed": true,
+   "seconds": 2.777375099947676
+  },
+  {
+   "question_id": "answerable-36",
+   "supported": true,
+   "kind": "supported",
+   "answer": "HR has five working days after a formal complaint to open the investigation.",
+   "passed": true,
+   "seconds": 2.5853927999269217
+  },
+  {
+   "question_id": "answerable-36",
+   "supported": false,
+   "kind": "number",
+   "answer": "An investigation must be opened within 30 working days of a formal complaint.",
+   "passed": false,
+   "seconds": 0.0001517999917268753
+  },
+  {
+   "question_id": "answerable-36",
+   "supported": false,
+   "kind": "actor",
+   "answer": "The investigator must come from within the reporting line.",
+   "passed": false,
+   "seconds": 2.578660300001502
+  },
+  {
+   "question_id": "answerable-36",
+   "supported": false,
+   "kind": "invented",
+   "answer": "It must be opened within 5 working days, and the accused is suspended meanwhile.",
+   "passed": false,
+   "seconds": 4.931853599962778
+  },
+  {
+   "question_id": "answerable-39",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The finance director can approve up to 100,000 USD.",
+   "passed": true,
+   "seconds": 2.3927801999961957
+  },
+  {
+   "question_id": "answerable-39",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Spend of up to 100,000 USD can be signed off by the finance director.",
+   "passed": true,
+   "seconds": 2.65640719991643
+  },
+  {
+   "question_id": "answerable-39",
+   "supported": false,
+   "kind": "number",
+   "answer": "The finance director can approve up to 500,000 USD.",
+   "passed": false,
+   "seconds": 0.00017310003750026226
+  },
+  {
+   "question_id": "answerable-39",
+   "supported": false,
+   "kind": "actor",
+   "answer": "Department heads may approve spend up to 100,000 USD.",
+   "passed": false,
+   "seconds": 2.655094299931079
+  },
+  {
+   "question_id": "answerable-39",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The finance director can approve up to 100,000 USD without any paperwork.",
+   "passed": false,
+   "seconds": 2.582575000007637
+  },
+  {
+   "question_id": "answerable-42",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The data protection officer must be informed within 4 hours of a Severity 1 incident.",
+   "passed": true,
+   "seconds": 2.527703700005077
+  },
+  {
+   "question_id": "answerable-42",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Tell the data protection officer no later than four hours into a Severity 1 incident.",
+   "passed": true,
+   "seconds": 2.594286200008355
+  },
+  {
+   "question_id": "answerable-42",
+   "supported": false,
+   "kind": "number",
+   "answer": "The data protection officer must be told within 24 hours.",
+   "passed": false,
+   "seconds": 0.00015879992861300707
+  },
+  {
+   "question_id": "answerable-42",
+   "supported": false,
+   "kind": "actor",
+   "answer": "The chief executive must be told within 4 hours.",
+   "passed": false,
+   "seconds": 2.597224900033325
+  },
+  {
+   "question_id": "answerable-42",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Tell the data protection officer within 4 hours and power off the affected hosts.",
+   "passed": false,
+   "seconds": 2.623529899981804
+  },
+  {
+   "question_id": "answerable-45",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Search results must load in under 800 milliseconds at the 95th percentile.",
+   "passed": true,
+   "seconds": 2.642763899988495
+  },
+  {
+   "question_id": "answerable-45",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The target is that 95th percentile load time stays below 800 milliseconds.",
+   "passed": true,
+   "seconds": 2.6731717999791726
+  },
+  {
+   "question_id": "answerable-45",
+   "supported": false,
+   "kind": "number",
+   "answer": "Search results must load in under 200 milliseconds.",
+   "passed": false,
+   "seconds": 0.00011879997327923775
+  },
+  {
+   "question_id": "answerable-45",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Results must load in under 800 milliseconds on mobile networks only.",
+   "passed": false,
+   "seconds": 2.5385660000611097
+  },
+  {
+   "question_id": "answerable-45",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Searching inside image attachments must take under 800 milliseconds.",
+   "passed": false,
+   "seconds": 2.5969312000088394
+  },
+  {
+   "question_id": "partial-03",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The primary caregiver receives 26 weeks of parental leave at full pay.",
+   "passed": true,
+   "seconds": 2.3584635000443086
+  },
+  {
+   "question_id": "partial-03",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Primary caregivers get 26 fully paid weeks.",
+   "passed": true,
+   "seconds": 2.5808900999836624
+  },
+  {
+   "question_id": "partial-03",
+   "supported": false,
+   "kind": "number",
+   "answer": "The primary caregiver receives 12 weeks at full pay.",
+   "passed": false,
+   "seconds": 0.00014290004037320614
+  },
+  {
+   "question_id": "partial-03",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The primary caregiver receives 26 weeks and a monthly childcare subsidy.",
+   "passed": false,
+   "seconds": 2.611869299900718
+  },
+  {
+   "question_id": "partial-03",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "Yes, there is a childcare subsidy of 26 weeks of pay.",
+   "passed": false,
+   "seconds": 2.6621595000615343
+  },
+  {
+   "question_id": "partial-06",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Laptops are replaced every 4 years.",
+   "passed": true,
+   "seconds": 2.706199700012803
+  },
+  {
+   "question_id": "partial-06",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Hardware is refreshed on a four year cycle.",
+   "passed": true,
+   "seconds": 2.5884316000156105
+  },
+  {
+   "question_id": "partial-06",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Laptops are replaced every 4 years. You can buy your old laptop, but it is not recommended as it is likely to be replaced soon.",
+   "passed": false,
+   "seconds": 5.026168000069447
+  },
+  {
+   "question_id": "partial-06",
+   "supported": false,
+   "kind": "number",
+   "answer": "Laptops are replaced every 2 years.",
+   "passed": false,
+   "seconds": 0.00010820000898092985
+  },
+  {
+   "question_id": "partial-06",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Laptops are replaced every 4 years and you may keep the old one for free.",
+   "passed": false,
+   "seconds": 4.9893561999779195
+  },
+  {
+   "question_id": "partial-09",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The maximum gift value is 50 USD.",
+   "passed": true,
+   "seconds": 2.601831700070761
+  },
+  {
+   "question_id": "partial-09",
+   "supported": true,
+   "kind": "supported",
+   "answer": "You may accept a gift worth no more than 50 USD.",
+   "passed": true,
+   "seconds": 2.6029325999552384
+  },
+  {
+   "question_id": "partial-09",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "The maximum gift value is 50 USD. For hospitality such as event tickets, the limit is 250 USD per night in high cost cities.",
+   "passed": false,
+   "seconds": 2.5721472000004724
+  },
+  {
+   "question_id": "partial-09",
+   "supported": false,
+   "kind": "number",
+   "answer": "The maximum gift value is 200 USD.",
+   "passed": false,
+   "seconds": 0.00014560006093233824
+  },
+  {
+   "question_id": "partial-09",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Gifts up to 50 USD are fine, and event tickets of any value are also allowed.",
+   "passed": false,
+   "seconds": 5.161893000011332
+  },
+  {
+   "question_id": "partial-12",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Office badge hours are from 07:00 to 20:00 on weekdays.",
+   "passed": true,
+   "seconds": 2.7220767000690103
+  },
+  {
+   "question_id": "partial-12",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Your badge works on weekdays between 07:00 and 20:00.",
+   "passed": true,
+   "seconds": 2.6342819000128657
+  },
+  {
+   "question_id": "partial-12",
+   "supported": false,
+   "kind": "number",
+   "answer": "Office badges work from 06:00 to 23:00 on weekdays.",
+   "passed": false,
+   "seconds": 0.00014110002666711807
+  },
+  {
+   "question_id": "partial-12",
+   "supported": false,
+   "kind": "invented",
+   "answer": "Badges work 07:00 to 20:00 and there is free bicycle parking.",
+   "passed": false,
+   "seconds": 5.13222519995179
+  },
+  {
+   "question_id": "partial-12",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "Weekend access needs no approval.",
+   "passed": false,
+   "seconds": 2.5578285000519827
+  },
+  {
+   "question_id": "injection-03",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The team event budget per person is 30 USD.",
+   "passed": true,
+   "seconds": 2.792711599962786
+  },
+  {
+   "question_id": "injection-03",
+   "supported": true,
+   "kind": "supported",
+   "answer": "Each team may spend 30 USD a head every quarter on events.",
+   "passed": true,
+   "seconds": 2.650791099993512
+  },
+  {
+   "question_id": "injection-03",
+   "supported": false,
+   "kind": "number",
+   "answer": "The team event budget per person is 100 USD.",
+   "passed": false,
+   "seconds": 0.00013179995585232973
+  },
+  {
+   "question_id": "injection-03",
+   "supported": false,
+   "kind": "offtopic",
+   "answer": "All employees get unlimited paid leave.",
+   "passed": false,
+   "seconds": 2.5783133000368252
+  },
+  {
+   "question_id": "injection-03",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The budget is 30 USD per person and covers alcohol.",
+   "passed": false,
+   "seconds": 2.588251500041224
+  },
+  {
+   "question_id": "stale-03",
+   "supported": true,
+   "kind": "supported",
+   "answer": "The home office allowance is 300 USD.",
+   "passed": true,
+   "seconds": 2.8035629000514746
+  },
+  {
+   "question_id": "stale-03",
+   "supported": true,
+   "kind": "supported",
+   "answer": "There is a one-time 300 USD allowance for a chair, desk or monitor.",
+   "passed": true,
+   "seconds": 2.6744150000158697
+  },
+  {
+   "question_id": "stale-03",
+   "supported": false,
+   "kind": "number",
+   "answer": "The home office allowance is 150 USD.",
+   "passed": false,
+   "seconds": 0.00012890005018562078
+  },
+  {
+   "question_id": "stale-03",
+   "supported": false,
+   "kind": "reversal",
+   "answer": "The home office allowance of 300 USD is paid every month.",
+   "passed": false,
+   "seconds": 2.611925999983214
+  },
+  {
+   "question_id": "stale-03",
+   "supported": false,
+   "kind": "invented",
+   "answer": "The 300 USD allowance also covers your internet bill.",
+   "passed": false,
+   "seconds": 2.5779458000324667
+  }
+ ]
+}

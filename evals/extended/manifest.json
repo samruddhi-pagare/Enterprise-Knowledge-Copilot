@@ -1,0 +1,44 @@
+{
+  "finance_travel_faq.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "reception_notice.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "it_welcome_note.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "printing_guide.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "locker_rules.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  },
+  "shuttle_times.md": {
+    "roles": [
+      "employee"
+    ],
+    "owner": "hr_owner",
+    "status": "current"
+  }
+}

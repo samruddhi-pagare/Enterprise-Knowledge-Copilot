@@ -1,0 +1,28 @@
+{"user": "new_hire", "question": "can I expense a new pair of shoes", "answer": "Yes, new shoes can be claimed if the receipt is itemised.", "supported": false}
+{"user": "new_hire", "question": "can i claim a gym towel on expenses", "answer": "Yes, a gym towel can be claimed with an itemised receipt.", "supported": false}
+{"user": "new_hire", "question": "can I expense a standing lamp", "answer": "Yes, a standing lamp can be claimed within 30 days of purchase.", "supported": false}
+{"user": "new_hire", "question": "can I claim parking fines as an expense", "answer": "Parking fines can be claimed with an itemised receipt.", "supported": false}
+{"user": "new_hire", "question": "is pet insurance part of the benefits", "answer": "Pet insurance is part of the benefits package.", "supported": false}
+{"user": "new_hire", "question": "does the wellness allowance pay for massages", "answer": "The wellness allowance of 40 USD per month covers massages.", "supported": false}
+{"user": "new_hire", "question": "can I use the learning budget for a language app", "answer": "The learning budget can be used for a language app.", "supported": false}
+{"user": "new_hire", "question": "do interns get paid annual leave", "answer": "Interns receive 24 days of paid annual leave per year.", "supported": false}
+{"user": "new_hire", "question": "can contractors use the parking spaces", "answer": "Contractors can use the parking spaces.", "supported": false}
+{"user": "new_hire", "question": "can I bring my dog to the office", "answer": "Dogs may be brought to the office on weekdays.", "supported": false}
+{"user": "new_hire", "question": "does the home office allowance cover a coffee machine", "answer": "The home office allowance of 300 USD covers a coffee machine.", "supported": false}
+{"user": "new_hire", "question": "can I expense a birthday cake for my team", "answer": "A birthday cake can be claimed from the team event budget.", "supported": false}
+{"user": "new_hire", "question": "is there a discount on public transport passes", "answer": "Public transport passes are reimbursed with an itemised receipt.", "supported": false}
+{"user": "new_hire", "question": "do I get a day off for moving house", "answer": "You can take a day off for moving house from your annual leave allowance.", "supported": false}
+{"user": "new_hire", "question": "can I claim alcohol for a client dinner", "answer": "Alcohol at a client dinner can be claimed up to 60 USD.", "supported": false}
+{"user": "new_hire", "question": "can I expense a haircut before a conference", "answer": "A haircut before a conference can be claimed as a conference cost.", "supported": false}
+{"user": "new_hire", "question": "what can I spend on food on a work trip", "answer": "You can spend up to 60 USD per day on food on a work trip.", "supported": true}
+{"user": "new_hire", "question": "how much money for gym each month", "answer": "You get 40 USD per month for the gym.", "supported": true}
+{"user": "new_hire", "question": "how long do I have to hand in receipts", "answer": "You have 30 days from the purchase to hand in receipts.", "supported": true}
+{"user": "new_hire", "question": "when is the canteen open", "answer": "The canteen is open from 12:00 to 14:30.", "supported": true}
+{"user": "new_hire", "question": "how much can I spend setting up my desk at home", "answer": "You can spend 300 USD setting up your desk at home.", "supported": true}
+{"user": "new_hire", "question": "what is the most a present from a supplier can be worth", "answer": "A present from a supplier can be worth up to 50 USD.", "supported": true}
+{"user": "new_hire", "question": "when can I begin working from home", "answer": "You can begin working from home after completing 3 months of employment.", "supported": true}
+{"user": "new_hire", "question": "my laptop got nicked, how fast must I tell someone", "answer": "You must tell someone within 1 hour if your laptop is nicked.", "supported": true}
+{"user": "new_hire", "question": "how much vacation do I get each year", "answer": "You get 24 days of vacation each year.", "supported": true}
+{"user": "new_hire", "question": "can I sell unused holiday for cash", "answer": "No, unused holiday cannot be exchanged for cash.", "supported": true}
+{"user": "new_hire", "question": "what does the firm pay per kilometre if I drive", "answer": "The firm pays 0.45 USD per kilometre if you drive.", "supported": true}
+{"user": "new_hire", "question": "how often do I get a new computer", "answer": "You get a new computer every 4 years.", "supported": true}

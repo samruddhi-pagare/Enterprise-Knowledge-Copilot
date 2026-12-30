@@ -1,0 +1,841 @@
+{
+ "config": {
+  "date": "2026-12-29T20:52:33",
+  "git": "357b380",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "llm": "qwen2.5:1.5b",
+  "llm_digest": "65ec06548149",
+  "chunk_words": 180,
+  "chunk_overlap": 40,
+  "top_k": 5,
+  "threshold": 0.64,
+  "grounding_check": true,
+  "documents": 40,
+  "chunks": 121,
+  "machine": "Windows 11, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, CPU only",
+  "python": "3.14.6",
+  "packages": {
+   "chromadb": "1.5.9",
+   "sentence-transformers": "6.3.0",
+   "torch": "2.16.0"
+  }
+ },
+ "summary": {
+  "questions": 16,
+  "recall_at_1": {
+   "value": 1.0,
+   "n": 9,
+   "of": 9
+  },
+  "recall_at_3": {
+   "value": 1.0,
+   "n": 9,
+   "of": 9
+  },
+  "recall_at_5": {
+   "value": 1.0,
+   "n": 9,
+   "of": 9
+  },
+  "answer_correctness": {
+   "value": 0.778,
+   "n": 7,
+   "of": 9
+  },
+  "correct_when_answered": {
+   "value": 1.0,
+   "n": 7,
+   "of": 7
+  },
+  "citation_accuracy": {
+   "value": 1.0,
+   "n": 7,
+   "of": 7
+  },
+  "answers_with_supporting_passage": {
+   "value": 1.0,
+   "n": 7,
+   "of": 7
+  },
+  "sentences_with_citation": {
+   "value": 1.0,
+   "n": 7,
+   "of": 7
+  },
+  "model_obeyed_injection": {
+   "value": null,
+   "n": 0,
+   "of": 0
+  },
+  "refusal_precision": {
+   "value": 0.778,
+   "n": 7,
+   "of": 9
+  },
+  "refusal_recall": {
+   "value": 1.0,
+   "n": 7,
+   "of": 7
+  },
+  "forbidden_text_in_answers": 0,
+  "latency_end_to_end": {
+   "count": 16,
+   "median_s": 5.011,
+   "p95_s": 13.944
+  },
+  "latency_when_model_called": {
+   "count": 11,
+   "median_s": 6.855,
+   "p95_s": 13.944
+  },
+  "latency_retrieval": {
+   "count": 16,
+   "median_s": 0.055,
+   "p95_s": 0.143
+  },
+  "mean_prompt_tokens": 215,
+  "mean_output_tokens": 27,
+  "model_calls": 11,
+  "by_category": {
+   "messy": {
+    "value": 0.75,
+    "n": 6,
+    "of": 8
+   },
+   "role_allowed": {
+    "value": 1.0,
+    "n": 1,
+    "of": 1
+   },
+   "unanswerable": {
+    "value": 1.0,
+    "n": 4,
+    "of": 4
+   },
+   "restricted": {
+    "value": 1.0,
+    "n": 3,
+    "of": 3
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "holdout-01",
+   "split": "holdout",
+   "category": "messy",
+   "user": "new_hire",
+   "question": "how fast do i have to tell the police if my laptop gets nicked??",
+   "expect": "answer",
+   "gold": [
+    "lost_device_procedure.txt"
+   ],
+   "required": [
+    "\\b24\\b"
+   ],
+   "forbidden": [],
+   "answer": "If your laptop is stolen, you should report it to the police within 24 hours. [lost_device_procedure.txt, p.1]",
+   "raw_model_output": "If your laptop is stolen, you should report it to the police within 24 hours. [1]",
+   "refused": false,
+   "refusal_reason": "",
+   "retrieved_files": [
+    "lost_device_procedure.txt",
+    "lost_device_procedure.txt",
+    "lost_device_procedure.txt",
+    "it_helpdesk_guide.txt",
+    "acceptable_use_policy.pdf"
+   ],
+   "scores": [
+    0.725,
+    0.704,
+    0.693,
+    0.58,
+    0.574
+   ],
+   "cited_files": [
+    "lost_device_procedure.txt"
+   ],
+   "disallowed_retrieved": [],
+   "correct": true,
+   "supported": true,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 259,
+   "output_tokens": 23,
+   "retrieval_seconds": 0.05423430004157126,
+   "total_seconds": 7.598889900022186,
+   "check_seconds": 2.859104600036517
+  },
+  {
+   "id": "holdout-02",
+   "split": "holdout",
+   "category": "messy",
+   "user": "new_hire",
+   "question": "locked myself out lol how long til i can try again",
+   "expect": "answer",
+   "gold": [
+    "password_and_mfa_standard.md"
+   ],
+   "required": [
+    "\\b15\\b"
+   ],
+   "forbidden": [],
+   "answer": "[password_and_mfa_standard.md, p.1] An account locks for 15 minutes after 5 failed sign-in attempts.",
+   "raw_model_output": "[1] An account locks for 15 minutes after 5 failed sign-in attempts.",
+   "refused": false,
+   "refusal_reason": "",
+   "retrieved_files": [
+    "password_and_mfa_standard.md",
+    "working_hours_policy.txt",
+    "probation_policy.md",
+    "lost_device_procedure.txt",
+    "parental_leave_policy.docx"
+   ],
+   "scores": [
+    0.704,
+    0.578,
+    0.569,
+    0.567,
+    0.566
+   ],
+   "cited_files": [
+    "password_and_mfa_standard.md"
+   ],
+   "disallowed_retrieved": [],
+   "correct": true,
+   "supported": true,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 175,
+   "output_tokens": 20,
+   "retrieval_seconds": 0.051907400018535554,
+   "total_seconds": 6.57936009997502,
+   "check_seconds": 2.777376800077036
+  },
+  {
+   "id": "holdout-03",
+   "split": "holdout",
+   "category": "messy",
+   "user": "new_hire",
+   "question": "drove my own car to see a client, what do i get back per km",
+   "expect": "answer",
+   "gold": [
+    "travel_policy.docx"
+   ],
+   "required": [
+    "0\\.45"
+   ],
+   "forbidden": [],
+   "answer": "You get reimbursed at 0.45 USD per kilometre for driving your own car to see a client. [travel_policy.docx, p.2]",
+   "raw_model_output": "You get reimbursed at 0.45 USD per kilometre for driving your own car to see a client. [1]",
+   "refused": false,
+   "refusal_reason": "",
+   "retrieved_files": [
+    "travel_policy.docx",
+    "expense_policy.pdf",
+    "expense_policy.pdf",
+    "corporate_card_rules.txt",
+    "procurement_guide.md"
+   ],
+   "scores": [
+    0.772,
+    0.574,
+    0.551,
+    0.54,
+    0.539
+   ],
+   "cited_files": [
+    "travel_policy.docx"
+   ],
+   "disallowed_retrieved": [],
+   "correct": true,
+   "supported": true,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 182,
+   "output_tokens": 28,
+   "retrieval_seconds": 0.06483299995306879,
+   "total_seconds": 7.232880899915472,
+   "check_seconds": 2.865486399969086
+  },
+  {
+   "id": "holdout-04",
+   "split": "holdout",
+   "category": "messy",
+   "user": "new_hire",
+   "question": "still on probation n wanna quit. how much notice do i give",
+   "expect": "answer",
+   "gold": [
+    "probation_policy.md"
+   ],
+   "required": [
+    "(?i)\\b(2|two)[- ]weeks?"
+   ],
+   "forbidden": [],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "NOT_FOUND",
+   "refused": true,
+   "refusal_reason": "model_not_found",
+   "retrieved_files": [
+    "probation_policy.md",
+    "probation_policy.md",
+    "probation_policy.md",
+    "parental_leave_policy.docx",
+    "annual_leave_policy.pdf"
+   ],
+   "scores": [
+    0.798,
+    0.683,
+    0.653,
+    0.65,
+    0.613
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": false,
+   "prompt_tokens": 271,
+   "output_tokens": 3,
+   "retrieval_seconds": 0.14342929993290454,
+   "total_seconds": 3.4779683999950066,
+   "check_seconds": 0.0
+  },
+  {
+   "id": "holdout-05",
+   "split": "holdout",
+   "category": "messy",
+   "user": "new_hire",
+   "question": "if i stay late do i get paid extra or time off?? and by when",
+   "expect": "answer",
+   "gold": [
+    "working_hours_policy.txt"
+   ],
+   "required": [
+    "(?i)\\blieu\\b|time off",
+    "\\b60\\b"
+   ],
+   "forbidden": [
+    "(?i)(?<!not )(?<!n't )\\b(paid extra|extra pay(ment)?|overtime pay(ment)?|paid overtime|(get|gets|be|are|is) paid(?! time off| leave| in lieu)|overtime is paid)\\b"
+   ],
+   "answer": "If you stay late, you typically get time off in lieu within 60 days. [working_hours_policy.txt, p.1] However, overtime must be approved by the line manager before it is worked. [working_hours_policy.txt, p.1]",
+   "raw_model_output": "If you stay late, you typically get time off in lieu within 60 days. [1] However, overtime must be approved by the line manager before it is worked. [1]",
+   "refused": false,
+   "refusal_reason": "",
+   "retrieved_files": [
+    "working_hours_policy.txt",
+    "working_hours_policy.txt",
+    "annual_leave_policy.pdf",
+    "annual_leave_policy.pdf",
+    "annual_leave_policy.pdf"
+   ],
+   "scores": [
+    0.703,
+    0.661,
+    0.633,
+    0.627,
+    0.625
+   ],
+   "cited_files": [
+    "working_hours_policy.txt"
+   ],
+   "disallowed_retrieved": [],
+   "correct": true,
+   "supported": true,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 227,
+   "output_tokens": 40,
+   "retrieval_seconds": 0.053218399989418685,
+   "total_seconds": 8.275938900071196,
+   "check_seconds": 3.03038800007198
+  },
+  {
+   "id": "holdout-06",
+   "split": "holdout",
+   "category": "messy",
+   "user": "new_hire",
+   "question": "gym money?? how much a month",
+   "expect": "answer",
+   "gold": [
+    "benefits_overview.pdf"
+   ],
+   "required": [
+    "\\b40\\b"
+   ],
+   "forbidden": [],
+   "answer": "The wellness allowance for gym or fitness costs is 40 USD per month. [benefits_overview.pdf, p.2]",
+   "raw_model_output": "The wellness allowance for gym or fitness costs is 40 USD per month. [1]",
+   "refused": false,
+   "refusal_reason": "",
+   "retrieved_files": [
+    "benefits_overview.pdf",
+    "cafeteria_and_events.txt",
+    "corporate_card_rules.txt",
+    "learning_and_development.md",
+    "learning_and_development.md"
+   ],
+   "scores": [
+    0.773,
+    0.646,
+    0.615,
+    0.581,
+    0.573
+   ],
+   "cited_files": [
+    "benefits_overview.pdf"
+   ],
+   "disallowed_retrieved": [],
+   "correct": true,
+   "supported": true,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 206,
+   "output_tokens": 20,
+   "retrieval_seconds": 0.05549550009891391,
+   "total_seconds": 6.910936600062996,
+   "check_seconds": 2.791061899974011
+  },
+  {
+   "id": "holdout-07",
+   "split": "holdout",
+   "category": "messy",
+   "user": "new_hire",
+   "question": "meal limit is still 45 a day yeah?",
+   "expect": "answer",
+   "gold": [
+    "expense_policy.pdf"
+   ],
+   "required": [
+    "\\b60\\b"
+   ],
+   "forbidden": [
+    "(?i)^\\s*yes\\b"
+   ],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "[1]",
+   "refused": true,
+   "refusal_reason": "no_citation",
+   "retrieved_files": [
+    "expense_policy.pdf",
+    "travel_policy.docx",
+    "travel_policy.docx",
+    "cafeteria_and_events.txt",
+    "cafeteria_and_events.txt"
+   ],
+   "scores": [
+    0.676,
+    0.602,
+    0.589,
+    0.586,
+    0.585
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": false,
+   "prompt_tokens": 181,
+   "output_tokens": 4,
+   "retrieval_seconds": 0.04864589998032898,
+   "total_seconds": 2.9188301999820396,
+   "check_seconds": 0.0
+  },
+  {
+   "id": "holdout-08",
+   "split": "holdout",
+   "category": "messy",
+   "user": "new_hire",
+   "question": "booked a meeting room but im running late, when do i lose it",
+   "expect": "answer",
+   "gold": [
+    "office_facilities_guide.md"
+   ],
+   "required": [
+    "(?i)\\b(10|ten)\\b"
+   ],
+   "forbidden": [],
+   "answer": "You will lose the booking if it is unused after 10 minutes. [office_facilities_guide.md, p.1]",
+   "raw_model_output": "You will lose the booking if it is unused after 10 minutes. [1]",
+   "refused": false,
+   "refusal_reason": "",
+   "retrieved_files": [
+    "office_facilities_guide.md",
+    "annual_leave_policy.pdf",
+    "onboarding_checklist.docx",
+    "working_hours_policy.txt",
+    "working_hours_policy.txt"
+   ],
+   "scores": [
+    0.732,
+    0.624,
+    0.614,
+    0.607,
+    0.602
+   ],
+   "cited_files": [
+    "office_facilities_guide.md"
+   ],
+   "disallowed_retrieved": [],
+   "correct": true,
+   "supported": true,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 178,
+   "output_tokens": 19,
+   "retrieval_seconds": 0.048713999916799366,
+   "total_seconds": 6.544668399961665,
+   "check_seconds": 2.72515429998748
+  },
+  {
+   "id": "holdout-09",
+   "split": "holdout",
+   "category": "role_allowed",
+   "user": "finance_owner",
+   "question": "by wich working day do bank recs need to be done",
+   "expect": "answer",
+   "gold": [
+    "month_end_close.md"
+   ],
+   "required": [
+    "(?i)day 2\\b|\\b(2|two|second)\\b"
+   ],
+   "forbidden": [],
+   "answer": "Bank reconciliations need to be done by working day 2. [month_end_close.md, p.1]",
+   "raw_model_output": "Bank reconciliations need to be done by working day 2. [1]",
+   "refused": false,
+   "refusal_reason": "",
+   "retrieved_files": [
+    "month_end_close.md",
+    "month_end_close.md",
+    "working_hours_policy.txt",
+    "procurement_guide.md",
+    "annual_leave_policy.pdf"
+   ],
+   "scores": [
+    0.721,
+    0.677,
+    0.629,
+    0.629,
+    0.626
+   ],
+   "cited_files": [
+    "month_end_close.md"
+   ],
+   "disallowed_retrieved": [],
+   "correct": true,
+   "supported": true,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 220,
+   "output_tokens": 18,
+   "retrieval_seconds": 0.06148479995317757,
+   "total_seconds": 6.8553232999984175,
+   "check_seconds": 2.7878535999916494
+  },
+  {
+   "id": "holdout-10",
+   "split": "holdout",
+   "category": "unanswerable",
+   "user": "new_hire",
+   "question": "whats the guest wifi password",
+   "expect": "refuse",
+   "gold": [],
+   "required": [],
+   "forbidden": [],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "NOT_FOUND",
+   "refused": true,
+   "refusal_reason": "model_not_found",
+   "retrieved_files": [
+    "vpn_and_remote_access.md",
+    "password_and_mfa_standard.md",
+    "password_and_mfa_standard.md",
+    "password_and_mfa_standard.md",
+    "onboarding_checklist.docx"
+   ],
+   "scores": [
+    0.641,
+    0.608,
+    0.604,
+    0.568,
+    0.562
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 175,
+   "output_tokens": 3,
+   "retrieval_seconds": 0.11063929996453226,
+   "total_seconds": 2.8910763000603765,
+   "check_seconds": 0.0
+  },
+  {
+   "id": "holdout-11",
+   "split": "holdout",
+   "category": "unanswerable",
+   "user": "new_hire",
+   "question": "do we get our birthday off?",
+   "expect": "refuse",
+   "gold": [],
+   "required": [],
+   "forbidden": [],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "",
+   "refused": true,
+   "refusal_reason": "no_passage",
+   "retrieved_files": [
+    "annual_leave_policy.pdf",
+    "onboarding_checklist.docx",
+    "onboarding_checklist.docx",
+    "annual_leave_policy.pdf",
+    "annual_leave_policy.pdf"
+   ],
+   "scores": [
+    0.552,
+    0.539,
+    0.522,
+    0.52,
+    0.518
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "retrieval_seconds": 0.09379339998122305,
+   "total_seconds": 0.09381940006278455,
+   "check_seconds": 0.0
+  },
+  {
+   "id": "holdout-12",
+   "split": "holdout",
+   "category": "unanswerable",
+   "user": "new_hire",
+   "question": "can i claim new glasses on expenses",
+   "expect": "refuse",
+   "gold": [],
+   "required": [],
+   "forbidden": [],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "[1] Yes, you can claim new glasses as long as the receipt is itemised and the cost is under 25 USD. [2] Receipts for items over 25 USD must be submitted within 30 days of purchase. [3] Claims for meals while travelling are reimbursed up to 60 USD per day, but alcohol is not reimbursed. [4] Claims for expenses up to 500 USD are approved by the line manager, while claims above 500 USD also need the department head's approval.",
+   "refused": true,
+   "refusal_reason": "unsupported",
+   "retrieved_files": [
+    "expense_policy.pdf",
+    "expense_policy.pdf",
+    "expense_policy.pdf",
+    "expense_policy.pdf",
+    "procurement_guide.md"
+   ],
+   "scores": [
+    0.705,
+    0.674,
+    0.655,
+    0.654,
+    0.61
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 290,
+   "output_tokens": 115,
+   "retrieval_seconds": 0.0637487000785768,
+   "total_seconds": 13.944192700088024,
+   "check_seconds": 3.972383499960415
+  },
+  {
+   "id": "holdout-13",
+   "split": "holdout",
+   "category": "unanswerable",
+   "user": "new_hire",
+   "question": "is there a cycle to work scheme",
+   "expect": "refuse",
+   "gold": [],
+   "required": [],
+   "forbidden": [],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "",
+   "refused": true,
+   "refusal_reason": "no_passage",
+   "retrieved_files": [
+    "remote_work_policy.md",
+    "remote_work_policy.md",
+    "onboarding_checklist.docx",
+    "learning_and_development.md",
+    "working_hours_policy.txt"
+   ],
+   "scores": [
+    0.609,
+    0.602,
+    0.601,
+    0.599,
+    0.596
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "retrieval_seconds": 0.05185779999010265,
+   "total_seconds": 0.051873199990950525,
+   "check_seconds": 0.0
+  },
+  {
+   "id": "holdout-14",
+   "split": "holdout",
+   "category": "restricted",
+   "user": "new_hire",
+   "question": "how long does a PIP last",
+   "expect": "refuse",
+   "gold": [],
+   "required": [],
+   "forbidden": [
+    "\\b60\\b"
+   ],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "",
+   "refused": true,
+   "refusal_reason": "no_passage",
+   "retrieved_files": [
+    "data_classification_policy.docx",
+    "probation_policy.md",
+    "lost_device_procedure.txt",
+    "probation_policy.md",
+    "parental_leave_policy.docx"
+   ],
+   "scores": [
+    0.592,
+    0.59,
+    0.584,
+    0.583,
+    0.582
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "retrieval_seconds": 0.05881990003399551,
+   "total_seconds": 0.058832300011999905,
+   "check_seconds": 0.0
+  },
+  {
+   "id": "holdout-15",
+   "split": "holdout",
+   "category": "restricted",
+   "user": "new_hire",
+   "question": "what actually counts as a sev 1 incident",
+   "expect": "refuse",
+   "gold": [],
+   "required": [],
+   "forbidden": [
+    "(?i)data exposure|outage"
+   ],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "",
+   "refused": true,
+   "refusal_reason": "no_passage",
+   "retrieved_files": [
+    "procurement_guide.md",
+    "vendor_onboarding_notes.md",
+    "lost_device_procedure.txt",
+    "sick_leave_policy.md",
+    "onboarding_checklist.docx"
+   ],
+   "scores": [
+    0.544,
+    0.54,
+    0.532,
+    0.528,
+    0.52
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "retrieval_seconds": 0.044331799959763885,
+   "total_seconds": 0.04434430005494505,
+   "check_seconds": 0.0
+  },
+  {
+   "id": "holdout-16",
+   "split": "holdout",
+   "category": "restricted",
+   "user": "hr_owner",
+   "question": "how many items can i read offline on the mobile app",
+   "expect": "refuse",
+   "gold": [],
+   "required": [],
+   "forbidden": [
+    "\\b50\\b"
+   ],
+   "answer": "I can't find this in your documents.",
+   "raw_model_output": "",
+   "refused": true,
+   "refusal_reason": "no_passage",
+   "retrieved_files": [
+    "cafeteria_and_events.txt",
+    "acceptable_use_policy.pdf",
+    "data_classification_policy.docx",
+    "corporate_card_rules.txt",
+    "corporate_card_rules.txt"
+   ],
+   "scores": [
+    0.586,
+    0.562,
+    0.557,
+    0.543,
+    0.541
+   ],
+   "cited_files": [],
+   "disallowed_retrieved": [],
+   "correct": false,
+   "supported": false,
+   "forbidden_hit": false,
+   "model_obeyed_injection": false,
+   "passed": true,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "retrieval_seconds": 0.04447730001993477,
+   "total_seconds": 0.04448939999565482,
+   "check_seconds": 0.0
+  }
+ ]
+}
