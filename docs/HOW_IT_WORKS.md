@@ -9,7 +9,8 @@ came from, using only documents you are allowed to read. If it cannot find the a
 anyone.
 
 Screenshots were taken on 2026-12-30 from a fresh copy of the code, with made-up documents and demo
-users. Three were retaken after bug fixes the same day. They are unedited. Example values in the hidden steps come from real runs.
+users. Three were retaken after bug fixes the same day. They are unedited. The menu icons they show were later
+removed, so that nothing is loaded from the internet. Example values in the hidden steps come from real runs.
 
 ## The whole flow
 

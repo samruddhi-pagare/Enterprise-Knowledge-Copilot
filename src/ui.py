@@ -234,16 +234,18 @@ def activity_page(copilot, user: str) -> None:
 def run(copilot, user: str) -> None:
     roles = copilot.directory.roles(user)
 
-    def page(function, title, icon):
-        return st.Page(lambda: function(copilot, user), title=title, icon=icon, url_path=title.lower())
+    # No page icons: Streamlit makes a ":material/...:" page icon the browser tab icon, and loads that
+    # image from Google's font server.
+    def page(function, title):
+        return st.Page(lambda: function(copilot, user), title=title, url_path=title.lower())
 
-    documents = page(documents_page, "Documents", ":material/folder:")
-    pages = [page(ask_page, "Ask", ":material/search:"), page(history_page, "History", ":material/history:"),
+    documents = page(documents_page, "Documents")
+    pages = [page(ask_page, "Ask"), page(history_page, "History"),
              documents]
     if set(roles) - {"employee"}:
-        pages.append(page(upload_page, "Upload", ":material/upload:"))
+        pages.append(page(upload_page, "Upload"))
     if config.ADMIN_ROLE in roles:
-        pages += [page(access_page, "Access", ":material/lock:"), page(activity_page, "Activity", ":material/monitoring:")]
+        pages += [page(access_page, "Access"), page(activity_page, "Activity")]
     current = st.navigation(pages)
 
     st.sidebar.markdown(f"Signed in as **{plain(user)}** (demo)")
@@ -252,8 +254,7 @@ def run(copilot, user: str) -> None:
         audit.record("sign_out", user, copilot.directory.data_dir)
         st.session_state.clear()
         st.rerun()
-    if config.ADMIN_ROLE in roles and any(p.lower().startswith(("onedrive", "dropbox"))
-                                          for p in copilot.directory.data_dir.resolve().parts):
+    if config.ADMIN_ROLE in roles and config.synced(copilot.directory.data_dir):
         st.sidebar.warning("The data folder is inside a synced folder. Set EKC_DATA_DIR elsewhere.")
 
     if st.session_state.pop("go_to_documents", False):

@@ -1,7 +1,9 @@
 """Answer a question from permitted passages only, or refuse."""
+import ipaddress
 import json
 import re
 import time
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 
@@ -29,8 +31,26 @@ class Completion:
     output_tokens: int = 0
 
 
+# Ignore proxy settings: a proxy would carry the question and passages off this machine.
+DIRECT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def require_local(url: str, model: str) -> None:
+    """Refuse anything that would send text to another machine."""
+    host = urllib.parse.urlsplit(url).hostname or ""
+    try:
+        local = ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        local = host == "localhost"
+    if not local:
+        raise ValueError(f"EKC_OLLAMA_URL must point at this machine (localhost), not {host or url!r}")
+    if model.endswith(("-cloud", ":cloud")):
+        raise ValueError(f"{model} is an Ollama cloud model and would send text off this machine")
+
+
 class OllamaLLM:
     def __init__(self, model: str = config.LLM_MODEL, url: str = config.OLLAMA_URL):
+        require_local(url, model)
         self.model, self.url = model, url
 
     def complete(self, system: str, user: str) -> Completion:
@@ -43,7 +63,7 @@ class OllamaLLM:
         request = urllib.request.Request(
             f"{self.url}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}
         )
-        with urllib.request.urlopen(request, timeout=300) as response:
+        with DIRECT.open(request, timeout=300) as response:
             data = json.load(response)
         return Completion(data["message"]["content"].strip(),
                           data.get("prompt_eval_count", 0), data.get("eval_count", 0))

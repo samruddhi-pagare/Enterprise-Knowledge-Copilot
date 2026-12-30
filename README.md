@@ -82,6 +82,13 @@ set `EKC_DATA_DIR`.
 
 Tests: `pip install -r requirements-dev.txt`, then `python -m pytest`.
 
+## Running locally, without the internet
+
+After setup the copilot itself made no outside connection in testing. **The Ollama desktop app does
+connect to `ollama.com`**, so quit it and run `ollama serve` if nothing should leave the machine. Keep the
+data folder out of OneDrive, and set `EKC_OFFLINE=1` to forbid downloads. Details, limits and a Wi-Fi-off
+test: [docs/LOCAL_DEPLOYMENT.md](docs/LOCAL_DEPLOYMENT.md).
+
 ## Results
 
 101 questions on 40 synthetic documents, CPU only. Test split of 69, strict grading (an answer with an

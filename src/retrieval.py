@@ -23,7 +23,14 @@ class LocalEmbedder:
     def __init__(self, model: str = config.EMBED_MODEL):
         from sentence_transformers import SentenceTransformer
 
-        self.model = SentenceTransformer(model, device="cpu")
+        # Use the copy on this machine without asking the model hub whether it has changed.
+        try:
+            self.model = SentenceTransformer(model, device="cpu", local_files_only=True)
+        except (OSError, ValueError) as error:
+            if config.OFFLINE:
+                raise RuntimeError(f"{model} is not on this machine. Run once with EKC_OFFLINE unset "
+                                   "and an internet connection to download it.") from error
+            self.model = SentenceTransformer(model, device="cpu")  # first run only
 
     def documents(self, texts: list[str]) -> list[list[float]]:
         return self.model.encode(texts, normalize_embeddings=True).tolist()
